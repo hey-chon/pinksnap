@@ -264,12 +264,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     lastRefreshTimeRef.current = now;
 
     try {
-      const { data: { user: freshAuthUser } } = await supabase.auth.getUser();
-      let targetUser = freshAuthUser;
-      if (!targetUser) {
-        const { data: { session: currentSession } } = await supabase.auth.getSession();
-        targetUser = currentSession?.user ?? null;
-      }
+      const { data: { session: currentSession } } = await supabase.auth.getSession();
+      const targetUser = currentSession?.user ?? null;
       if (!targetUser) return;
 
       setSupabaseUser(targetUser);
