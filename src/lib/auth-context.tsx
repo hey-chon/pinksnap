@@ -300,6 +300,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const { data: { session: initialSession }, error } = await supabase.auth.getSession();
         if (error) {
           console.warn('[Supabase Auth] Session fetch error:', error.message);
+          // If the stored refresh token is invalid/revoked, wipe the stale local token
+          if (error.message?.includes('Refresh Token') || error.status === 400) {
+            await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+          }
         }
         if (isMounted && initialSession?.user) {
           setSession(initialSession);
@@ -497,8 +501,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (typeof window !== 'undefined') {
         sessionStorage.removeItem('ps_welcome_gate_done');
         sessionStorage.removeItem('ps_auth_splash_done');
+        // Clear all cached supabase auth keys from localStorage
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('sb-') || key.includes('supabase.auth.token'))) {
+            localStorage.removeItem(key);
+          }
+        }
       }
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
       setUser(null);
       setSession(null);
       setSupabaseUser(null);
