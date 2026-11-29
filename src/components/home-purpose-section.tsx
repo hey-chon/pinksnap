@@ -38,7 +38,7 @@ export function HomePurposeSection() {
     if (prefersReducedMotion) return;
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!mascotRef.current) return;
+      if (e.pointerType === 'touch' || !mascotRef.current) return;
 
       const rect = mascotRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;

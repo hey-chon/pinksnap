@@ -23,7 +23,7 @@ export function AxolotlHoldingBadge({ className = '' }: AxolotlHoldingBadgeProps
     if (prefersReducedMotion) return;
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!containerRef.current) return;
+      if (e.pointerType === 'touch' || !containerRef.current) return;
 
       const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;

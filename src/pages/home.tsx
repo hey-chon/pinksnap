@@ -174,14 +174,14 @@ export default function Home() {
   const updateStripTarget = useCallback(() => {
     const main = mainRef.current;
     const strip = floatingStripRef.current;
-    if (!main || !strip) return;
+    if (!main || !strip || strip.offsetHeight === 0) return;
 
     const scrollTop = Math.max(0, main.scrollTop);
     const purposeEl = main.querySelector('#purpose-section') as HTMLElement | null;
     const contentEl = purposeEl?.querySelector(':scope > div') as HTMLElement | null;
 
     let maxY = Infinity;
-    if (purposeEl && contentEl && strip.offsetHeight > 0) {
+    if (purposeEl && contentEl) {
       const contentBottomInDoc = purposeEl.offsetTop + contentEl.offsetTop + contentEl.offsetHeight;
       maxY = Math.max(0, contentBottomInDoc - strip.offsetHeight - strip.offsetTop);
     }
@@ -204,35 +204,6 @@ export default function Home() {
     };
   }, [updateStripTarget]);
 
-  // Prevent top overscroll stretch glitch when pulling down at scrollTop === 0
-  useEffect(() => {
-    const el = mainRef.current;
-    if (!el) return;
-
-    let startY = 0;
-    const onTouchStart = (e: TouchEvent) => {
-      startY = e.touches[0].clientY;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      const currentY = e.touches[0].clientY;
-      // If at or above the top and pulling down, block overscroll stretch
-      if (el.scrollTop <= 0 && currentY > startY) {
-        if (e.cancelable) {
-          e.preventDefault();
-        }
-      }
-    };
-
-    el.addEventListener('touchstart', onTouchStart, { passive: true });
-    el.addEventListener('touchmove', onTouchMove, { passive: false });
-
-    return () => {
-      el.removeEventListener('touchstart', onTouchStart);
-      el.removeEventListener('touchmove', onTouchMove);
-    };
-  }, []);
-
   const handleGetStarted = () => {
     sessionStorage.setItem('ps_has_entered_app', 'true');
     sessionStorage.setItem('ps_intent_start', 'true');
@@ -245,7 +216,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-[100dvh] overflow-hidden desktop-zoom-95 overscroll-none">
+    <div className="fixed inset-0 lg:static lg:inset-auto flex flex-col lg:h-[100dvh] overflow-hidden desktop-zoom-95 overscroll-none">
       <TopNav />
       <FloatingScrollbar scrollRef={mainRef} />
 
