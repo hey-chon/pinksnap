@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronLeft, MessageCircle, Menu, X } from 'lucide-react';
 import { UserMenu } from '@/components/auth/user-menu';
@@ -32,6 +32,25 @@ export function TopNav({
   const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
   }, []);
+
+  // Lock body scroll when sidebar is open (prevents iOS rubber-band jank)
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const scrollY = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, scrollY);
+    };
+  }, [isSidebarOpen]);
 
   // Close sidebar on ESC key
   useEffect(() => {
@@ -166,29 +185,37 @@ export function TopNav({
         </div>
       </header>
 
-      {/* ── Slide-Out Sidebar Drawer with Instant 60/120fps GPU Transitions (Zero Lag) ── */}
+      {/* ── Slide-Out Sidebar Drawer — GPU-Composited, Zero Layout Thrash ── */}
+      {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-[100] transition-[visibility] duration-200 ${
-          isSidebarOpen ? 'visible pointer-events-auto' : 'invisible pointer-events-none delay-200'
-        }`}
+        className="fixed inset-0 z-[100] bg-black/70"
+        style={{
+          opacity: isSidebarOpen ? 1 : 0,
+          pointerEvents: isSidebarOpen ? 'auto' : 'none',
+          transition: 'opacity 280ms cubic-bezier(0.4,0,0.2,1)',
+          willChange: 'opacity',
+          WebkitTapHighlightColor: 'transparent',
+          touchAction: 'manipulation',
+        }}
+        onClick={closeSidebar}
         aria-hidden={!isSidebarOpen}
-      >
-        {/* Backdrop Dimmer — Pure opacity on GPU layer, no laggy backdrop-blur */}
-        <div
-          className={`fixed inset-0 bg-black/70 transition-opacity duration-200 ease-out cursor-pointer ${
-            isSidebarOpen ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ touchAction: 'manipulation' }}
-          onClick={closeSidebar}
-        />
+      />
 
-        {/* Drawer Panel — Hardware-accelerated transform */}
-        <aside
-          aria-label="Sidebar Navigation"
-          className={`fixed inset-y-0 right-0 z-10 w-72 sm:w-80 bg-[#140e19] border-l border-white/10 shadow-[-12px_0_30px_rgba(0,0,0,0.5)] flex flex-col justify-between p-6 sm:p-8 transform-gpu will-change-transform transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        >
+      {/* Drawer Panel */}
+      <aside
+        aria-label="Sidebar Navigation"
+        className="fixed inset-y-0 right-0 z-[101] w-72 sm:w-80 bg-[#140e19] border-l border-white/10 shadow-[-12px_0_30px_rgba(0,0,0,0.5)] flex flex-col justify-between p-6 sm:p-8"
+        style={{
+          transform: isSidebarOpen ? 'translate3d(0,0,0)' : 'translate3d(100%,0,0)',
+          transition: isSidebarOpen
+            ? 'transform 300ms cubic-bezier(0.16,1,0.3,1)'
+            : 'transform 220ms cubic-bezier(0.4,0,1,1)',
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
+          pointerEvents: isSidebarOpen ? 'auto' : 'none',
+        }}
+      >
           {/* Sidebar Header */}
           <div className="flex items-center justify-between pb-6 border-b border-white/10">
             <div className="flex items-center gap-2.5 leading-none">
@@ -220,7 +247,7 @@ export function TopNav({
             <Link
               href="/"
               onClick={closeSidebar}
-              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-all active:scale-[0.98] ${
+              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-colors duration-150 active:scale-[0.98] ${
                 location === '/'
                   ? 'text-primary bg-primary/10'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -231,7 +258,7 @@ export function TopNav({
             <Link
               href="/gallery"
               onClick={closeSidebar}
-              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-all active:scale-[0.98] ${
+              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-colors duration-150 active:scale-[0.98] ${
                 location === '/gallery'
                   ? 'text-primary bg-primary/10'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -242,7 +269,7 @@ export function TopNav({
             <Link
               href="/how-it-works"
               onClick={closeSidebar}
-              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-all active:scale-[0.98] ${
+              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-colors duration-150 active:scale-[0.98] ${
                 location === '/how-it-works'
                   ? 'text-primary bg-primary/10'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -253,7 +280,7 @@ export function TopNav({
             <Link
               href="/chat"
               onClick={closeSidebar}
-              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-all active:scale-[0.98] ${
+              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-colors duration-150 active:scale-[0.98] ${
                 location === '/chat'
                   ? 'text-primary bg-primary/10'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -264,7 +291,7 @@ export function TopNav({
             <Link
               href="/profile"
               onClick={closeSidebar}
-              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-all active:scale-[0.98] ${
+              className={`text-sm font-black uppercase tracking-[0.16em] px-3 py-2 rounded-xl transition-colors duration-150 active:scale-[0.98] ${
                 location === '/profile'
                   ? 'text-primary bg-primary/10'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -279,7 +306,6 @@ export function TopNav({
 
           </div>
         </aside>
-      </div>
     </>
   );
 }
