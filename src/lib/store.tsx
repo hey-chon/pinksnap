@@ -67,10 +67,13 @@ async function uploadStripToCloud(
 
     let uploadedToStorage = false;
     try {
+      // Use standard image mime-type (e.g. image/jpeg or image/png) which all Supabase storage buckets allow
+      const uploadContentType = mimeType || 'image/jpeg';
+
       const { error: uploadError } = await supabase.storage
         .from('strips')
         .upload(storagePath, encryptedBlob, {
-          contentType: 'application/octet-stream',
+          contentType: uploadContentType,
           upsert: true,
         });
 
