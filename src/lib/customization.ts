@@ -727,7 +727,8 @@ export type ArtisanTemplateId =
   | 'wave-navy'
   | 'wave-pink'
   | 'mora'
-  | 'on-this-clean-black';
+  | 'on-this-clean-black'
+  | 'polkadots';
 
 export interface ArtisanSlot {
   /** Absolute pixel position at 1× scale */
@@ -1411,6 +1412,41 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
       { x: 24, y: 460, w: 358, h: 227, r: 8 },
       { x: 24, y: 762, w: 358, h: 225, r: 8 },
     ], 15),
+  },
+  {
+    id: 'polkadots',
+    label: 'Polkadots',
+    note: 'Polka dots & flora · 4 shots',
+    nw: 626,
+    nh: 2418,
+    slots: [
+      { x: 51, y: 66,   w: 520, h: 404, r: 0 },
+      { x: 51, y: 572,  w: 520, h: 398, r: 0 },
+      { x: 50, y: 1067, w: 520, h: 400, r: 0 },
+      { x: 50, y: 1569, w: 520, h: 414, r: 0 },
+    ],
+    paintBg(ctx, w, h) {
+      ctx.fillStyle = '#231815';
+      ctx.fillRect(0, 0, w, h);
+    },
+    async paintBgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/polkadots.jpg');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        ctx.fillStyle = '#231815';
+        ctx.fillRect(0, 0, w, h);
+      }
+    },
+    paintFg() {},
+    async paintFgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/polkadots-fg.png');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        // fallback
+      }
+    },
   },
 ];
 

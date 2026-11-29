@@ -84,6 +84,8 @@ export const ARTISAN_TEMPLATE_IMAGES: string[] = [
   '/templates/on-this-clean-black.jpg',
   '/templates/director-cut.jpg',
   '/templates/newspaper.jpg',
+  '/templates/polkadots.jpg',
+  '/templates/polkadots-fg.png',
 ];
 
 /**
