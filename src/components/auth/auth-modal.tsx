@@ -393,6 +393,7 @@ export function AuthModal({
               <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-foreground/40" />
               <input
                 type="text"
+                autoComplete="name"
                 value={displayName}
                 onChange={e => setDisplayName(e.target.value)}
                 placeholder="e.g. Chon"
@@ -411,6 +412,7 @@ export function AuthModal({
             <input
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@domain.com"
@@ -440,6 +442,7 @@ export function AuthModal({
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
