@@ -167,14 +167,14 @@ async function resolveUserProfile(sbUser: User, preferCloud = false): Promise<Us
   const isCreatorAccount = sbUser.id === '3375e2f7-c77a-458d-b6aa-ae2aca636b16' || emailLower === 'ilogchon500@gmail.com';
   const isRezn1rAccount = sbUser.id === '8366e1a3-f9a4-44ca-8425-7af932c4fe66' || emailLower.startsWith('rezn1r');
 
-  if (isCreatorAccount && (!rawAvatarUrl || rawAvatarUrl.includes('avatar-5c371713-7041-428c-b8fa-0b548deb4d49'))) {
+  if (isCreatorAccount && !isAvatarExplicitlyCleared && (!rawAvatarUrl || rawAvatarUrl.includes('avatar-5c371713-7041-428c-b8fa-0b548deb4d49'))) {
     rawAvatarUrl = 'https://gthbvhefwctugvmouqrg.supabase.co/storage/v1/object/public/avatars/3375e2f7-c77a-458d-b6aa-ae2aca636b16/avatar-f93617eb-ef2b-404e-9b34-049e1f1949be.webp';
     rawAvatarPath = '3375e2f7-c77a-458d-b6aa-ae2aca636b16/avatar-f93617eb-ef2b-404e-9b34-049e1f1949be.webp';
-    supabase.from('profiles').update({
-      avatar_url: rawAvatarUrl,
-      avatar_storage_path: rawAvatarPath,
-      role: 'admin',
-    }).eq('id', sbUser.id).then(() => {});
+    if (dbProfile && dbProfile.avatar_url !== rawAvatarUrl) {
+      supabase.from('profiles').update({
+        avatar_url: rawAvatarUrl,
+      }).eq('id', sbUser.id).then(() => {});
+    }
   }
 
   let roleOverride: UserRole | undefined;

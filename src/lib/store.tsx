@@ -145,17 +145,34 @@ async function uploadStripToCloud(
  * Fetch and decrypt memories for a given user from the Supabase `memories` table.
  * Every photo strip is decrypted on-the-fly in the browser with AES-256-GCM.
  */
+let memoriesSchemaHasEncryption: boolean | null = null;
+
 async function fetchCloudMemories(userId: string): Promise<Memory[]> {
   try {
-    let queryResult: any = await supabase
-      .from('memories')
-      .select('id, image_url, layout, frame, mime_type, created_at, is_encrypted, encryption_iv, encryption_salt')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false })
-      .limit(MAX_SAVED_MEMORIES);
+    let queryResult: any;
 
-    // If is_encrypted column does not exist in schema, fallback to available columns
-    if (queryResult.error && (queryResult.error.message?.includes('is_encrypted') || queryResult.error.code === '42703')) {
+    if (memoriesSchemaHasEncryption !== false) {
+      queryResult = await supabase
+        .from('memories')
+        .select('id, image_url, layout, frame, mime_type, created_at, is_encrypted, encryption_iv, encryption_salt')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(MAX_SAVED_MEMORIES);
+
+      if (!queryResult.error) {
+        memoriesSchemaHasEncryption = true;
+      } else if (
+        queryResult.error.message?.includes('is_encrypted') ||
+        queryResult.error.message?.includes('encryption_') ||
+        queryResult.error.code === '42703' ||
+        queryResult.error.code === 'PGRST204'
+      ) {
+        memoriesSchemaHasEncryption = false;
+      }
+    }
+
+    // Fallback to base columns if encryption columns are not in the schema
+    if (memoriesSchemaHasEncryption === false) {
       queryResult = await supabase
         .from('memories')
         .select('id, image_url, layout, frame, mime_type, created_at')
