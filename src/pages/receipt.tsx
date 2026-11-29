@@ -213,6 +213,15 @@ export default function Receipt() {
         cacheBust: false,
         pixelRatio: 2,
         backgroundColor: '#ffffff',
+        // Ignore remote cross-origin Google Fonts stylesheets to prevent SecurityError: Failed to read 'cssRules'
+        filter: (node: HTMLElement) => {
+          if (node.tagName === 'LINK' && (node as HTMLLinkElement).rel === 'stylesheet') {
+            const href = (node as HTMLLinkElement).href || '';
+            if (href.includes('fonts.googleapis.com')) return false;
+          }
+          return true;
+        },
+        fontEmbedCSS: '',
       };
 
       // iOS Safari SVG foreignObject bug: first call primes WebKit's image rendering pipeline
