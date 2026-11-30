@@ -63,10 +63,11 @@ export default function Receipt() {
   const [printTarget, setPrintTarget] = useState<'receipt' | 'strip'>('receipt');
   const [showIosSaveModal, setShowIosSaveModal] = useState(false);
 
-  // Scale the side-by-side layout to fit narrow viewports
+  // Scale the content to fit narrow viewports
   const computeScale = useCallback(() => {
-    const CONTENT_WIDTH = 640; // receipt (~384) + gap (16) + panel (~240)
     const vw = window.innerWidth;
+    const isMobile = vw < 768; // md breakpoint — column layout on mobile
+    const CONTENT_WIDTH = isMobile ? 340 : 640; // receipt only on mobile, receipt + panel on desktop
     const padding = 32; // 16px on each side
     const available = vw - padding;
     const s = available < CONTENT_WIDTH ? available / CONTENT_WIDTH : 1;
