@@ -234,20 +234,20 @@ export default function Home() {
         <div className="absolute top-1/4 left-10 md:left-32 w-64 h-64 bg-primary/20 rounded-full blur-3xl -z-10 mix-blend-multiply pointer-events-none" />
         <div className="absolute bottom-1/4 right-10 md:right-32 w-80 h-80 bg-blue-300/20 rounded-full blur-3xl -z-10 mix-blend-multiply pointer-events-none" />
 
-        {/* Floating strip decoration (Strictly stays in Hero & Purpose) */}
+        {/* Floating strip decoration (Strictly stays in Hero & Purpose - Desktop Only) */}
         <div
           ref={floatingStripRef}
-          className="block absolute -right-2 sm:right-[3%] md:right-[6%] lg:right-[8%] top-[19%] sm:top-[22%] lg:top-[25%] z-0 pointer-events-none will-change-transform origin-top-right"
+          className="hidden lg:block absolute right-[6%] md:right-[8%] top-[25%] z-0 pointer-events-none will-change-transform"
           aria-hidden="true"
         >
-          <div className="bg-white p-2.5 sm:p-3 rounded-lg shadow-xl border border-pink-100/80 flex flex-col gap-2 sm:gap-2.5 w-24 sm:w-28 md:w-32 opacity-65 sm:opacity-80 lg:opacity-85 rotate-6 scale-[0.72] sm:scale-90 lg:scale-100 origin-top-right floating-strip-bob">
+          <div className="bg-white p-3 rounded-lg shadow-xl border border-pink-100/80 flex flex-col gap-2.5 w-28 md:w-32 opacity-85 rotate-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="w-full h-16 sm:h-20 bg-pink-50/70 rounded flex items-center justify-center border border-pink-100/60">
-                <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-pink-300/80" />
+              <div key={i} className="w-full h-20 bg-pink-50/70 rounded flex items-center justify-center border border-pink-100/60">
+                <Camera className="w-5 h-5 text-pink-300/80" />
               </div>
             ))}
             <div className="pt-1.5 flex flex-col items-center justify-center border-t border-pink-100/60 text-center">
-              <span className="font-display text-[9px] sm:text-[10px] tracking-widest text-primary/70">PINKSNAP</span>
+              <span className="font-display text-[10px] tracking-widest text-primary/70">PINKSNAP</span>
             </div>
           </div>
         </div>
@@ -377,22 +377,6 @@ export default function Home() {
               }
               70%, 100% {
                 transform: translateX(150%);
-              }
-            }
-
-            .floating-strip-bob {
-              animation: floatingStripHover 4s ease-in-out infinite alternate;
-            }
-
-            @keyframes floatingStripHover {
-              0% {
-                transform: rotate(5deg) translateY(0);
-              }
-              50% {
-                transform: rotate(6.5deg) translateY(-8px);
-              }
-              100% {
-                transform: rotate(5.5deg) translateY(-3px);
               }
             }
           `}</style>
