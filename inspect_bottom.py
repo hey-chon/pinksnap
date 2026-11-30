@@ -1,11 +1,18 @@
 from PIL import Image
 import numpy as np
 
-text_img = Image.open('text_isolated.png')
-arr = np.array(text_img, dtype=int)
-# Text is white (R > 210, G > 210, B > 210)
-# Polka dots are pinkish/light (R > 180, G ~ 140, B ~ 140)
-# Notice text has R, G, B all > 220
-white_mask = (arr[:, :, 0] > 220) & (arr[:, :, 1] > 220) & (arr[:, :, 2] > 220)
-ys, xs = np.where(white_mask)
-print(f"White text bounds in text_isolated: x={xs.min()}..{xs.max()} (w={xs.max()-xs.min()}), y={ys.min()}..{ys.max()} (h={ys.max()-ys.min()})")
+test = Image.open('f0_test_on_photo.png')
+arr = np.array(test)
+w, h = test.size
+
+# Check corner (x=0..30, y=0..30) - should be teal photo (40, 160, 160)
+print("Corner (x=10, y=10):", arr[10, 10])
+
+# Check center of flower (x=68, y=44) - should be yellowish flower center
+print("Center (x=68, y=44):", arr[44, 68])
+
+# Check far side (x=110, y=100) - should be teal photo (40, 160, 160)
+print("Far side (x=110, y=100):", arr[100, 110])
+
+# Check edge of flower (x=30, y=44) - smooth transition
+print("Petal edge (x=35, y=44):", arr[44, 35])
