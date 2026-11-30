@@ -582,12 +582,11 @@ export default function Receipt() {
   </div>
 
   {/* Mobile bottom branding — outside scale-wrapper so it remains full crisp resolution, large and horizontal */}
-  <div className={`lg:hidden mt-6 mb-2 text-center select-none print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`}>
-    <h2 className="font-hero text-4xl sm:text-5xl tracking-widest leading-none uppercase whitespace-nowrap">
-      <span className="text-[#1a1520]">PINK</span>{' '}
-      <span className="text-primary">SNAP</span>
+  <div className={`lg:hidden mt-6 mb-3 text-center select-none print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`}>
+    <h2 className="font-hero text-5xl sm:text-7xl tracking-tight leading-none uppercase whitespace-nowrap">
+      <span className="text-[#1a1520]">PINK</span><span className="text-primary">SNAP</span>
     </h2>
-    <p className="font-mono text-[10px] sm:text-xs text-black/40 tracking-[0.35em] uppercase mt-2">
+    <p className="font-mono text-[11px] sm:text-xs text-black/40 tracking-[0.35em] uppercase mt-2.5">
       Virtual Photo Booth
     </p>
   </div>
