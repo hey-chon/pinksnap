@@ -1396,13 +1396,41 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
         ctx.fillRect(0, 0, w, h);
       }
     },
-    paintFg() {},
-    async paintFgAsync(ctx, w, h) {
+    paintFg(ctx, w, _h, s) {
+      const scale = s || w / 600;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4 * scale;
+      const slots = [
+        { x: 42, y: 65,   w: 516, h: 340, r: 8 },
+        { x: 42, y: 465,  w: 516, h: 340, r: 8 },
+        { x: 42, y: 865,  w: 516, h: 340, r: 8 },
+        { x: 42, y: 1265, w: 516, h: 340, r: 8 },
+      ];
+      for (const slot of slots) {
+        ctx.beginPath();
+        roundedRect(ctx, slot.x * scale, slot.y * scale, slot.w * scale, slot.h * scale, slot.r * scale);
+        ctx.stroke();
+      }
+    },
+    async paintFgAsync(ctx, w, h, s) {
       try {
         const img = await loadImg('/templates/polkadots-fg.png');
         ctx.drawImage(img, 0, 0, w, h);
       } catch {
-        // fallback
+        const scale = s || w / 600;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4 * scale;
+        const slots = [
+          { x: 42, y: 65,   w: 516, h: 340, r: 8 },
+          { x: 42, y: 465,  w: 516, h: 340, r: 8 },
+          { x: 42, y: 865,  w: 516, h: 340, r: 8 },
+          { x: 42, y: 1265, w: 516, h: 340, r: 8 },
+        ];
+        for (const slot of slots) {
+          ctx.beginPath();
+          roundedRect(ctx, slot.x * scale, slot.y * scale, slot.w * scale, slot.h * scale, slot.r * scale);
+          ctx.stroke();
+        }
       }
     },
   },
