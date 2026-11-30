@@ -1,16 +1,11 @@
 from PIL import Image
 import numpy as np
 
-fg = Image.open('public/templates/polkadots-fg.png')
-# Crop around flower 0: (0, 30, 200, 200)
-f0_fg = fg.crop((0, 30, 200, 200))
-f0_fg.save('fg_flower0.png')
-
-# Let's inspect the alpha and RGB
-arr = np.array(f0_fg)
-# Print alpha distribution
-print("Alpha channel in fg_flower0:")
-print(f"Total px: {arr.shape[0]*arr.shape[1]}")
-print(f"Transparent (alpha=0): {np.sum(arr[:, :, 3] == 0)}")
-print(f"Opaque (alpha=255): {np.sum(arr[:, :, 3] == 255)}")
-print(f"Semi-transparent: {np.sum((arr[:, :, 3] > 0) & (arr[:, :, 3] < 255))}")
+text_img = Image.open('text_isolated.png')
+arr = np.array(text_img, dtype=int)
+# Text is white (R > 210, G > 210, B > 210)
+# Polka dots are pinkish/light (R > 180, G ~ 140, B ~ 140)
+# Notice text has R, G, B all > 220
+white_mask = (arr[:, :, 0] > 220) & (arr[:, :, 1] > 220) & (arr[:, :, 2] > 220)
+ys, xs = np.where(white_mask)
+print(f"White text bounds in text_isolated: x={xs.min()}..{xs.max()} (w={xs.max()-xs.min()}), y={ys.min()}..{ys.max()} (h={ys.max()-ys.min()})")
