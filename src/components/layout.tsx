@@ -204,12 +204,14 @@ export function TopNav({
       {/* Drawer Panel */}
       <aside
         aria-label="Sidebar Navigation"
-        className="fixed inset-y-0 right-0 z-[101] w-72 sm:w-80 bg-[#140e19] border-l border-white/10 shadow-[-12px_0_30px_rgba(0,0,0,0.5)] flex flex-col justify-between p-6 sm:p-8"
+        className="fixed inset-y-0 right-0 z-[101] w-72 sm:w-80 bg-[#140e19] border-l border-white/10 flex flex-col justify-between p-6 sm:p-8"
         style={{
           transform: isSidebarOpen ? 'translate3d(0,0,0)' : 'translate3d(100%,0,0)',
+          boxShadow: isSidebarOpen ? '-12px 0 30px rgba(0,0,0,0.5)' : 'none',
+          visibility: isSidebarOpen ? 'visible' : 'hidden',
           transition: isSidebarOpen
-            ? 'transform 300ms cubic-bezier(0.16,1,0.3,1)'
-            : 'transform 220ms cubic-bezier(0.4,0,1,1)',
+            ? 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms ease, visibility 0ms'
+            : 'transform 220ms cubic-bezier(0.4,0,1,1), box-shadow 220ms ease, visibility 0ms 220ms',
           willChange: 'transform',
           backfaceVisibility: 'hidden',
           WebkitBackfaceVisibility: 'hidden',
