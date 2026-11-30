@@ -147,7 +147,6 @@ export default function Home() {
   const stripAnimRef = useRef({
     targetY: 0,
     currentY: 0,
-    currentRot: 6,
     rafId: 0,
   });
 
@@ -160,20 +159,14 @@ export default function Home() {
     }
 
     const dy = anim.targetY - anim.currentY;
-    anim.currentY += dy * 0.1;
+    anim.currentY += dy * 0.12;
 
-    // Subtle momentum tilt while gliding, settling back to 6deg
-    const targetRot = 6 + Math.max(-6, Math.min(6, dy * 0.04));
-    anim.currentRot += (targetRot - anim.currentRot) * 0.14;
-
-    strip.style.transform = `translate3d(0, ${anim.currentY.toFixed(2)}px, 0) rotate(${anim.currentRot.toFixed(2)}deg)`;
-
-    if (Math.abs(dy) > 0.15 || Math.abs(6 - anim.currentRot) > 0.05) {
+    if (Math.abs(dy) > 0.2) {
+      strip.style.transform = `translate3d(0, ${anim.currentY.toFixed(2)}px, 0)`;
       anim.rafId = requestAnimationFrame(runStripAnimation);
     } else {
       anim.currentY = anim.targetY;
-      anim.currentRot = 6;
-      strip.style.transform = `translate3d(0, ${anim.currentY.toFixed(2)}px, 0) rotate(6deg)`;
+      strip.style.transform = `translate3d(0, ${anim.currentY.toFixed(2)}px, 0)`;
       anim.rafId = 0;
     }
   }, []);
@@ -245,17 +238,18 @@ export default function Home() {
         <div
           ref={floatingStripRef}
           className="hidden lg:block absolute right-[6%] md:right-[8%] top-[25%] z-0 pointer-events-none will-change-transform"
-          style={{ transform: 'translateY(0px) rotate(6deg)' }}
           aria-hidden="true"
         >
-          <div className="bg-white p-3 rounded-lg shadow-xl border border-pink-100/80 flex flex-col gap-2.5 w-28 md:w-32 opacity-85">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="w-full h-20 bg-pink-50/70 rounded flex items-center justify-center border border-pink-100/60">
-                <Camera className="w-5 h-5 text-pink-300/80" />
+          <div className="rotate-6">
+            <div className="strip-idle-bounce bg-white p-3 rounded-lg shadow-xl border border-pink-100/80 flex flex-col gap-2.5 w-28 md:w-32 opacity-85">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="w-full h-20 bg-pink-50/70 rounded flex items-center justify-center border border-pink-100/60">
+                  <Camera className="w-5 h-5 text-pink-300/80" />
+                </div>
+              ))}
+              <div className="pt-1.5 flex flex-col items-center justify-center border-t border-pink-100/60 text-center">
+                <span className="font-display text-[10px] tracking-widest text-primary/70">PINKSNAP</span>
               </div>
-            ))}
-            <div className="pt-1.5 flex flex-col items-center justify-center border-t border-pink-100/60 text-center">
-              <span className="font-display text-[10px] tracking-widest text-primary/70">PINKSNAP</span>
             </div>
           </div>
         </div>
@@ -385,6 +379,19 @@ export default function Home() {
               }
               70%, 100% {
                 transform: translateX(150%);
+              }
+            }
+
+            .strip-idle-bounce {
+              animation: stripIdleBounce 3.6s ease-in-out infinite;
+            }
+
+            @keyframes stripIdleBounce {
+              0%, 100% {
+                transform: translateY(0);
+              }
+              50% {
+                transform: translateY(-10px);
               }
             }
           `}</style>
