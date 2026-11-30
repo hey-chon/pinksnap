@@ -1375,13 +1375,13 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
     id: 'polkadots',
     label: 'Polkadots',
     note: 'Polka dots & flora · 4 shots',
-    nw: 626,
-    nh: 2418,
+    nw: 600,
+    nh: 1800,
     slots: [
-      { x: 51, y: 66,   w: 520, h: 404, r: 0 },
-      { x: 51, y: 572,  w: 520, h: 398, r: 0 },
-      { x: 50, y: 1067, w: 520, h: 400, r: 0 },
-      { x: 50, y: 1569, w: 520, h: 414, r: 0 },
+      { x: 40, y: 60,   w: 520, h: 360, r: 8 },
+      { x: 40, y: 448,  w: 520, h: 360, r: 8 },
+      { x: 40, y: 836,  w: 520, h: 360, r: 8 },
+      { x: 40, y: 1224, w: 520, h: 360, r: 8 },
     ],
     paintBg(ctx, w, h) {
       ctx.fillStyle = '#231815';
