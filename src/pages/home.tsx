@@ -383,7 +383,7 @@ export default function Home() {
             }
 
             .strip-idle-bounce {
-              animation: stripIdleBounce 3.6s ease-in-out infinite;
+              animation: stripIdleBounce 4.5s ease-in-out infinite;
             }
 
             @keyframes stripIdleBounce {
@@ -391,7 +391,7 @@ export default function Home() {
                 transform: translateY(0);
               }
               50% {
-                transform: translateY(-10px);
+                transform: translateY(-4px);
               }
             }
           `}</style>
