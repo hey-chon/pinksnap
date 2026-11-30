@@ -579,11 +579,11 @@ export default function Receipt() {
         </div>
       </div>
 
-      <div className={`lg:hidden mt-4 sm:mt-8 text-center select-none print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`}>
-        <h2 className="font-hero text-3xl sm:text-5xl tracking-tighter leading-none uppercase">
-          <span className="text-[#1a1520]">PINK</span><span className="text-primary">SNAP</span>
+      <div className={`lg:hidden mt-6 sm:mt-10 text-center select-none print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`}>
+        <h2 className="font-hero text-5xl sm:text-6xl tracking-wider leading-none uppercase">
+          <span className="text-[#1a1520]">PINK</span>{' '}<span className="text-primary">SNAP</span>
         </h2>
-        <p className="font-mono text-[9px] sm:text-xs text-black/40 tracking-[0.25em] uppercase mt-1 sm:mt-1.5">
+        <p className="font-mono text-[10px] sm:text-xs text-black/40 tracking-[0.3em] uppercase mt-2 sm:mt-2.5">
           Virtual Photo Booth
         </p>
       </div>
