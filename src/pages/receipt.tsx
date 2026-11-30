@@ -282,7 +282,7 @@ export default function Receipt() {
     'flex items-center justify-center gap-2 min-h-[44px] px-4 py-3.5 bg-white border border-black/10 text-black/70 font-black text-xs tracking-wider rounded-xl shadow-sm hover:bg-black/5 active:bg-black/10 active:opacity-85 transition-colors touch-manipulation select-none outline-none focus:outline-none';
 
   return (
-    <div className={`min-h-[100dvh] flex flex-col items-center justify-center px-4 pt-10 sm:pt-8 pb-6 sm:pb-8 bg-[#f5f0eb] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto ${printTarget === 'strip' ? 'is-printing-strip' : 'is-printing-receipt'}`}>
+    <div className={`min-h-[100dvh] flex flex-col items-center justify-start sm:justify-center px-4 pt-10 sm:pt-8 pb-6 sm:pb-8 bg-[#f5f0eb] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto ${printTarget === 'strip' ? 'is-printing-strip' : 'is-printing-receipt'}`}>
       <style>{`
         * {
           touch-action: manipulation;
