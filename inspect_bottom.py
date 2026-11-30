@@ -1,8 +1,6 @@
 from PIL import Image
-import numpy as np
 
 im = Image.open('public/templates/polkadots.jpg')
-# Crop bottom area
-bot = im.crop((0, 1980, im.width, im.height))
-bot.save('debug_full_bottom.png')
-print("Saved debug_full_bottom.png, size:", bot.size)
+crop_text = im.crop((50, 2080, im.width - 50, 2330))
+crop_text.save('debug_text_area.png')
+print("Saved debug_text_area.png, size:", crop_text.size)
