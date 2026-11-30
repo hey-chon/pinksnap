@@ -63,11 +63,10 @@ export default function Receipt() {
   const [printTarget, setPrintTarget] = useState<'receipt' | 'strip'>('receipt');
   const [showIosSaveModal, setShowIosSaveModal] = useState(false);
 
-  // Scale the content to fit narrow viewports
+  // Scale the side-by-side layout to fit narrow viewports
   const computeScale = useCallback(() => {
+    const CONTENT_WIDTH = 640; // receipt (~384) + gap (16) + panel (~240)
     const vw = window.innerWidth;
-    const isMobile = vw < 768; // md breakpoint — column layout on mobile
-    const CONTENT_WIDTH = isMobile ? 340 : 640; // receipt only on mobile, receipt + panel on desktop
     const padding = 32; // 16px on each side
     const available = vw - padding;
     const s = available < CONTENT_WIDTH ? available / CONTENT_WIDTH : 1;
@@ -283,7 +282,7 @@ export default function Receipt() {
     'flex items-center justify-center gap-2 min-h-[44px] px-4 py-3.5 bg-white border border-black/10 text-black/70 font-black text-xs tracking-wider rounded-xl shadow-sm hover:bg-black/5 active:bg-black/10 active:opacity-85 transition-colors touch-manipulation select-none outline-none focus:outline-none';
 
   return (
-    <div className={`min-h-[100dvh] flex flex-col items-center justify-center px-4 pt-8 sm:pt-10 pb-6 sm:pb-8 bg-[#f5f0eb] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto ${printTarget === 'strip' ? 'is-printing-strip' : 'is-printing-receipt'}`}>
+    <div className={`min-h-[100dvh] flex flex-col items-center justify-center px-4 pt-10 sm:pt-8 pb-6 sm:pb-8 bg-[#f5f0eb] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto ${printTarget === 'strip' ? 'is-printing-strip' : 'is-printing-receipt'}`}>
       <style>{`
         * {
           touch-action: manipulation;
@@ -375,7 +374,7 @@ export default function Receipt() {
               width: scale < 1 ? '640px' : undefined,
             }}
           >
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
+          <div className="flex flex-row items-center justify-center gap-6 md:gap-8">
             {/* Receipt card — original full ticket */}
             <div
               ref={receiptRef}
@@ -521,7 +520,7 @@ export default function Receipt() {
         </div>
 
         {/* Actions: under the ticket on phones, to the right on tablets/desktops */}
-        <div className={`actions-panel w-full md:w-[240px] shrink-0 flex flex-col justify-center gap-3 print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`} style={{ maxWidth: '320px' }}>
+        <div className={`actions-panel w-[240px] shrink-0 flex flex-col justify-center gap-3 print:hidden ${revealed ? 'receipt-fade' : 'opacity-0'}`} style={{ maxWidth: '240px' }}>
         
           <button type="button" onClick={handleDownload} onFocus={(e) => e.currentTarget.blur()} className={actionBtn}>
             <Download className="w-4 h-4" /> SAVE RECEIPT
