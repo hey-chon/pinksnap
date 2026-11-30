@@ -1,12 +1,16 @@
 from PIL import Image
 import numpy as np
 
-im = Image.open('debug_text_area.png')
-# Convert to black and white
-arr = np.array(im)
-gray = (arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114)
-# Polka dots are pinkish/white, background is dark, text is crisp white
-# Let's save a thresholded binary image
-thresh = (gray > 180).astype(np.uint8) * 255
-Image.fromarray(thresh).save('debug_text_thresh.png')
-print("Saved debug_text_thresh.png")
+fg = Image.open('public/templates/polkadots-fg.png')
+# Crop around flower 0: (0, 30, 200, 200)
+f0_fg = fg.crop((0, 30, 200, 200))
+f0_fg.save('fg_flower0.png')
+
+# Let's inspect the alpha and RGB
+arr = np.array(f0_fg)
+# Print alpha distribution
+print("Alpha channel in fg_flower0:")
+print(f"Total px: {arr.shape[0]*arr.shape[1]}")
+print(f"Transparent (alpha=0): {np.sum(arr[:, :, 3] == 0)}")
+print(f"Opaque (alpha=255): {np.sum(arr[:, :, 3] == 255)}")
+print(f"Semi-transparent: {np.sum((arr[:, :, 3] > 0) & (arr[:, :, 3] < 255))}")
