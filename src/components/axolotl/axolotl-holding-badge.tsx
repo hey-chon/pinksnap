@@ -22,16 +22,15 @@ export function AxolotlHoldingBadge({ className = '' }: AxolotlHoldingBadgeProps
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || !containerRef.current) return;
-
+    const updateLookAt = (clientX: number, clientY: number) => {
+      if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + 30; // focus on her eyes level
 
-      // Calculate directional vector towards cursor
-      const deltaX = (e.clientX - centerX) / (window.innerWidth || 1);
-      const deltaY = (e.clientY - centerY) / (window.innerHeight || 1);
+      // Calculate directional vector towards point
+      const deltaX = (clientX - centerX) / (window.innerWidth || 1);
+      const deltaY = (clientY - centerY) / (window.innerHeight || 1);
 
       // Smooth bounded pupil travel (matches mascot geometry)
       const clampedX = Math.max(-16, Math.min(16, deltaX * 24));
@@ -43,8 +42,42 @@ export function AxolotlHoldingBadge({ className = '' }: AxolotlHoldingBadgeProps
       });
     };
 
+    const handlePointerMove = (e: PointerEvent) => {
+      updateLookAt(e.clientX, e.clientY);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches && e.touches[0]) {
+        updateLookAt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    // Playful idle glance cycle on mobile when not interacting
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    let idleTimer: ReturnType<typeof setInterval> | null = null;
+    if (isTouch) {
+      const idleGlances = [
+        { x: 0, y: 0 },
+        { x: 7, y: -3 },
+        { x: -7, y: -3 },
+        { x: 0, y: 3 },
+        { x: 10, y: 0 },
+        { x: 0, y: 0 },
+      ];
+      let step = 0;
+      idleTimer = setInterval(() => {
+        step = (step + 1) % idleGlances.length;
+        setLookOffset(idleGlances[step]);
+      }, 2400);
+    }
+
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handlePointerMove);
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+      if (idleTimer) clearInterval(idleTimer);
+    };
   }, []);
 
   return (
