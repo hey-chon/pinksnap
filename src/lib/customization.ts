@@ -728,7 +728,8 @@ export type ArtisanTemplateId =
   | 'wave-pink'
   | 'mora'
   | 'on-this-clean-black'
-  | 'polkadots';
+  | 'polkadots'
+  | 'jazz-guitar';
 
 export interface ArtisanSlot {
   /** Absolute pixel position at 1× scale */
@@ -1431,6 +1432,41 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
           roundedRect(ctx, slot.x * scale, slot.y * scale, slot.w * scale, slot.h * scale, slot.r * scale);
           ctx.stroke();
         }
+      }
+    },
+  },
+  {
+    id: 'jazz-guitar',
+    label: 'Jazz Guitar',
+    note: 'Vinyl & guitar collage · 4 shots',
+    nw: 838,
+    nh: 2000,
+    slots: [
+      { x: 231, y: 124,  w: 505, h: 367, r: 0 },
+      { x: 231, y: 546,  w: 505, h: 367, r: 0 },
+      { x: 231, y: 959,  w: 505, h: 344, r: 0 },
+      { x: 231, y: 1344, w: 505, h: 340, r: 0 },
+    ],
+    paintBg(ctx, w, h) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    },
+    async paintBgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/jazz-guitar.jpg');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+    },
+    paintFg() {},
+    async paintFgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/jazz-guitar-fg.png');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        // Fallback: no foreground overlay if image fails to load
       }
     },
   },
