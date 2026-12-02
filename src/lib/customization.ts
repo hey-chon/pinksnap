@@ -729,7 +729,8 @@ export type ArtisanTemplateId =
   | 'mora'
   | 'on-this-clean-black'
   | 'polkadots'
-  | 'jazz-guitar';
+  | 'jazz-guitar'
+  | 'hollywood';
 
 export interface ArtisanSlot {
   /** Absolute pixel position at 1× scale */
@@ -1464,6 +1465,41 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
     async paintFgAsync(ctx, w, h) {
       try {
         const img = await loadImg('/templates/jazz-guitar-fg.png');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        // Fallback: no foreground overlay if image fails to load
+      }
+    },
+  },
+  {
+    id: 'hollywood',
+    label: 'Hollywood',
+    note: 'Glitter cinema & disco · 4 shots',
+    nw: 974,
+    nh: 2000,
+    slots: [
+      { x: 212, y: 196,  w: 512, h: 408, r: 0 },
+      { x: 212, y: 637,  w: 512, h: 357, r: 0 },
+      { x: 212, y: 1027, w: 512, h: 341, r: 0 },
+      { x: 212, y: 1400, w: 512, h: 391, r: 0 },
+    ],
+    paintBg(ctx, w, h) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    },
+    async paintBgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/hollywood.jpg');
+        ctx.drawImage(img, 0, 0, w, h);
+      } catch {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+    },
+    paintFg() {},
+    async paintFgAsync(ctx, w, h) {
+      try {
+        const img = await loadImg('/templates/hollywood-fg.png');
         ctx.drawImage(img, 0, 0, w, h);
       } catch {
         // Fallback: no foreground overlay if image fails to load
