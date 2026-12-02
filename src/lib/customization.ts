@@ -1439,16 +1439,16 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
     id: 'jazz-guitar',
     label: 'Jazz Guitar',
     note: 'Vinyl & guitar collage · 4 shots',
-    nw: 838,
+    nw: 600,
     nh: 2000,
     slots: [
-      { x: 231, y: 124,  w: 505, h: 367, r: 0 },
-      { x: 231, y: 546,  w: 505, h: 367, r: 0 },
-      { x: 231, y: 959,  w: 505, h: 344, r: 0 },
-      { x: 231, y: 1344, w: 505, h: 340, r: 0 },
+      { x: 32, y: 97,   w: 542, h: 380, r: 0 },
+      { x: 32, y: 530,  w: 542, h: 379, r: 0 },
+      { x: 32, y: 954,  w: 542, h: 355, r: 0 },
+      { x: 32, y: 1348, w: 542, h: 352, r: 0 },
     ],
     paintBg(ctx, w, h) {
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#4a0a0d';
       ctx.fillRect(0, 0, w, h);
     },
     async paintBgAsync(ctx, w, h) {
@@ -1456,7 +1456,7 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
         const img = await loadImg('/templates/jazz-guitar.jpg');
         ctx.drawImage(img, 0, 0, w, h);
       } catch {
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#4a0a0d';
         ctx.fillRect(0, 0, w, h);
       }
     },
