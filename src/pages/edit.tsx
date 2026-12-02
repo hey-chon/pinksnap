@@ -699,16 +699,7 @@ export default function Edit() {
       <TopNav onBack={() => window.location.reload()} />
 
       <main className="relative z-10 flex-1 min-h-0 overflow-y-auto xl:overflow-hidden flex flex-col items-center px-4 pt-3 pb-24 sm:px-6 sm:pt-4 xl:pb-10 scrollbar-hide">
-        {/* Booth Header */}
-        <div className="text-center mb-4 sm:mb-5 w-full max-w-4xl shrink-0">
-          <h1 className="font-hero text-[2.2rem] leading-[0.96] sm:text-4xl md:text-5xl mb-2 text-foreground">
-            CURATE YOUR <span className="text-primary">KEEPSAKE.</span>
-          </h1>
-          <p className="text-[11.5px] sm:text-xs font-semibold text-foreground/50 uppercase tracking-[0.2em] leading-relaxed">
-            Inspect your strip, calibrate analog film tone & select custom frame
-          </p>
-        </div>
-
+       
         <div className="flex flex-col xl:flex-row gap-6 sm:gap-8 xl:gap-10 w-full max-w-[1540px] items-center xl:items-start justify-center">
 
           {/* ── LEFT: Preview Container (Lightbox easel housing) ── */}
