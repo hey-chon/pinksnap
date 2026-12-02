@@ -1475,16 +1475,16 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
     id: 'hollywood',
     label: 'Hollywood',
     note: 'Glitter cinema & disco · 4 shots',
-    nw: 974,
+    nw: 750,
     nh: 2000,
     slots: [
-      { x: 212, y: 196,  w: 512, h: 408, r: 0 },
-      { x: 212, y: 637,  w: 512, h: 357, r: 0 },
-      { x: 212, y: 1027, w: 512, h: 341, r: 0 },
-      { x: 212, y: 1400, w: 512, h: 391, r: 0 },
+      { x: 108, y: 165,  w: 534, h: 426, r: 0 },
+      { x: 108, y: 622,  w: 534, h: 374, r: 0 },
+      { x: 108, y: 1027, w: 534, h: 357, r: 0 },
+      { x: 108, y: 1414, w: 534, h: 409, r: 0 },
     ],
     paintBg(ctx, w, h) {
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#7a050a';
       ctx.fillRect(0, 0, w, h);
     },
     async paintBgAsync(ctx, w, h) {
@@ -1492,7 +1492,7 @@ export const ARTISAN_TEMPLATES: ArtisanTemplate[] = [
         const img = await loadImg('/templates/hollywood.jpg');
         ctx.drawImage(img, 0, 0, w, h);
       } catch {
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#7a050a';
         ctx.fillRect(0, 0, w, h);
       }
     },
