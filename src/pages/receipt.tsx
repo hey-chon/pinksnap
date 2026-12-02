@@ -300,9 +300,14 @@ export default function Receipt() {
           from { opacity: 0; }
           to { opacity: 1; }
         }
+        @keyframes iosSheetRiseUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+        }
         .receipt-enter { animation: receiptSlideDown 0.7s cubic-bezier(.34,1.56,.64,1) both; }
         .receipt-fade { animation: receiptFadeIn 0.5s ease both 0.8s; }
         .receipt-fade-late { animation: receiptFadeIn 0.5s ease both 1.2s; }
+        .ios-sheet-rise { animation: iosSheetRiseUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
         @media print {
           @page { margin: 0; }
           html, body { background: white !important; margin: 0; padding: 0; }
@@ -603,33 +608,43 @@ export default function Receipt() {
     </div>
   </div>
 
-  {/* iOS Safari Save Image Modal / Choice Prompt */}
+  {/* iOS Safari Save Image Bottom Sheet */}
   {showIosSaveModal && latestMemory?.url && (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 print:hidden">
-      <div className="bg-white dark:bg-zinc-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border border-black/10 dark:border-white/10 animate-in slide-in-from-bottom duration-300">
-        <div className="w-12 h-12 bg-pink-100 dark:bg-pink-950/50 rounded-2xl flex items-center justify-center mx-auto mb-3">
-          <Download className="w-6 h-6 text-[#f53d89]" />
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 print:hidden"
+      style={{ animation: 'receiptFadeIn 0.25s ease both' }}
+      onClick={() => setShowIosSaveModal(false)}
+    >
+      <div
+        className="ios-sheet-rise w-full max-w-md bg-white text-black rounded-t-[28px] border-t border-black/10 px-6 pt-3.5 pb-[max(2rem,env(safe-area-inset-bottom))] min-h-[44svh] flex flex-col justify-between shadow-[0_-10px_40px_rgba(0,0,0,0.18)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Minimalist handle bar */}
+        <div className="w-10 h-1 rounded-full bg-black/15 mx-auto" />
+
+        {/* Clean B&W wrap-up message */}
+        <div className="my-auto py-6 text-center">
+          <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-black/45 mb-2">
+            PINKSNAP
+          </p>
+          <h3 className="font-mono text-lg font-bold tracking-tight text-black">
+            Your strip is ready
+          </h3>
+          <p className="font-mono text-xs text-black/55 mt-2">
+            Tap below, then choose &ldquo;Save Image&rdquo;.
+          </p>
         </div>
-        <h3 className="font-hero text-lg text-foreground mb-1 tracking-wide uppercase">
-          PHOTO STRIP PRINTED!
-        </h3>
-        <p className="text-xs text-foreground/70 mb-5 leading-relaxed">
-          Tap below to open iOS save choices and select <span className="font-bold text-foreground">"Save Image"</span> to save directly to your Photos app.
-        </p>
+
+        {/* Single B&W action button */}
         <button
+          type="button"
           onClick={() => {
             setShowIosSaveModal(false);
             void handleSaveStrip();
           }}
-          className="w-full py-3.5 px-4 bg-gradient-to-r from-[#f53d89] to-[#ff4d94] text-white font-black text-xs sm:text-sm tracking-wider uppercase rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 active:scale-[0.98] transition-transform cursor-pointer"
+          className="w-full py-4 px-5 bg-black text-white font-mono font-bold text-xs tracking-[0.2em] uppercase rounded-xl active:scale-[0.98] transition-transform cursor-pointer"
         >
-          <Share2 className="w-4 h-4" /> SAVE IMAGE TO PHOTOS
-        </button>
-        <button
-          onClick={() => setShowIosSaveModal(false)}
-          className="w-full mt-2.5 py-2.5 text-xs font-semibold text-foreground/50 hover:text-foreground transition-colors cursor-pointer"
-        >
-          I'LL DO IT LATER
+          Save to Photos
         </button>
       </div>
     </div>
