@@ -254,7 +254,7 @@ export default function Home() {
           </div>
         </div>
         {/* ── Hero ── */}
-        <div className="text-center z-10 max-w-3xl lg:max-w-5xl mx-auto min-h-[calc(100svh-4rem)] flex flex-col items-center justify-start sm:justify-center pt-[14svh] sm:pt-14 pb-16 px-4 sm:px-6">
+        <div className="text-center z-10 max-w-3xl lg:max-w-5xl mx-auto min-h-[calc(100svh-4rem)] flex flex-col items-center justify-start sm:justify-center pt-[calc(30px+14svh)] sm:pt-14 pb-16 px-4 sm:px-6">
           <AxolotlHoldingBadge />
 
           <h1 className="home-hero-item font-hero text-[clamp(2.75rem,11.5vw,3.75rem)] sm:text-[clamp(2.5rem,9vw,4.5rem)] lg:text-[5.5rem] xl:text-[6.2rem] tracking-tight sm:tracking-normal text-foreground mt-4 sm:mt-5 lg:mt-7 mb-3 sm:mb-4 lg:mb-5 leading-[.9]">
