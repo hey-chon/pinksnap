@@ -519,18 +519,37 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       try { sessionStorage.removeItem('ps_latest_strip'); } catch {}
     }
 
+    // Remove from localStorage backup so it never resurrects on reload
+    try {
+      const raw = localStorage.getItem('pinksnap-memories');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          localStorage.setItem(
+            'pinksnap-memories',
+            JSON.stringify(parsed.filter((m: any) => m.id !== id)),
+          );
+        }
+      }
+    } catch {}
+
     if (!user?.id) return;
     const memory = savedMemories.find(m => m.id === id);
     if (!memory) return;
 
-    deleteCloudMemory(user.id, id, memory.url).catch(() => {});
+    deleteCloudMemory(user.id, id, memory.url).catch((err) => {
+      console.warn('[PinkSnap Cloud] Delete failed:', err);
+    });
   }, [user?.id, savedMemories, latestStrip]);
 
   const clearAllMemories = useCallback(async () => {
     const previous = [...savedMemories];
     setSavedMemories([]);
     setLatestStrip(null);
-    try { sessionStorage.removeItem('ps_latest_strip'); } catch {}
+    try {
+      sessionStorage.removeItem('ps_latest_strip');
+      localStorage.removeItem('pinksnap-memories');
+    } catch {}
 
     if (!user?.id) return;
     try {
