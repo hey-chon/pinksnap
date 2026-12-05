@@ -328,24 +328,26 @@ export function HomePurposeSection() {
       {/* Act 2: Stage Lighting Rig attached to top (right below navbar when pinned) */}
       <div
         ref={rigRef}
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[260px] sm:w-[340px] md:w-[390px] opacity-0 z-10 will-change-[opacity,transform]"
+        className="pointer-events-none absolute top-0 inset-x-0 flex justify-center opacity-0 z-10 will-change-[opacity,transform]"
         aria-hidden="true"
       >
-        <img
-          src="/stage-rig.png"
-          alt=""
-          className="w-full h-auto block select-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.22)]"
-          draggable={false}
-        />
-        {/* Volumetric Spotlight Beams */}
-        <div
-          className="absolute top-[55%] left-1/2 -translate-x-1/2 w-[420px] sm:w-[560px] h-[340px] sm:h-[420px] -z-10 pointer-events-none"
-          style={{
-            background:
-              'conic-gradient(from 152deg at 50% 0%, rgba(255,255,255,0.42) 0deg, rgba(245,61,137,0.24) 26deg, rgba(255,255,255,0.35) 56deg, transparent 64deg)',
-            filter: 'blur(18px)',
-          }}
-        />
+        <div className="relative w-[280px] sm:w-[360px] md:w-[420px]">
+          <img
+            src="/stage-rig.png"
+            alt=""
+            className="w-full h-auto block select-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.22)]"
+            draggable={false}
+          />
+          {/* Volumetric Spotlight Beams */}
+          <div
+            className="absolute top-[78%] left-1/2 -translate-x-1/2 w-[460px] sm:w-[620px] h-[360px] sm:h-[440px] -z-10 pointer-events-none"
+            style={{
+              background:
+                'conic-gradient(from 152deg at 50% 0%, rgba(255,255,255,0.48) 0deg, rgba(245,61,137,0.28) 26deg, rgba(255,255,255,0.4) 56deg, transparent 64deg)',
+              filter: 'blur(18px)',
+            }}
+          />
+        </div>
       </div>
 
       {/* Act 2: Jera The Axolotl + Camera Flashes + Confetti */}
