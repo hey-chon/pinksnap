@@ -51,39 +51,40 @@ export function HomePurposeSection() {
     }
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          scroller,
-          start: 'top top',
-          end: '+=160%',
-          pin: true,
-          pinType: 'transform',
-          anticipatePin: 1,
-          scrub: 1.2,
-        },
-      });
-
       if (ruleRef.current) {
-        tl.fromTo(
+        gsap.fromTo(
           ruleRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.25, ease: 'power2.out' },
-          0,
+          {
+            scaleX: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: section,
+              scroller,
+              start: 'top 82%',
+              end: 'top 52%',
+              scrub: 0.6,
+            },
+          },
         );
       }
 
-      tl.fromTo(
+      gsap.fromTo(
         words,
-        { opacity: 0.12, y: 14 },
+        { opacity: 0.16, y: 12 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.08,
-          duration: 0.5,
+          stagger: 0.06,
           ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            scroller,
+            start: 'top 78%',
+            end: 'center 46%',
+            scrub: 0.75,
+          },
         },
-        0.05,
       );
     }, sectionRef);
 
@@ -95,7 +96,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full max-w-5xl mx-auto min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 py-16"
+      className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-10 py-24 sm:py-36 lg:py-44"
     >
       <div className="flex flex-col items-start">
         <p
@@ -107,15 +108,15 @@ export function HomePurposeSection() {
 
         <div
           ref={ruleRef}
-          className="w-14 h-[2px] bg-primary origin-left mb-7 sm:mb-9"
+          className="w-14 h-[2px] bg-primary/80 origin-left mb-7 sm:mb-9"
           aria-hidden="true"
         />
 
-        <p className="font-hero text-[2.2rem] sm:text-[3.3rem] md:text-[4rem] lg:text-[4.6rem] tracking-[0.02em] leading-[1.06] text-[#1c1018] uppercase select-none">
+        <p className="font-sans text-[2.1rem] sm:text-[3rem] md:text-[3.6rem] lg:text-[4.25rem] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1c1018] select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.24em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.25em] will-change-[opacity,transform] ${
                 word.accent ? 'text-primary' : ''
               }`}
             >
