@@ -195,7 +195,7 @@ export function HomePurposeSection() {
           <div className="w-[220px] sm:w-[270px] md:w-[310px] drop-shadow-[0_18px_36px_rgba(208,67,111,0.22)]">
             <AxolotlSvg
               mood="happy"
-              armPose="wave"
+              armPose="default"
               lookOffset={lookOffset}
               className="w-full h-auto block select-none"
             />
