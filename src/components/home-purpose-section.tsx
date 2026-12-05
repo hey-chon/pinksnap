@@ -51,40 +51,39 @@ export function HomePurposeSection() {
     }
 
     const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          scroller,
+          start: 'top top',
+          end: '+=160%',
+          pin: true,
+          pinType: 'transform',
+          anticipatePin: 1,
+          scrub: 1.2,
+        },
+      });
+
       if (ruleRef.current) {
-        gsap.fromTo(
+        tl.fromTo(
           ruleRef.current,
           { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              scroller,
-              start: 'top 82%',
-              end: 'top 52%',
-              scrub: 0.6,
-            },
-          },
+          { scaleX: 1, duration: 0.25, ease: 'power2.out' },
+          0,
         );
       }
 
-      gsap.fromTo(
+      tl.fromTo(
         words,
-        { opacity: 0.16, y: 12 },
+        { opacity: 0.14, y: 14 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.06,
+          stagger: 0.08,
+          duration: 0.5,
           ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            scroller,
-            start: 'top 78%',
-            end: 'center 46%',
-            scrub: 0.75,
-          },
         },
+        0.05,
       );
     }, sectionRef);
 
@@ -96,7 +95,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-10 py-24 sm:py-36 lg:py-44"
+      className="relative z-10 w-full max-w-5xl mx-auto min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 py-20"
     >
       <div className="flex flex-col items-start">
         <p
