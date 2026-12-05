@@ -347,36 +347,24 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: Full-bleed Stage Backdrop (dark crimson radial + centered, properly-proportioned pedestal) */}
+      {/* Act 2: Full-bleed 3D Red Stage Backdrop (extends -top-14 to eliminate desktop-zoom-95 pin gap) */}
       <div
         ref={stageBgRef}
-        className="pointer-events-none absolute -top-10 -bottom-10 inset-x-0 opacity-0 z-0 will-change-opacity flex items-end justify-center"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 48%, #7d1016 0%, #340307 58%, #100102 100%)',
-        }}
+        className="pointer-events-none absolute -top-14 -bottom-14 inset-x-0 opacity-0 z-0 will-change-opacity"
         aria-hidden="true"
       >
-        <div className="relative w-[340px] sm:w-[440px] md:w-[500px] lg:w-[540px] mb-10">
-          <img
-            src="/stage-backdrop.jpg"
-            alt=""
-            className="w-full h-auto block select-none"
-            style={{
-              WebkitMaskImage:
-                'radial-gradient(ellipse 72% 78% at 50% 62%, black 48%, transparent 96%)',
-              maskImage:
-                'radial-gradient(ellipse 72% 78% at 50% 62%, black 48%, transparent 96%)',
-            }}
-            draggable={false}
-          />
-        </div>
+        <img
+          src="/stage-backdrop.jpg"
+          alt=""
+          className="w-full h-full object-cover object-bottom select-none"
+          draggable={false}
+        />
       </div>
 
       {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar & aimed at Jera */}
       <div
         ref={rigRef}
-        className="pointer-events-none absolute top-0 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
+        className="pointer-events-none absolute -top-10 sm:-top-12 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
         aria-hidden="true"
       >
         {/* Left Side Rig — mirrored so lights angle inward toward Jera */}
