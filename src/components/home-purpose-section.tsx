@@ -155,7 +155,7 @@ export function HomePurposeSection() {
           trigger: section,
           scroller,
           start: 'top top',
-          end: '+=240%',
+          end: '+=320%',
           pin: true,
           pinType: 'transform',
           anticipatePin: 1,
@@ -242,7 +242,7 @@ export function HomePurposeSection() {
       }
 
       // Hold Jera cleanly before unpinning
-      tl.to({}, { duration: 0.35 });
+      tl.to({}, { duration: 0.6 });
     }, sectionRef);
 
     return () => {
@@ -347,18 +347,30 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: Full-bleed Stage Backdrop (fills entire section up to navbar) */}
+      {/* Act 2: Full-bleed Stage Backdrop (dark crimson radial + centered, properly-proportioned pedestal) */}
       <div
         ref={stageBgRef}
-        className="pointer-events-none absolute inset-0 opacity-0 z-0 will-change-opacity"
+        className="pointer-events-none absolute -top-10 -bottom-10 inset-x-0 opacity-0 z-0 will-change-opacity flex items-end justify-center"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 48%, #7d1016 0%, #340307 58%, #100102 100%)',
+        }}
         aria-hidden="true"
       >
-        <img
-          src="/stage-backdrop.jpg"
-          alt=""
-          className="w-full h-full object-cover object-[50%_76%] select-none"
-          draggable={false}
-        />
+        <div className="relative w-[340px] sm:w-[440px] md:w-[500px] lg:w-[540px] mb-10">
+          <img
+            src="/stage-backdrop.jpg"
+            alt=""
+            className="w-full h-auto block select-none"
+            style={{
+              WebkitMaskImage:
+                'radial-gradient(ellipse 72% 78% at 50% 62%, black 48%, transparent 96%)',
+              maskImage:
+                'radial-gradient(ellipse 72% 78% at 50% 62%, black 48%, transparent 96%)',
+            }}
+            draggable={false}
+          />
+        </div>
       </div>
 
       {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar & aimed at Jera */}
@@ -461,11 +473,11 @@ export function HomePurposeSection() {
             </div>
           ))}
 
-        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[26svh] sm:pb-[27svh]">
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[170px] sm:pb-[220px] md:pb-[250px] lg:pb-[270px]">
           <div className="relative flex flex-col items-center">
-            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] bg-primary/20 rounded-full blur-[90px] -z-10" />
+            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[360px] h-[260px] sm:h-[360px] bg-primary/20 rounded-full blur-[85px] -z-10" />
             <div
-              className={`w-[210px] sm:w-[260px] md:w-[300px] lg:w-[330px] ${
+              className={`w-[175px] sm:w-[215px] md:w-[240px] lg:w-[260px] ${
                 isStageActive ? 'jera-character-bounce' : ''
               }`}
             >
@@ -476,15 +488,15 @@ export function HomePurposeSection() {
                 className="w-full h-auto block select-none"
               />
             </div>
-            {/* Grounded contact shadow on the red satin pedestal */}
+            {/* Grounded contact shadow on top of the red satin pedestal */}
             <div
-              className={`w-32 sm:w-44 h-3.5 rounded-full bg-[#240205]/70 blur-[5px] -mt-2 ${
+              className={`w-28 sm:w-36 h-3 rounded-full bg-[#240205]/75 blur-[4px] -mt-2 ${
                 isStageActive ? 'jera-floor-shadow' : ''
               }`}
               aria-hidden="true"
             />
           </div>
-          <p className="absolute bottom-7 sm:bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.08em] uppercase text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+          <p className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.08em] uppercase text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
             Jera The <span className="text-primary">Axolotl</span>
           </p>
         </div>
