@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AxolotlSvg } from '@/components/axolotl/axolotl-svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,6 +33,9 @@ const STATEMENT_WORDS: Array<{ text: string; accent?: boolean }> = [
 export function HomePurposeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
+  const quoteGroupRef = useRef<HTMLDivElement>(null);
+  const axolotlGroupRef = useRef<HTMLDivElement>(null);
+  const [lookOffset, setLookOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -47,6 +51,7 @@ export function HomePurposeSection() {
     if (prefersReducedMotion) {
       gsap.set(words, { opacity: 1, y: 0 });
       if (ruleRef.current) gsap.set(ruleRef.current, { scaleX: 1 });
+      if (axolotlGroupRef.current) gsap.set(axolotlGroupRef.current, { opacity: 0 });
       return;
     }
 
@@ -56,7 +61,7 @@ export function HomePurposeSection() {
           trigger: section,
           scroller,
           start: 'top top',
-          end: '+=160%',
+          end: '+=240%',
           pin: true,
           pinType: 'transform',
           anticipatePin: 1,
@@ -64,11 +69,12 @@ export function HomePurposeSection() {
         },
       });
 
+      // Act 1: Draw hairline rule & reveal quote word-by-word
       if (ruleRef.current) {
         tl.fromTo(
           ruleRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.25, ease: 'power2.out' },
+          { scaleX: 1, duration: 0.2, ease: 'power2.out' },
           0,
         );
       }
@@ -79,15 +85,68 @@ export function HomePurposeSection() {
         {
           opacity: 1,
           y: 0,
-          stagger: 0.08,
-          duration: 0.5,
+          stagger: 0.05,
+          duration: 0.35,
           ease: 'power2.out',
         },
-        0.05,
+        0.04,
       );
+
+      // Brief hold at full opacity before transition
+      tl.to({}, { duration: 0.25 });
+
+      // Act 2: Fade/lift quote out and bring the clean Axolotl in
+      if (quoteGroupRef.current) {
+        tl.to(quoteGroupRef.current, {
+          opacity: 0,
+          y: -28,
+          duration: 0.35,
+          ease: 'power2.inOut',
+        });
+      }
+
+      if (axolotlGroupRef.current) {
+        tl.fromTo(
+          axolotlGroupRef.current,
+          { opacity: 0, y: 36, scale: 0.94 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+          },
+          '-=0.12',
+        );
+      }
+
+      // Hold the axolotl cleanly before unpinning
+      tl.to({}, { duration: 0.3 });
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  // Subtle eye-tracking for the axolotl on desktop
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || !axolotlGroupRef.current) return;
+      const rect = axolotlGroupRef.current.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.42;
+      const dx = (e.clientX - cx) / (window.innerWidth || 1);
+      const dy = (e.clientY - cy) / (window.innerHeight || 1);
+      setLookOffset({
+        x: Number(Math.max(-16, Math.min(16, dx * 24)).toFixed(1)),
+        y: Number(Math.max(-10, Math.min(10, dy * 16)).toFixed(1)),
+      });
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
   }, []);
 
   return (
@@ -97,7 +156,8 @@ export function HomePurposeSection() {
       aria-labelledby="purpose-heading"
       className="relative z-10 w-full max-w-5xl mx-auto min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 py-20"
     >
-      <div className="flex flex-col items-start">
+      {/* Act 1: Editorial Quote */}
+      <div ref={quoteGroupRef} className="flex flex-col items-start will-change-[opacity,transform]">
         <p
           id="purpose-heading"
           className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#1c1018]/60 mb-4 sm:mb-5"
@@ -123,6 +183,27 @@ export function HomePurposeSection() {
             </span>
           ))}
         </p>
+      </div>
+
+      {/* Act 2: Clean Axolotl Reveal (rides in after quote exits) */}
+      <div
+        ref={axolotlGroupRef}
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 opacity-0 will-change-[opacity,transform]"
+      >
+        <div className="relative flex flex-col items-center">
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[340px] h-[260px] sm:h-[340px] bg-primary/20 rounded-full blur-[80px] -z-10" />
+          <div className="w-[220px] sm:w-[270px] md:w-[310px] drop-shadow-[0_18px_36px_rgba(208,67,111,0.22)]">
+            <AxolotlSvg
+              mood="happy"
+              armPose="wave"
+              lookOffset={lookOffset}
+              className="w-full h-auto block select-none"
+            />
+          </div>
+          <p className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#1c1018]/65 mt-5">
+            Ready when you are.
+          </p>
+        </div>
       </div>
     </section>
   );
