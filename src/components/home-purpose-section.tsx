@@ -337,14 +337,14 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar */}
+      {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar & aimed at Jera */}
       <div
         ref={rigRef}
-        className="pointer-events-none absolute top-0 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
+        className="pointer-events-none absolute -top-4 sm:-top-6 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
         aria-hidden="true"
       >
-        {/* Left Rig */}
-        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] -mt-1">
+        {/* Left Rig — angled inward toward Jera */}
+        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] rotate-[16deg] origin-top-left">
           <img
             src="/stage-rig.png"
             alt=""
@@ -352,17 +352,17 @@ export function HomePurposeSection() {
             draggable={false}
           />
           <div
-            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[340px] sm:h-[440px] -z-10"
+            className="absolute top-[72%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[380px] sm:h-[480px] -z-10 -rotate-[18deg] origin-top"
             style={{
               background:
-                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.42) 0deg, rgba(245,61,137,0.22) 24deg, rgba(255,255,255,0.34) 50deg, transparent 58deg)',
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.45) 0deg, rgba(245,61,137,0.25) 24deg, rgba(255,255,255,0.36) 50deg, transparent 58deg)',
               filter: 'blur(18px)',
             }}
           />
         </div>
 
-        {/* Center Rig */}
-        <div className="relative hidden sm:block w-[220px] md:w-[270px] lg:w-[310px] -mt-1">
+        {/* Center Rig — aimed straight down at Jera */}
+        <div className="relative hidden sm:block w-[220px] md:w-[270px] lg:w-[310px]">
           <img
             src="/stage-rig.png"
             alt=""
@@ -379,8 +379,8 @@ export function HomePurposeSection() {
           />
         </div>
 
-        {/* Right Rig */}
-        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] -mt-1">
+        {/* Right Rig — angled inward toward Jera */}
+        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] -rotate-[16deg] origin-top-right">
           <img
             src="/stage-rig.png"
             alt=""
@@ -388,10 +388,10 @@ export function HomePurposeSection() {
             draggable={false}
           />
           <div
-            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[340px] sm:h-[440px] -z-10"
+            className="absolute top-[72%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[380px] sm:h-[480px] -z-10 rotate-[18deg] origin-top"
             style={{
               background:
-                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.42) 0deg, rgba(245,61,137,0.22) 24deg, rgba(255,255,255,0.34) 50deg, transparent 58deg)',
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.45) 0deg, rgba(245,61,137,0.25) 24deg, rgba(255,255,255,0.36) 50deg, transparent 58deg)',
               filter: 'blur(18px)',
             }}
           />
