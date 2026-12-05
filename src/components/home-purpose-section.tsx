@@ -33,12 +33,12 @@ const STATEMENT_WORDS: Array<{ text: string; accent?: boolean }> = [
 const CONFETTI_COLORS = ['#f53d89', '#ff85b3', '#ffd166', '#78f2ff', '#ffffff', '#ff5c8a'];
 
 const CAMERA_FLASHES = [
-  { top: '24%', left: '12%', delay: '0s', duration: '2.1s' },
-  { top: '30%', right: '10%', delay: '0.7s', duration: '1.9s' },
-  { top: '58%', left: '8%', delay: '1.25s', duration: '2.3s' },
-  { top: '52%', right: '13%', delay: '0.35s', duration: '2.0s' },
-  { top: '72%', left: '18%', delay: '1.65s', duration: '2.2s' },
-  { top: '70%', right: '18%', delay: '1.05s', duration: '1.85s' },
+  { top: '26%', left: '8%', delay: '0s', duration: '1.6s', size: 68 },
+  { top: '28%', right: '9%', delay: '0.55s', duration: '1.45s', size: 74 },
+  { top: '52%', left: '6%', delay: '0.95s', duration: '1.75s', size: 62 },
+  { top: '48%', right: '7%', delay: '0.25s', duration: '1.55s', size: 70 },
+  { top: '70%', left: '15%', delay: '1.25s', duration: '1.7s', size: 58 },
+  { top: '68%', right: '15%', delay: '0.8s', duration: '1.5s', size: 64 },
 ];
 
 export function HomePurposeSection() {
@@ -73,7 +73,7 @@ export function HomePurposeSection() {
     }
 
     const originX = W * 0.5;
-    const originY = H * 0.5;
+    const originY = H * 0.52;
     const count = 90;
 
     const particles = Array.from({ length: count }, () => {
@@ -160,7 +160,7 @@ export function HomePurposeSection() {
           anticipatePin: 1,
           scrub: 1.2,
           onUpdate: (self) => {
-            const active = self.progress >= 0.56;
+            const active = self.progress >= 0.54;
             setIsStageActive(active);
             if (self.progress >= 0.62 && !confettiFiredRef.current) {
               confettiFiredRef.current = true;
@@ -196,14 +196,14 @@ export function HomePurposeSection() {
       );
 
       // Brief hold at full opacity before transition
-      tl.to({}, { duration: 0.25 });
+      tl.to({}, { duration: 0.22 });
 
-      // Act 2: Fade/lift quote out and bring Stage Rig + Spotlights + Jera The Axolotl in
+      // Act 2: Fade/lift quote out and bring Stage Rigs + Spotlights + Jera The Axolotl in
       if (quoteGroupRef.current) {
         tl.to(quoteGroupRef.current, {
           opacity: 0,
           y: -28,
-          duration: 0.35,
+          duration: 0.3,
           ease: 'power2.inOut',
         });
       }
@@ -211,29 +211,28 @@ export function HomePurposeSection() {
       if (rigRef.current) {
         tl.fromTo(
           rigRef.current,
-          { opacity: 0, y: -40 },
-          { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-          '-=0.18',
+          { opacity: 0, y: -32 },
+          { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' },
+          '-=0.15',
         );
       }
 
       if (axolotlGroupRef.current) {
         tl.fromTo(
           axolotlGroupRef.current,
-          { opacity: 0, y: 36, scale: 0.88 },
+          { opacity: 0, y: 32 },
           {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 0.45,
-            ease: 'back.out(1.4)',
+            duration: 0.4,
+            ease: 'power2.out',
           },
           '-=0.25',
         );
       }
 
       // Hold Jera cleanly before unpinning
-      tl.to({}, { duration: 0.3 });
+      tl.to({}, { duration: 0.35 });
     }, sectionRef);
 
     return () => {
@@ -272,32 +271,45 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full max-w-5xl mx-auto min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 py-20 overflow-hidden"
+      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-hidden"
     >
       <style>{`
-        @keyframes jeraJoyBounce {
-          0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
-          25% { transform: translateY(-13px) rotate(-2deg) scale(1.02, 0.98); }
-          50% { transform: translateY(-2px) rotate(0deg) scale(0.98, 1.02); }
-          75% { transform: translateY(-11px) rotate(2deg) scale(1.02, 0.98); }
+        @keyframes jeraCharacterBounce {
+          0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+          18% { transform: translateY(2px) scaleY(0.95) scaleX(1.04); }
+          48% { transform: translateY(-16px) scaleY(1.03) scaleX(0.98); }
+          75% { transform: translateY(0) scaleY(0.97) scaleX(1.02); }
         }
-        .jera-joy-bounce {
-          animation: jeraJoyBounce 2.2s ease-in-out infinite;
+        @keyframes jeraFloorShadow {
+          0%, 100% { transform: scaleX(1); opacity: 0.28; }
+          18% { transform: scaleX(1.06); opacity: 0.34; }
+          48% { transform: scaleX(0.76); opacity: 0.14; }
+          75% { transform: scaleX(1.03); opacity: 0.3; }
+        }
+        .jera-character-bounce {
+          animation: jeraCharacterBounce 1.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+          transform-origin: bottom center;
+        }
+        .jera-floor-shadow {
+          animation: jeraFloorShadow 1.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
         }
         @keyframes cameraFlashPop {
-          0%, 78%, 100% { opacity: 0; transform: scale(0.35); }
-          83% { opacity: 0.95; transform: scale(1.15); }
-          89% { opacity: 0.35; transform: scale(0.95); }
-          94% { opacity: 0.75; transform: scale(1.08); }
+          0%, 72%, 100% { opacity: 0; transform: scale(0.25) rotate(0deg); }
+          77% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+          83% { opacity: 0.25; transform: scale(0.85) rotate(12deg); }
+          88% { opacity: 0.9; transform: scale(1.1) rotate(-8deg); }
         }
         .camera-flash-pop {
-          animation: cameraFlashPop var(--flash-dur, 2s) ease-out infinite;
+          animation: cameraFlashPop var(--flash-dur, 1.6s) ease-out infinite;
           animation-delay: var(--flash-delay, 0s);
         }
       `}</style>
 
       {/* Act 1: Editorial Quote */}
-      <div ref={quoteGroupRef} className="flex flex-col items-start will-change-[opacity,transform]">
+      <div
+        ref={quoteGroupRef}
+        className="w-full max-w-5xl mx-auto px-6 sm:px-10 py-20 flex flex-col items-start will-change-[opacity,transform]"
+      >
         <p
           id="purpose-heading"
           className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#1c1018]/60 mb-4 sm:mb-5"
@@ -325,35 +337,71 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: Stage Lighting Rig attached to top (right below navbar when pinned) */}
+      {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar */}
       <div
         ref={rigRef}
-        className="pointer-events-none absolute top-0 inset-x-0 flex justify-center opacity-0 z-10 will-change-[opacity,transform]"
+        className="pointer-events-none absolute top-0 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
         aria-hidden="true"
       >
-        <div className="relative w-[280px] sm:w-[360px] md:w-[420px]">
+        {/* Left Rig */}
+        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] -mt-1">
           <img
             src="/stage-rig.png"
             alt=""
-            className="w-full h-auto block select-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.22)]"
+            className="w-full h-auto block select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
             draggable={false}
           />
-          {/* Volumetric Spotlight Beams */}
           <div
-            className="absolute top-[78%] left-1/2 -translate-x-1/2 w-[460px] sm:w-[620px] h-[360px] sm:h-[440px] -z-10 pointer-events-none"
+            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[340px] sm:h-[440px] -z-10"
             style={{
               background:
-                'conic-gradient(from 152deg at 50% 0%, rgba(255,255,255,0.48) 0deg, rgba(245,61,137,0.28) 26deg, rgba(255,255,255,0.4) 56deg, transparent 64deg)',
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.42) 0deg, rgba(245,61,137,0.22) 24deg, rgba(255,255,255,0.34) 50deg, transparent 58deg)',
+              filter: 'blur(18px)',
+            }}
+          />
+        </div>
+
+        {/* Center Rig */}
+        <div className="relative hidden sm:block w-[220px] md:w-[270px] lg:w-[310px] -mt-1">
+          <img
+            src="/stage-rig.png"
+            alt=""
+            className="w-full h-auto block select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
+            draggable={false}
+          />
+          <div
+            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[360px] md:w-[460px] h-[380px] md:h-[480px] -z-10"
+            style={{
+              background:
+                'conic-gradient(from 152deg at 50% 0%, rgba(255,255,255,0.5) 0deg, rgba(245,61,137,0.28) 26deg, rgba(255,255,255,0.42) 56deg, transparent 64deg)',
+              filter: 'blur(18px)',
+            }}
+          />
+        </div>
+
+        {/* Right Rig */}
+        <div className="relative w-[135px] sm:w-[210px] md:w-[250px] lg:w-[280px] -mt-1">
+          <img
+            src="/stage-rig.png"
+            alt=""
+            className="w-full h-auto block select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
+            draggable={false}
+          />
+          <div
+            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[380px] h-[340px] sm:h-[440px] -z-10"
+            style={{
+              background:
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.42) 0deg, rgba(245,61,137,0.22) 24deg, rgba(255,255,255,0.34) 50deg, transparent 58deg)',
               filter: 'blur(18px)',
             }}
           />
         </div>
       </div>
 
-      {/* Act 2: Jera The Axolotl + Camera Flashes + Confetti */}
+      {/* Act 2: Jera The Axolotl + Grounded Shadow + Camera Flashes + Confetti */}
       <div
         ref={axolotlGroupRef}
-        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-16 sm:pt-20 px-6 opacity-0 will-change-[opacity,transform]"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-20 sm:pt-24 px-6 opacity-0 will-change-[opacity,transform]"
       >
         <canvas
           ref={confettiCanvasRef}
@@ -366,31 +414,34 @@ export function HomePurposeSection() {
           CAMERA_FLASHES.map((fl, i) => (
             <div
               key={i}
-              className="camera-flash-pop pointer-events-none absolute z-20"
+              className="camera-flash-pop pointer-events-none absolute z-30"
               style={
                 {
                   top: fl.top,
                   left: fl.left,
                   right: fl.right,
+                  width: fl.size,
+                  height: fl.size,
                   '--flash-delay': fl.delay,
                   '--flash-dur': fl.duration,
                 } as React.CSSProperties
               }
               aria-hidden="true"
             >
-              <div className="relative w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full bg-white/90 blur-md" />
-                <div className="absolute w-full h-[2px] bg-white rounded-full shadow-[0_0_14px_#fff]" />
-                <div className="absolute h-full w-[2px] bg-white rounded-full shadow-[0_0_14px_#fff]" />
+              <div className="relative w-full h-full flex items-center justify-center">
+                <div className="absolute inset-1 rounded-full bg-white blur-md" />
+                <div className="absolute w-full h-[3px] bg-white rounded-full shadow-[0_0_18px_#fff,0_0_28px_rgba(245,61,137,0.6)]" />
+                <div className="absolute h-full w-[3px] bg-white rounded-full shadow-[0_0_18px_#fff,0_0_28px_rgba(245,61,137,0.6)]" />
+                <div className="w-3 h-3 rounded-full bg-white shadow-[0_0_20px_#fff]" />
               </div>
             </div>
           ))}
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] bg-primary/25 rounded-full blur-[90px] -z-10" />
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] bg-primary/25 rounded-full blur-[95px] -z-10" />
           <div
-            className={`w-[250px] sm:w-[320px] md:w-[370px] lg:w-[410px] drop-shadow-[0_22px_42px_rgba(208,67,111,0.28)] ${
-              isStageActive ? 'jera-joy-bounce' : ''
+            className={`w-[240px] sm:w-[300px] md:w-[350px] lg:w-[390px] ${
+              isStageActive ? 'jera-character-bounce' : ''
             }`}
           >
             <AxolotlSvg
@@ -400,6 +451,13 @@ export function HomePurposeSection() {
               className="w-full h-auto block select-none"
             />
           </div>
+          {/* Grounded stage floor shadow */}
+          <div
+            className={`w-36 sm:w-48 h-3.5 rounded-full bg-[#3a1222]/35 blur-[5px] -mt-2 ${
+              isStageActive ? 'jera-floor-shadow' : ''
+            }`}
+            aria-hidden="true"
+          />
           <p className="font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.06em] uppercase text-[#1c1018] mt-4">
             Jera The <span className="text-primary">Axolotl</span>
           </p>
