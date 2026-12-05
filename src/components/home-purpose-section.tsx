@@ -46,6 +46,7 @@ export function HomePurposeSection() {
   const ruleRef = useRef<HTMLDivElement>(null);
   const quoteGroupRef = useRef<HTMLDivElement>(null);
   const axolotlGroupRef = useRef<HTMLDivElement>(null);
+  const stageBgRef = useRef<HTMLDivElement>(null);
   const rigRef = useRef<HTMLDivElement>(null);
   const confettiCanvasRef = useRef<HTMLCanvasElement>(null);
   const confettiFiredRef = useRef(false);
@@ -208,6 +209,15 @@ export function HomePurposeSection() {
         });
       }
 
+      if (stageBgRef.current) {
+        tl.fromTo(
+          stageBgRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4, ease: 'power2.out' },
+          '-=0.22',
+        );
+      }
+
       if (rigRef.current) {
         tl.fromTo(
           rigRef.current,
@@ -337,6 +347,20 @@ export function HomePurposeSection() {
         </p>
       </div>
 
+      {/* Act 2: Full-bleed Stage Backdrop (fills entire section up to navbar) */}
+      <div
+        ref={stageBgRef}
+        className="pointer-events-none absolute inset-0 opacity-0 z-0 will-change-opacity"
+        aria-hidden="true"
+      >
+        <img
+          src="/stage-backdrop.jpg"
+          alt=""
+          className="w-full h-full object-cover object-[50%_76%] select-none"
+          draggable={false}
+        />
+      </div>
+
       {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar & aimed at Jera */}
       <div
         ref={rigRef}
@@ -437,28 +461,30 @@ export function HomePurposeSection() {
             </div>
           ))}
 
-        <div className="relative z-10 flex flex-col items-center">
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] bg-primary/25 rounded-full blur-[95px] -z-10" />
-          <div
-            className={`w-[240px] sm:w-[300px] md:w-[350px] lg:w-[390px] ${
-              isStageActive ? 'jera-character-bounce' : ''
-            }`}
-          >
-            <AxolotlSvg
-              mood="happy"
-              armPose="default"
-              lookOffset={lookOffset}
-              className="w-full h-auto block select-none"
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[26svh] sm:pb-[27svh]">
+          <div className="relative flex flex-col items-center">
+            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] bg-primary/20 rounded-full blur-[90px] -z-10" />
+            <div
+              className={`w-[210px] sm:w-[260px] md:w-[300px] lg:w-[330px] ${
+                isStageActive ? 'jera-character-bounce' : ''
+              }`}
+            >
+              <AxolotlSvg
+                mood="happy"
+                armPose="default"
+                lookOffset={lookOffset}
+                className="w-full h-auto block select-none"
+              />
+            </div>
+            {/* Grounded contact shadow on the red satin pedestal */}
+            <div
+              className={`w-32 sm:w-44 h-3.5 rounded-full bg-[#240205]/70 blur-[5px] -mt-2 ${
+                isStageActive ? 'jera-floor-shadow' : ''
+              }`}
+              aria-hidden="true"
             />
           </div>
-          {/* Grounded stage floor shadow */}
-          <div
-            className={`w-36 sm:w-48 h-3.5 rounded-full bg-[#3a1222]/35 blur-[5px] -mt-2 ${
-              isStageActive ? 'jera-floor-shadow' : ''
-            }`}
-            aria-hidden="true"
-          />
-          <p className="font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.06em] uppercase text-[#1c1018] mt-4">
+          <p className="absolute bottom-7 sm:bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.08em] uppercase text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
             Jera The <span className="text-primary">Axolotl</span>
           </p>
         </div>
