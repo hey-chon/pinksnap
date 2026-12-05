@@ -356,7 +356,7 @@ export function HomePurposeSection() {
         <img
           src="/stage-backdrop.jpg"
           alt=""
-          className="w-full h-full object-cover object-bottom select-none"
+          className="w-full h-full object-cover object-center select-none"
           draggable={false}
         />
       </div>
@@ -461,11 +461,11 @@ export function HomePurposeSection() {
             </div>
           ))}
 
-        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[20svh] sm:pb-[22svh]">
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center pt-14 sm:pt-16">
           <div className="relative flex flex-col items-center">
-            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[360px] h-[260px] sm:h-[360px] bg-primary/20 rounded-full blur-[85px] -z-10" />
+            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] bg-primary/20 rounded-full blur-[90px] -z-10" />
             <div
-              className={`w-[175px] sm:w-[215px] md:w-[240px] lg:w-[260px] ${
+              className={`w-[260px] sm:w-[320px] md:w-[380px] lg:w-[420px] ${
                 isStageActive ? 'jera-character-bounce' : ''
               }`}
             >
