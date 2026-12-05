@@ -281,7 +281,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-hidden"
+      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
     >
       <style>{`
         @keyframes jeraCharacterBounce {
@@ -473,7 +473,7 @@ export function HomePurposeSection() {
             </div>
           ))}
 
-        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[170px] sm:pb-[220px] md:pb-[250px] lg:pb-[270px]">
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-end pb-[20svh] sm:pb-[22svh]">
           <div className="relative flex flex-col items-center">
             <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[360px] h-[260px] sm:h-[360px] bg-primary/20 rounded-full blur-[85px] -z-10" />
             <div
