@@ -53,7 +53,7 @@ export function HomePurposeSection() {
   const [lookOffset, setLookOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isStageActive, setIsStageActive] = useState(false);
 
-  const fireConfettiBurst = useCallback(() => {
+  const fireConfettiBurst = useCallback((reverse = false) => {
     const canvas = confettiCanvasRef.current;
     if (!canvas) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -78,6 +78,23 @@ export function HomePurposeSection() {
 
     const particles = Array.from({ length: count }, () => {
       const angle = Math.random() * Math.PI * 2;
+      if (reverse) {
+        const dist = (90 + Math.random() * 210) * dpr;
+        return {
+          x: originX + Math.cos(angle) * dist,
+          y: originY + Math.sin(angle) * dist,
+          vx: -Math.cos(angle) * (8 + Math.random() * 10) * dpr,
+          vy: -Math.sin(angle) * (8 + Math.random() * 10) * dpr,
+          w: (6 + Math.random() * 7) * dpr,
+          h: (4 + Math.random() * 5) * dpr,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.28,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          alpha: 0.9,
+          drag: 0.95,
+          gravity: 0,
+        };
+      }
       const speed = (6 + Math.random() * 16) * dpr;
       return {
         x: originX,
@@ -100,12 +117,21 @@ export function HomePurposeSection() {
       let alive = 0;
 
       for (const p of particles) {
-        p.vx *= p.drag;
-        p.vy = p.vy * p.drag + p.gravity;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        p.alpha -= 0.012;
+        if (reverse) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.94;
+          p.vy *= 0.94;
+          p.rot += p.vRot;
+          p.alpha -= 0.032;
+        } else {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.alpha -= 0.012;
+        }
 
         if (p.alpha <= 0.02) continue;
         alive++;
@@ -164,9 +190,10 @@ export function HomePurposeSection() {
             setIsStageActive(active);
             if (self.progress >= 0.62 && !confettiFiredRef.current) {
               confettiFiredRef.current = true;
-              fireConfettiBurst();
-            } else if (self.progress < 0.45 && confettiFiredRef.current) {
+              fireConfettiBurst(false);
+            } else if (self.progress < 0.56 && confettiFiredRef.current) {
               confettiFiredRef.current = false;
+              fireConfettiBurst(true);
             }
           },
         },
@@ -340,7 +367,7 @@ export function HomePurposeSection() {
       {/* Act 2: Full-width Stage Lighting Rigs (Left, Center, Right) attached flush under navbar & aimed at Jera */}
       <div
         ref={rigRef}
-        className="pointer-events-none absolute top-0 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
+        className="pointer-events-none absolute -top-9 sm:-top-11 inset-x-0 flex items-start justify-between px-2 sm:px-6 lg:px-12 opacity-0 z-20 will-change-[opacity,transform]"
         aria-hidden="true"
       >
         {/* Left Side Rig — mirrored so lights angle inward toward Jera */}
