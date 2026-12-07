@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AxolotlSvg } from '@/components/axolotl/axolotl-svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,8 @@ export function HomePurposeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
   const quoteGroupRef = useRef<HTMLDivElement>(null);
+  const axolotlRef = useRef<HTMLDivElement>(null);
+  const [lookOffset, setLookOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -94,6 +97,27 @@ export function HomePurposeSection() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || !axolotlRef.current) return;
+      const rect = axolotlRef.current.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.45;
+      const dx = (e.clientX - cx) / (window.innerWidth || 1);
+      const dy = (e.clientY - cy) / (window.innerHeight || 1);
+      setLookOffset({
+        x: Number(Math.max(-14, Math.min(14, dx * 22)).toFixed(1)),
+        y: Number(Math.max(-8, Math.min(8, dy * 14)).toFixed(1)),
+      });
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, []);
+
   return (
     <section
       id="purpose-section"
@@ -107,11 +131,25 @@ export function HomePurposeSection() {
         aria-hidden="true"
       />
 
-      {/* Editorial Quote */}
+      {/* Editorial Quote with Pointing Axolotl */}
       <div
         ref={quoteGroupRef}
-        className="relative w-full max-w-5xl mx-auto px-6 sm:px-10 py-20 flex flex-col items-start will-change-[opacity,transform]"
+        className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 py-20 flex flex-col md:flex-row items-center md:items-end gap-8 md:gap-12 will-change-[opacity,transform]"
       >
+        {/* Jera pointing toward the Why I Built PinkSnap quote */}
+        <div
+          ref={axolotlRef}
+          className="w-40 sm:w-48 md:w-56 shrink-0 select-none"
+        >
+          <AxolotlSvg
+            mood="happy"
+            armPose="pointing-right"
+            lookOffset={lookOffset}
+            className="w-full h-auto block drop-shadow-[0_14px_28px_rgba(245,61,137,0.18)]"
+          />
+        </div>
+
+        <div className="flex-1 flex flex-col items-start text-left">
         <p
           id="purpose-heading"
           className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#1c1018]/55 mb-4 sm:mb-5"
@@ -125,11 +163,11 @@ export function HomePurposeSection() {
           aria-hidden="true"
         />
 
-        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.015em] leading-[1.22] text-[#1c1018]/90 select-none">
+        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.03em] leading-[1.14] text-[#1c1018]/90 select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.28em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.24em] will-change-[opacity,transform] ${
                 word.accent
                   ? 'font-semibold text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
                   : ''
@@ -139,6 +177,7 @@ export function HomePurposeSection() {
             </span>
           ))}
         </p>
+        </div>
       </div>
     </section>
   );
