@@ -379,10 +379,10 @@ export function HomePurposeSection() {
             draggable={false}
           />
           <div
-            className="absolute top-[60%] left-[45%] w-[260px] sm:w-[380px] h-[380px] sm:h-[480px] -z-10 -rotate-[24deg] origin-top"
+            className="absolute top-[55%] left-[60%] -translate-x-1/2 w-[240px] sm:w-[340px] h-[480px] sm:h-[720px] -z-10 -rotate-[38deg] origin-top"
             style={{
               background:
-                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.45) 0deg, rgba(245,61,137,0.25) 24deg, rgba(255,255,255,0.36) 50deg, transparent 58deg)',
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.48) 0deg, rgba(245,61,137,0.26) 24deg, rgba(255,255,255,0.38) 50deg, transparent 58deg)',
               filter: 'blur(18px)',
             }}
           />
@@ -397,7 +397,7 @@ export function HomePurposeSection() {
             draggable={false}
           />
           <div
-            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[360px] md:w-[460px] h-[380px] md:h-[480px] -z-10"
+            className="absolute top-[75%] left-1/2 -translate-x-1/2 w-[360px] md:w-[480px] h-[460px] md:h-[580px] -z-10"
             style={{
               background:
                 'conic-gradient(from 152deg at 50% 0%, rgba(255,255,255,0.5) 0deg, rgba(245,61,137,0.28) 26deg, rgba(255,255,255,0.42) 56deg, transparent 64deg)',
@@ -415,10 +415,10 @@ export function HomePurposeSection() {
             draggable={false}
           />
           <div
-            className="absolute top-[60%] right-[45%] w-[260px] sm:w-[380px] h-[380px] sm:h-[480px] -z-10 rotate-[24deg] origin-top"
+            className="absolute top-[55%] right-[60%] translate-x-1/2 w-[240px] sm:w-[340px] h-[480px] sm:h-[720px] -z-10 rotate-[38deg] origin-top"
             style={{
               background:
-                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.45) 0deg, rgba(245,61,137,0.25) 24deg, rgba(255,255,255,0.36) 50deg, transparent 58deg)',
+                'conic-gradient(from 154deg at 50% 0%, rgba(255,255,255,0.48) 0deg, rgba(245,61,137,0.26) 24deg, rgba(255,255,255,0.38) 50deg, transparent 58deg)',
               filter: 'blur(18px)',
             }}
           />
