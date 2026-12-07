@@ -361,55 +361,80 @@ export function HomePurposeSection() {
           aria-hidden="true"
         />
 
-        {/* Minimalist Viewfinder Frame */}
-        <div className="relative z-10 w-full max-w-[340px] sm:max-w-[460px] md:max-w-[520px] py-10 sm:py-12 px-6 flex flex-col items-center">
+        {/* Elegant Studio Camera HUD & Lens Frame */}
+        <div className="relative z-10 w-full max-w-[360px] sm:max-w-[520px] md:max-w-[600px] py-8 sm:py-10 px-6 sm:px-10 flex flex-col items-center">
           {/* Corner Viewfinder Brackets */}
-          <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#1c1018]/25 rounded-tl-sm" aria-hidden="true" />
-          <span className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-[#1c1018]/25 rounded-tr-sm" aria-hidden="true" />
-          <span className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#1c1018]/25 rounded-bl-sm" aria-hidden="true" />
-          <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#1c1018]/25 rounded-br-sm" aria-hidden="true" />
+          <span className="absolute top-0 left-0 w-6 h-6 border-t-[1.5px] border-l-[1.5px] border-[#1c1018]/30 rounded-tl-md" aria-hidden="true" />
+          <span className="absolute top-0 right-0 w-6 h-6 border-t-[1.5px] border-r-[1.5px] border-[#1c1018]/30 rounded-tr-md" aria-hidden="true" />
+          <span className="absolute bottom-0 left-0 w-6 h-6 border-b-[1.5px] border-l-[1.5px] border-[#1c1018]/30 rounded-bl-md" aria-hidden="true" />
+          <span className="absolute bottom-0 right-0 w-6 h-6 border-b-[1.5px] border-r-[1.5px] border-[#1c1018]/30 rounded-br-md" aria-hidden="true" />
 
-          {/* Subtle Studio Spotlight Glow */}
-          <div
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] rounded-full blur-[85px] -z-10"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(245,61,137,0.22) 55%, transparent 100%)',
-            }}
-            aria-hidden="true"
-          />
-
-          {/* Top Viewfinder Status Pill */}
-          <div className="inline-flex items-center gap-2 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="font-mono text-[10px] font-bold tracking-[0.26em] uppercase text-[#1c1018]/55">
-              Booth Mascot
+          {/* Top Camera Telemetry Bar */}
+          <div className="w-full flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-[#1c1018]/50 mb-4 sm:mb-6">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              LIVE · 4K
             </span>
+            <span>50MM · f/1.8</span>
           </div>
 
-          <div
-            className={`w-[210px] sm:w-[270px] md:w-[310px] ${
-              isStageActive ? 'jera-float' : ''
-            }`}
-          >
-            <AxolotlSvg
-              mood="happy"
-              armPose="default"
-              lookOffset={lookOffset}
-              className="w-full h-auto block select-none"
+          {/* Precision Circular Lens Focus Ring + Studio Glow */}
+          <div className="relative flex items-center justify-center my-1">
+            <div
+              className="pointer-events-none absolute w-[250px] sm:w-[330px] md:w-[370px] h-[250px] sm:h-[330px] md:h-[370px] rounded-full border border-[#1c1018]/10"
+              aria-hidden="true"
             />
+            <div
+              className="pointer-events-none absolute w-[285px] sm:w-[375px] md:w-[420px] h-[285px] sm:h-[375px] md:h-[420px] rounded-full border border-dashed border-primary/25"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute w-[280px] sm:w-[380px] h-[280px] sm:h-[380px] rounded-full blur-[85px] -z-10"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(245,61,137,0.22) 55%, transparent 100%)',
+              }}
+              aria-hidden="true"
+            />
+
+            <div
+              className={`relative z-10 w-[205px] sm:w-[265px] md:w-[300px] ${
+                isStageActive ? 'jera-float' : ''
+              }`}
+            >
+              <AxolotlSvg
+                mood="happy"
+                armPose="default"
+                lookOffset={lookOffset}
+                className="w-full h-auto block select-none"
+              />
+            </div>
           </div>
 
           <div
-            className={`w-28 sm:w-36 h-3 rounded-full bg-[#3a1222]/25 blur-[5px] -mt-1.5 ${
+            className={`w-28 sm:w-36 h-3 rounded-full bg-[#3a1222]/22 blur-[5px] mt-1 ${
               isStageActive ? 'jera-shadow' : ''
             }`}
             aria-hidden="true"
           />
 
+          {/* Bottom Title + Precision Focus Scale */}
           <p className="mt-5 whitespace-nowrap font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.08em] uppercase text-[#1c1018]">
             Jera The <span className="text-primary">Axolotl</span>
           </p>
+
+          <div
+            className="mt-4 flex items-center gap-2 text-[#1c1018]/25 font-mono text-[9px] tracking-[0.3em] uppercase"
+            aria-hidden="true"
+          >
+            <span>|</span>
+            <span>·</span>
+            <span>·</span>
+            <span className="text-primary font-bold">AF-LOCK</span>
+            <span>·</span>
+            <span>·</span>
+            <span>|</span>
+          </div>
         </div>
       </div>
     </section>
