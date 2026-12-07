@@ -125,11 +125,11 @@ export function HomePurposeSection() {
           aria-hidden="true"
         />
 
-        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.03em] leading-[1.14] text-[#1c1018]/90 select-none">
+        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.015em] leading-[1.22] text-[#1c1018]/90 select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.24em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.28em] will-change-[opacity,transform] ${
                 word.accent
                   ? 'font-semibold text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
                   : ''
