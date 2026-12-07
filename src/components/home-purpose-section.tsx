@@ -117,12 +117,16 @@ export function HomePurposeSection() {
         );
       }
 
-      // Drive the car smoothly along the PinkSnap road + spin wheels
+      // Drive the car smoothly along the full width of the PinkSnap road + spin wheels
       if (carRef.current) {
         tl.fromTo(
           carRef.current,
-          { xPercent: -45 },
-          { xPercent: 115, duration: 0.85, ease: 'none' },
+          { x: -360 },
+          {
+            x: () => (roadStageRef.current?.clientWidth ?? window.innerWidth) + 40,
+            duration: 0.85,
+            ease: 'none',
+          },
         );
       }
 
@@ -233,17 +237,11 @@ export function HomePurposeSection() {
       {/* Act 2: PinkSnap Road Container + Car with Waving Jera */}
       <div
         ref={roadStageRef}
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-0 will-change-[opacity,transform]"
+        className="pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center opacity-0 will-change-[opacity,transform]"
       >
-        <div className="relative w-full h-full bg-gradient-to-b from-[#fff5f8] via-[#ffe6ef] to-[#ffd4e3] overflow-hidden flex flex-col justify-end">
-          {/* Subtle Soft Sky Glow */}
-          <div
-            className="absolute top-6 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] h-[160px] rounded-full bg-white/75 blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-
+        <div className="relative w-full h-[360px] sm:h-[440px] md:h-[480px] overflow-hidden flex flex-col justify-end">
           {/* Minimal PinkSnap Roadway */}
-          <div className="relative w-full h-[108px] sm:h-[132px] bg-[#241822] border-t-[3px] border-primary/50 flex items-center">
+          <div className="relative w-full h-[124px] sm:h-[156px] bg-[#241822] border-t-[3px] border-primary/50 flex items-center">
             {/* Dashed Center Lane Line */}
             <div
               className="w-full h-[4px] opacity-80"
@@ -256,10 +254,10 @@ export function HomePurposeSection() {
             {/* Car + Jera driving along the road */}
             <div
               ref={carRef}
-              className="absolute -top-[92px] sm:-top-[116px] left-0 w-[230px] sm:w-[290px] will-change-transform"
+              className="absolute -top-[104px] sm:-top-[136px] left-0 w-[260px] sm:w-[340px] will-change-transform"
             >
               {/* Jera sitting in the open convertible */}
-              <div className="jera-car-wave absolute left-[34%] -top-[28px] sm:-top-[36px] w-[72px] sm:w-[92px] z-0">
+              <div className="jera-car-wave absolute left-[34%] -top-[32px] sm:-top-[42px] w-[82px] sm:w-[106px] z-0">
                 <AxolotlSvg
                   mood="happy"
                   armPose="default"
