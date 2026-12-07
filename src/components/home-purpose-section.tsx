@@ -65,11 +65,11 @@ export function HomePurposeSection() {
           trigger: section,
           scroller,
           start: 'top top',
-          end: '+=300%',
+          end: '+=440%',
           pin: true,
           pinType: 'transform',
           anticipatePin: 1,
-          scrub: 1.1,
+          scrub: 1.3,
         },
       });
 
@@ -117,14 +117,14 @@ export function HomePurposeSection() {
         );
       }
 
-      // Drive the car smoothly along the full width of the PinkSnap road + spin wheels
+      // Drive the car smoothly & slowly along the full width of the PinkSnap road + spin wheels
       if (carRef.current) {
         tl.fromTo(
           carRef.current,
           { x: -360 },
           {
             x: () => (roadStageRef.current?.clientWidth ?? window.innerWidth) + 40,
-            duration: 0.85,
+            duration: 1.6,
             ease: 'none',
           },
         );
@@ -134,9 +134,9 @@ export function HomePurposeSection() {
         tl.to(
           [wheelFrontRef.current, wheelRearRef.current],
           {
-            rotation: 720,
+            rotation: 900,
             transformOrigin: 'center center',
-            duration: 0.85,
+            duration: 1.6,
             ease: 'none',
           },
           '<',
@@ -234,14 +234,14 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: PinkSnap Road Container + Car with Waving Jera */}
+      {/* Act 2: Full-Section PinkSnap Road + Car with Waving Jera */}
       <div
         ref={roadStageRef}
-        className="pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center opacity-0 will-change-[opacity,transform]"
+        className="pointer-events-none absolute inset-0 w-full h-full bg-gradient-to-b from-[#ffeef5] via-[#ffe0ec] to-[#ffd1e3] opacity-0 will-change-[opacity,transform]"
       >
-        <div className="relative w-full h-[360px] sm:h-[440px] md:h-[480px] overflow-hidden flex flex-col justify-end">
+        <div className="relative w-full h-full overflow-hidden flex flex-col justify-end">
           {/* Minimal PinkSnap Roadway */}
-          <div className="relative w-full h-[124px] sm:h-[156px] bg-[#241822] border-t-[3px] border-primary/50 flex items-center">
+          <div className="relative w-full h-[140px] sm:h-[180px] bg-[#241822] border-t-[3px] border-primary/50 flex items-center">
             {/* Dashed Center Lane Line */}
             <div
               className="w-full h-[4px] opacity-80"
@@ -251,13 +251,13 @@ export function HomePurposeSection() {
               }}
             />
 
-            {/* Car + Jera driving along the road */}
+            {/* Car + Jera driving inside the road */}
             <div
               ref={carRef}
-              className="absolute -top-[104px] sm:-top-[136px] left-0 w-[260px] sm:w-[340px] will-change-transform"
+              className="absolute -top-[74px] sm:-top-[96px] left-0 w-[260px] sm:w-[340px] will-change-transform"
             >
-              {/* Jera sitting in the open convertible */}
-              <div className="jera-car-wave absolute left-[34%] -top-[32px] sm:-top-[42px] w-[82px] sm:w-[106px] z-0">
+              {/* Jera sitting inside the open convertible (head & waving hands only) */}
+              <div className="jera-car-wave absolute left-[34%] -top-[28px] sm:-top-[38px] w-[82px] sm:w-[106px] h-[54px] sm:h-[70px] overflow-hidden z-0">
                 <AxolotlSvg
                   mood="happy"
                   armPose="default"
