@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AxolotlSvg } from '@/components/axolotl/axolotl-svg';
@@ -30,132 +30,16 @@ const STATEMENT_WORDS: Array<{ text: string; accent?: boolean }> = [
   { text: 'roll.' },
 ];
 
-const CONFETTI_COLORS = ['#f53d89', '#ff85b3', '#ffd166', '#78f2ff', '#ffffff', '#ff5c8a'];
-
 export function HomePurposeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
   const quoteGroupRef = useRef<HTMLDivElement>(null);
-  const axolotlGroupRef = useRef<HTMLDivElement>(null);
-  const shutterFlashRef = useRef<HTMLDivElement>(null);
-  const confettiCanvasRef = useRef<HTMLCanvasElement>(null);
-  const confettiFiredRef = useRef(false);
-  const confettiRafRef = useRef(0);
+  const roadStageRef = useRef<HTMLDivElement>(null);
+  const carRef = useRef<HTMLDivElement>(null);
+  const wheelFrontRef = useRef<SVGGElement>(null);
+  const wheelRearRef = useRef<SVGGElement>(null);
+  const roundFadeRef = useRef<HTMLDivElement>(null);
   const [lookOffset, setLookOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isStageActive, setIsStageActive] = useState(false);
-
-  const fireConfettiBurst = useCallback((reverse = false) => {
-    const canvas = confettiCanvasRef.current;
-    if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = Math.max(1, Math.round(rect.width * dpr));
-    const H = Math.max(1, Math.round(rect.height * dpr));
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    if (confettiRafRef.current) {
-      cancelAnimationFrame(confettiRafRef.current);
-      confettiRafRef.current = 0;
-    }
-
-    const originX = W * 0.5;
-    const originY = H * 0.48;
-    const count = 85;
-
-    const particles = Array.from({ length: count }, () => {
-      const angle = Math.random() * Math.PI * 2;
-      if (reverse) {
-        const dist = (90 + Math.random() * 210) * dpr;
-        return {
-          x: originX + Math.cos(angle) * dist,
-          y: originY + Math.sin(angle) * dist,
-          vx: -Math.cos(angle) * (8 + Math.random() * 10) * dpr,
-          vy: -Math.sin(angle) * (8 + Math.random() * 10) * dpr,
-          w: (6 + Math.random() * 7) * dpr,
-          h: (4 + Math.random() * 5) * dpr,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.28,
-          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-          alpha: 0.9,
-          drag: 0.95,
-          gravity: 0,
-        };
-      }
-      const speed = (6 + Math.random() * 16) * dpr;
-      return {
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4.5 * dpr,
-        w: (6 + Math.random() * 7) * dpr,
-        h: (4 + Math.random() * 5) * dpr,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.28,
-        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-        alpha: 1,
-        drag: 0.965 + Math.random() * 0.015,
-        gravity: (0.28 + Math.random() * 0.14) * dpr,
-      };
-    });
-
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H);
-      let alive = 0;
-
-      for (const p of particles) {
-        if (reverse) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.94;
-          p.vy *= 0.94;
-          p.rot += p.vRot;
-          p.alpha -= 0.032;
-        } else {
-          p.vx *= p.drag;
-          p.vy = p.vy * p.drag + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          p.alpha -= 0.012;
-        }
-
-        if (p.alpha <= 0.02) continue;
-        alive++;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      }
-
-      if (alive > 0) {
-        confettiRafRef.current = requestAnimationFrame(tick);
-      } else {
-        ctx.clearRect(0, 0, W, H);
-        confettiRafRef.current = 0;
-      }
-    };
-
-    confettiRafRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  const triggerShutterFlash = useCallback(() => {
-    if (!shutterFlashRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      shutterFlashRef.current,
-      { opacity: 0.75 },
-      { opacity: 0, duration: 0.45, ease: 'power2.out' },
-    );
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -171,7 +55,7 @@ export function HomePurposeSection() {
     if (prefersReducedMotion) {
       gsap.set(words, { opacity: 1, y: 0 });
       if (ruleRef.current) gsap.set(ruleRef.current, { scaleX: 1 });
-      if (axolotlGroupRef.current) gsap.set(axolotlGroupRef.current, { opacity: 0 });
+      if (roadStageRef.current) gsap.set(roadStageRef.current, { opacity: 0 });
       return;
     }
 
@@ -181,23 +65,11 @@ export function HomePurposeSection() {
           trigger: section,
           scroller,
           start: 'top top',
-          end: '+=280%',
+          end: '+=300%',
           pin: true,
           pinType: 'transform',
           anticipatePin: 1,
           scrub: 1.1,
-          onUpdate: (self) => {
-            const active = self.progress >= 0.54;
-            setIsStageActive(active);
-            if (self.progress >= 0.62 && !confettiFiredRef.current) {
-              confettiFiredRef.current = true;
-              fireConfettiBurst(false);
-              triggerShutterFlash();
-            } else if (self.progress < 0.56 && confettiFiredRef.current) {
-              confettiFiredRef.current = false;
-              fireConfettiBurst(true);
-            }
-          },
         },
       });
 
@@ -206,7 +78,7 @@ export function HomePurposeSection() {
         tl.fromTo(
           ruleRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.2, ease: 'power2.out' },
+          { scaleX: 1, duration: 0.18, ease: 'power2.out' },
           0,
         );
       }
@@ -217,69 +89,90 @@ export function HomePurposeSection() {
         {
           opacity: 1,
           y: 0,
-          stagger: 0.05,
-          duration: 0.35,
+          stagger: 0.04,
+          duration: 0.3,
           ease: 'power2.out',
         },
         0.04,
       );
 
-      // Brief hold at full opacity before transition
-      tl.to({}, { duration: 0.22 });
+      tl.to({}, { duration: 0.16 });
 
-      // Act 2: Fade/lift quote out and bring clean Studio Viewfinder + Jera in
+      // Act 2: Fade/lift quote out and bring PinkSnap Road Container in
       if (quoteGroupRef.current) {
         tl.to(quoteGroupRef.current, {
           opacity: 0,
-          y: -28,
-          duration: 0.3,
+          y: -26,
+          duration: 0.25,
           ease: 'power2.inOut',
         });
       }
 
-      if (axolotlGroupRef.current) {
+      if (roadStageRef.current) {
         tl.fromTo(
-          axolotlGroupRef.current,
-          { opacity: 0, y: 28, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.4,
-            ease: 'power2.out',
-          },
+          roadStageRef.current,
+          { opacity: 0, y: 24, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' },
           '-=0.12',
         );
       }
 
-      // Hold cleanly before unpinning
-      tl.to({}, { duration: 0.45 });
+      // Drive the car smoothly along the PinkSnap road + spin wheels
+      if (carRef.current) {
+        tl.fromTo(
+          carRef.current,
+          { xPercent: -45 },
+          { xPercent: 115, duration: 0.85, ease: 'none' },
+        );
+      }
+
+      if (wheelFrontRef.current && wheelRearRef.current) {
+        tl.to(
+          [wheelFrontRef.current, wheelRearRef.current],
+          {
+            rotation: 720,
+            transformOrigin: 'center center',
+            duration: 0.85,
+            ease: 'none',
+          },
+          '<',
+        );
+      }
+
+      // Act 3: Round iris fade slowly expanding to transition cleanly into the next section
+      if (roundFadeRef.current) {
+        tl.fromTo(
+          roundFadeRef.current,
+          { clipPath: 'circle(0% at 50% 50%)', opacity: 0.95 },
+          {
+            clipPath: 'circle(150% at 50% 50%)',
+            opacity: 1,
+            duration: 0.55,
+            ease: 'power2.inOut',
+          },
+          '-=0.1',
+        );
+      }
     }, sectionRef);
 
-    return () => {
-      ctx.revert();
-      if (confettiRafRef.current) {
-        cancelAnimationFrame(confettiRafRef.current);
-        confettiRafRef.current = 0;
-      }
-    };
-  }, [fireConfettiBurst, triggerShutterFlash]);
+    return () => ctx.revert();
+  }, []);
 
-  // Subtle eye-tracking for Jera on desktop
+  // Subtle eye-tracking for Jera inside the car
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || !axolotlGroupRef.current) return;
-      const rect = axolotlGroupRef.current.getBoundingClientRect();
+      if (e.pointerType === 'touch' || !carRef.current) return;
+      const rect = carRef.current.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height * 0.45;
+      const cy = rect.top + rect.height * 0.35;
       const dx = (e.clientX - cx) / (window.innerWidth || 1);
       const dy = (e.clientY - cy) / (window.innerHeight || 1);
       setLookOffset({
-        x: Number(Math.max(-16, Math.min(16, dx * 24)).toFixed(1)),
-        y: Number(Math.max(-10, Math.min(10, dy * 16)).toFixed(1)),
+        x: Number(Math.max(-14, Math.min(14, dx * 22)).toFixed(1)),
+        y: Number(Math.max(-8, Math.min(8, dy * 14)).toFixed(1)),
       });
     };
 
@@ -295,19 +188,13 @@ export function HomePurposeSection() {
       className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
     >
       <style>{`
-        @keyframes jeraFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
+        @keyframes jeraCarWave {
+          0%, 100% { transform: rotate(-4deg) translateY(0); }
+          50% { transform: rotate(6deg) translateY(-3px); }
         }
-        @keyframes jeraShadow {
-          0%, 100% { transform: scaleX(1); opacity: 0.24; }
-          50% { transform: scaleX(0.84); opacity: 0.14; }
-        }
-        .jera-float {
-          animation: jeraFloat 3.4s ease-in-out infinite;
-        }
-        .jera-shadow {
-          animation: jeraShadow 3.4s ease-in-out infinite;
+        .jera-car-wave {
+          animation: jeraCarWave 1.4s ease-in-out infinite;
+          transform-origin: bottom center;
         }
       `}</style>
 
@@ -343,100 +230,134 @@ export function HomePurposeSection() {
         </p>
       </div>
 
-      {/* Act 2: Clean UI-Focused Studio Viewfinder + Jera The Axolotl + Confetti */}
+      {/* Act 2: PinkSnap Road Container + Car with Waving Jera */}
       <div
-        ref={axolotlGroupRef}
-        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 opacity-0 will-change-[opacity,transform]"
+        ref={roadStageRef}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-8 opacity-0 will-change-[opacity,transform]"
       >
-        {/* Brief camera-shutter flash */}
-        <div
-          ref={shutterFlashRef}
-          className="pointer-events-none absolute inset-0 bg-white opacity-0 z-30"
-          aria-hidden="true"
-        />
-
-        <canvas
-          ref={confettiCanvasRef}
-          className="pointer-events-none absolute inset-0 w-full h-full z-20"
-          aria-hidden="true"
-        />
-
-        {/* Elegant Studio Camera HUD & Lens Frame */}
-        <div className="relative z-10 w-full max-w-[360px] sm:max-w-[520px] md:max-w-[600px] py-8 sm:py-10 px-6 sm:px-10 flex flex-col items-center">
-          {/* Corner Viewfinder Brackets */}
-          <span className="absolute top-0 left-0 w-6 h-6 border-t-[1.5px] border-l-[1.5px] border-[#1c1018]/30 rounded-tl-md" aria-hidden="true" />
-          <span className="absolute top-0 right-0 w-6 h-6 border-t-[1.5px] border-r-[1.5px] border-[#1c1018]/30 rounded-tr-md" aria-hidden="true" />
-          <span className="absolute bottom-0 left-0 w-6 h-6 border-b-[1.5px] border-l-[1.5px] border-[#1c1018]/30 rounded-bl-md" aria-hidden="true" />
-          <span className="absolute bottom-0 right-0 w-6 h-6 border-b-[1.5px] border-r-[1.5px] border-[#1c1018]/30 rounded-br-md" aria-hidden="true" />
-
-          {/* Top Camera Telemetry Bar */}
-          <div className="w-full flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-[#1c1018]/50 mb-4 sm:mb-6">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              LIVE · 4K
-            </span>
-            <span>50MM · f/1.8</span>
-          </div>
-
-          {/* Precision Circular Lens Focus Ring + Studio Glow */}
-          <div className="relative flex items-center justify-center my-1">
-            <div
-              className="pointer-events-none absolute w-[250px] sm:w-[330px] md:w-[370px] h-[250px] sm:h-[330px] md:h-[370px] rounded-full border border-[#1c1018]/10"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute w-[285px] sm:w-[375px] md:w-[420px] h-[285px] sm:h-[375px] md:h-[420px] rounded-full border border-dashed border-primary/25"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute w-[280px] sm:w-[380px] h-[280px] sm:h-[380px] rounded-full blur-[85px] -z-10"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(245,61,137,0.22) 55%, transparent 100%)',
-              }}
-              aria-hidden="true"
-            />
-
-            <div
-              className={`relative z-10 w-[205px] sm:w-[265px] md:w-[300px] ${
-                isStageActive ? 'jera-float' : ''
-              }`}
-            >
-              <AxolotlSvg
-                mood="happy"
-                armPose="default"
-                lookOffset={lookOffset}
-                className="w-full h-auto block select-none"
-              />
-            </div>
-          </div>
-
+        <div className="relative w-full max-w-4xl h-[300px] sm:h-[380px] md:h-[420px] rounded-3xl border border-[#1c1018]/10 bg-gradient-to-b from-[#fff5f8] via-[#ffe6ef] to-[#ffd4e3] shadow-[0_24px_70px_-20px_rgba(245,61,137,0.22)] overflow-hidden flex flex-col justify-end">
+          {/* Subtle Soft Sky Glow */}
           <div
-            className={`w-28 sm:w-36 h-3 rounded-full bg-[#3a1222]/22 blur-[5px] mt-1 ${
-              isStageActive ? 'jera-shadow' : ''
-            }`}
+            className="absolute top-6 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] h-[160px] rounded-full bg-white/75 blur-3xl pointer-events-none"
             aria-hidden="true"
           />
 
-          {/* Bottom Title + Precision Focus Scale */}
-          <p className="mt-5 whitespace-nowrap font-hero text-2xl sm:text-3xl md:text-4xl tracking-[0.08em] uppercase text-[#1c1018]">
-            Jera The <span className="text-primary">Axolotl</span>
-          </p>
+          {/* Minimal PinkSnap Roadway */}
+          <div className="relative w-full h-[108px] sm:h-[132px] bg-[#241822] border-t-[3px] border-primary/50 flex items-center">
+            {/* Dashed Center Lane Line */}
+            <div
+              className="w-full h-[4px] opacity-80"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(to right, #ffd9e8 0 36px, transparent 36px 72px)',
+              }}
+            />
 
-          <div
-            className="mt-4 flex items-center gap-2 text-[#1c1018]/25 font-mono text-[9px] tracking-[0.3em] uppercase"
-            aria-hidden="true"
-          >
-            <span>|</span>
-            <span>·</span>
-            <span>·</span>
-            <span className="text-primary font-bold">AF-LOCK</span>
-            <span>·</span>
-            <span>·</span>
-            <span>|</span>
+            {/* Car + Jera driving along the road */}
+            <div
+              ref={carRef}
+              className="absolute -top-[92px] sm:-top-[116px] left-0 w-[230px] sm:w-[290px] will-change-transform"
+            >
+              {/* Jera sitting in the open convertible */}
+              <div className="jera-car-wave absolute left-[34%] -top-[28px] sm:-top-[36px] w-[72px] sm:w-[92px] z-0">
+                <AxolotlSvg
+                  mood="happy"
+                  armPose="default"
+                  lookOffset={lookOffset}
+                  className="w-full h-auto block select-none"
+                />
+              </div>
+
+              {/* Detailed PinkSnap Convertible Car SVG */}
+              <svg
+                viewBox="0 0 320 140"
+                className="relative z-10 w-full h-auto drop-shadow-[0_10px_14px_rgba(18,6,14,0.38)]"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="carBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#ff6aa6" />
+                    <stop offset="55%" stopColor="#f53d89" />
+                    <stop offset="100%" stopColor="#c41e64" />
+                  </linearGradient>
+                  <linearGradient id="chromeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="50%" stopColor="#e5dce3" />
+                    <stop offset="100%" stopColor="#b8aab4" />
+                  </linearGradient>
+                </defs>
+
+                {/* Ground Shadow */}
+                <ellipse cx="160" cy="126" rx="135" ry="9" fill="#12060e" opacity="0.45" />
+
+                {/* Windshield */}
+                <path
+                  d="M178 58 L206 32 L214 32 L194 60 Z"
+                  fill="#dff7ff"
+                  stroke="#b8aab4"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                />
+                {/* Seat Backrest */}
+                <path d="M96 42 Q104 34 114 42 L118 66 L94 66 Z" fill="#3a1c2d" />
+
+                {/* Main Sculpted Car Body */}
+                <path
+                  d="M28 84 Q24 66 48 62 L106 58 L194 58 L266 64 Q298 68 300 86 L300 100 Q300 108 288 108 L36 108 Q24 108 26 96 Z"
+                  fill="url(#carBodyGrad)"
+                  stroke="#9c144d"
+                  strokeWidth="2"
+                />
+
+                {/* Glossy Side Highlight & Chrome Trim */}
+                <path
+                  d="M44 74 Q160 68 284 76"
+                  fill="none"
+                  stroke="#ffc2dc"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  opacity="0.7"
+                />
+                <rect x="34" y="88" width="254" height="4" rx="2" fill="url(#chromeGrad)" />
+
+                {/* Headlight & Taillight */}
+                <ellipse cx="294" cy="78" rx="6" ry="8" fill="#fff9d6" stroke="#e5dce3" strokeWidth="1.5" />
+                <rect x="25" y="76" width="6" height="12" rx="3" fill="#ff2e55" />
+
+                {/* Front & Rear Chrome Bumpers */}
+                <rect x="284" y="96" width="20" height="8" rx="4" fill="url(#chromeGrad)" />
+                <rect x="18" y="96" width="18" height="8" rx="4" fill="url(#chromeGrad)" />
+
+                {/* Rear Wheel */}
+                <g ref={wheelRearRef}>
+                  <circle cx="82" cy="108" r="24" fill="#181216" stroke="#342830" strokeWidth="3" />
+                  <circle cx="82" cy="108" r="14" fill="url(#chromeGrad)" />
+                  <circle cx="82" cy="108" r="5" fill="#f53d89" />
+                  <line x1="82" y1="95" x2="82" y2="121" stroke="#8a7a85" strokeWidth="2" />
+                  <line x1="69" y1="108" x2="95" y2="108" stroke="#8a7a85" strokeWidth="2" />
+                </g>
+
+                {/* Front Wheel */}
+                <g ref={wheelFrontRef}>
+                  <circle cx="240" cy="108" r="24" fill="#181216" stroke="#342830" strokeWidth="3" />
+                  <circle cx="240" cy="108" r="14" fill="url(#chromeGrad)" />
+                  <circle cx="240" cy="108" r="5" fill="#f53d89" />
+                  <line x1="240" y1="95" x2="240" y2="121" stroke="#8a7a85" strokeWidth="2" />
+                  <line x1="227" y1="108" x2="253" y2="108" stroke="#8a7a85" strokeWidth="2" />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Act 3: Smooth Round Iris Fade before transitioning to the next section */}
+      <div
+        ref={roundFadeRef}
+        className="pointer-events-none absolute inset-0 z-30 bg-[#120409]"
+        style={{ clipPath: 'circle(0% at 50% 50%)', opacity: 0 }}
+        aria-hidden="true"
+      />
     </section>
   );
 }
