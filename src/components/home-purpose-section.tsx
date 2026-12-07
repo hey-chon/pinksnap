@@ -101,21 +101,16 @@ export function HomePurposeSection() {
       aria-labelledby="purpose-heading"
       className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
     >
-      <style>{`
-        @keyframes jeraCarWave {
-          0%, 100% { transform: rotate(-4deg) translateY(0); }
-          50% { transform: rotate(6deg) translateY(-3px); }
-        }
-        .jera-car-wave {
-          animation: jeraCarWave 1.4s ease-in-out infinite;
-          transform-origin: bottom center;
-        }
-      `}</style>
+      {/* Subtle Ambient Rose Glow */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
+        aria-hidden="true"
+      />
 
-      {/* Act 1: Editorial Quote */}
+      {/* Editorial Quote */}
       <div
         ref={quoteGroupRef}
-        className="w-full max-w-5xl mx-auto px-6 sm:px-10 py-20 flex flex-col items-start will-change-[opacity,transform]"
+        className="relative w-full max-w-5xl mx-auto px-6 sm:px-10 py-20 flex flex-col items-start will-change-[opacity,transform]"
       >
         <p
           id="purpose-heading"
@@ -126,7 +121,7 @@ export function HomePurposeSection() {
 
         <div
           ref={ruleRef}
-          className="w-14 h-[2px] bg-primary/80 origin-left mb-7 sm:mb-9"
+          className="w-14 h-[2px] bg-primary/85 shadow-[0_0_12px_rgba(245,61,137,0.38)] origin-left mb-7 sm:mb-9"
           aria-hidden="true"
         />
 
@@ -135,7 +130,9 @@ export function HomePurposeSection() {
             <span
               key={idx}
               className={`purpose-word inline-block mr-[0.25em] will-change-[opacity,transform] ${
-                word.accent ? 'text-primary' : ''
+                word.accent
+                  ? 'text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
+                  : ''
               }`}
             >
               {word.text}
