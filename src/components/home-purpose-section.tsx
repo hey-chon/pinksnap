@@ -233,9 +233,9 @@ export function HomePurposeSection() {
       {/* Act 2: PinkSnap Road Container + Car with Waving Jera */}
       <div
         ref={roadStageRef}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-8 opacity-0 will-change-[opacity,transform]"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-0 will-change-[opacity,transform]"
       >
-        <div className="relative w-full max-w-4xl h-[300px] sm:h-[380px] md:h-[420px] rounded-3xl border border-[#1c1018]/10 bg-gradient-to-b from-[#fff5f8] via-[#ffe6ef] to-[#ffd4e3] shadow-[0_24px_70px_-20px_rgba(245,61,137,0.22)] overflow-hidden flex flex-col justify-end">
+        <div className="relative w-full h-full bg-gradient-to-b from-[#fff5f8] via-[#ffe6ef] to-[#ffd4e3] overflow-hidden flex flex-col justify-end">
           {/* Subtle Soft Sky Glow */}
           <div
             className="absolute top-6 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] h-[160px] rounded-full bg-white/75 blur-3xl pointer-events-none"
