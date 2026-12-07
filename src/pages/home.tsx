@@ -431,12 +431,9 @@ export default function Home() {
         <section
           id="artisan-showcase-section"
           aria-labelledby="artisan-showcase-title"
-          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60"
+          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60 py-20 sm:py-24 min-h-[90svh]"
           style={{
             backgroundColor: '#120409',
-            minHeight: '112vh',
-            paddingTop: '6.5rem',
-            paddingBottom: '9.5rem',
           }}
         >
           {/* Layer 1: Red Velvet Curtain Backdrop Image (Spans Full Width End-to-End) */}
@@ -469,11 +466,11 @@ export default function Home() {
           {/* Bottom Valance Accent Rim */}
           <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-red-900/40 to-transparent pointer-events-none z-10" />
 
-          {/* Section Inner Content — Centered inside full viewport height */}
-          <div className="relative z-10 w-full pt-6 sm:pt-10 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-center flex-1">
+          {/* Section Inner Content — Centered inside viewport */}
+          <div className="relative z-10 w-full flex flex-col justify-center">
             {/* Cinematic Photobooth Header */}
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-8">
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 mb-10">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-black tracking-[.28em] text-pink-400 uppercase mb-1.5 drop-shadow-sm">
                     PINKSNAP THEMES
@@ -486,25 +483,15 @@ export default function Home() {
                   </h2>
                 </div>
 
-                <div className="flex flex-col sm:items-end gap-2">
-                  <p className="text-[11px] sm:text-xs font-bold text-pink-100/70 tracking-wider uppercase">
-                    Curated layouts & Premium Prints
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleGetStarted}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-pink-400/40 text-xs font-black text-white hover:text-pink-300 uppercase tracking-wider backdrop-blur-md shadow-[0_4px_16px_rgba(245,61,137,0.3)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <span>TRY ARTISAN</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pink-400" />
-                  </button>
-                </div>
+                <p className="text-[11px] sm:text-xs font-bold text-pink-100/70 tracking-wider uppercase sm:text-right sm:pb-1.5">
+                  Curated layouts &amp; Premium Prints
+                </p>
               </div>
             </div>
 
             {/* Horizontal Infinite Marquee Loop spanning full width from left edge to right edge */}
             <div className="artisan-marquee-wrapper overflow-hidden py-4 w-full">
-              <div className="artisan-marquee-track gap-5 sm:gap-7 px-4 sm:px-8">
+              <div className="artisan-marquee-track flex flex-row items-start gap-5 sm:gap-7 px-4 sm:px-8">
                 {[...ARTISAN_TEMPLATES, ...ARTISAN_TEMPLATES].map((template, idx) => (
                   <ArtisanShowcaseCard
                     key={`${template.id}-${idx}`}
