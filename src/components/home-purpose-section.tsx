@@ -114,24 +114,24 @@ export function HomePurposeSection() {
       >
         <p
           id="purpose-heading"
-          className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#1c1018]/60 mb-4 sm:mb-5"
+          className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#1c1018]/55 mb-4 sm:mb-5"
         >
           Why I Built PinkSnap
         </p>
 
         <div
           ref={ruleRef}
-          className="w-14 h-[2px] bg-primary/85 shadow-[0_0_12px_rgba(245,61,137,0.38)] origin-left mb-7 sm:mb-9"
+          className="w-12 h-[2px] bg-primary/85 shadow-[0_0_12px_rgba(245,61,137,0.38)] origin-left mb-7 sm:mb-9"
           aria-hidden="true"
         />
 
-        <p className="font-sans text-[2.1rem] sm:text-[3rem] md:text-[3.6rem] lg:text-[4.25rem] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1c1018] select-none">
+        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.03em] leading-[1.14] text-[#1c1018]/90 select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.25em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.24em] will-change-[opacity,transform] ${
                 word.accent
-                  ? 'text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
+                  ? 'font-semibold text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
                   : ''
               }`}
             >
