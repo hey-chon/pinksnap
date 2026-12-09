@@ -179,12 +179,15 @@ export default function Home() {
     const scrollTop = Math.max(0, main.scrollTop);
     const purposeEl = main.querySelector('#purpose-section') as HTMLElement | null;
 
-    let maxY = Infinity;
+    let maxY = 240;
     if (purposeEl) {
-      maxY = Math.max(0, purposeEl.offsetTop + purposeEl.offsetHeight - window.innerHeight);
+      maxY = Math.min(
+        240,
+        Math.max(0, (purposeEl.offsetTop + purposeEl.offsetHeight - window.innerHeight) * 0.22),
+      );
     }
 
-    stripAnimRef.current.targetY = Math.min(scrollTop, maxY);
+    stripAnimRef.current.targetY = Math.min(scrollTop * 0.22, maxY);
 
     if (!stripAnimRef.current.rafId) {
       stripAnimRef.current.rafId = requestAnimationFrame(runStripAnimation);
