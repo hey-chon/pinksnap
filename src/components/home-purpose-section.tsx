@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AxolotlSvg } from '@/components/axolotl/axolotl-svg';
@@ -35,8 +35,6 @@ export function HomePurposeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
   const quoteGroupRef = useRef<HTMLDivElement>(null);
-  const axolotlRef = useRef<HTMLDivElement>(null);
-  const [lookOffset, setLookOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -52,7 +50,6 @@ export function HomePurposeSection() {
     if (prefersReducedMotion) {
       gsap.set(words, { opacity: 1, y: 0 });
       if (ruleRef.current) gsap.set(ruleRef.current, { scaleX: 1 });
-      if (axolotlRef.current) gsap.set(axolotlRef.current, { opacity: 1, y: 0, scale: 1 });
       return;
     }
 
@@ -79,16 +76,6 @@ export function HomePurposeSection() {
               },
             },
       );
-
-      // Axolotl pop-up entrance
-      if (axolotlRef.current) {
-        tl.fromTo(
-          axolotlRef.current,
-          { opacity: 0.25, y: 24, scale: 0.92 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' },
-          0,
-        );
-      }
 
       // Act 1: Draw hairline rule & reveal quote word-by-word
       if (ruleRef.current) {
@@ -163,27 +150,6 @@ export function HomePurposeSection() {
     };
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || !axolotlRef.current) return;
-      const rect = axolotlRef.current.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height * 0.45;
-      const dx = (e.clientX - cx) / (window.innerWidth || 1);
-      const dy = (e.clientY - cy) / (window.innerHeight || 1);
-      setLookOffset({
-        x: Number(Math.max(-14, Math.min(14, dx * 22)).toFixed(1)),
-        y: Number(Math.max(-8, Math.min(8, dy * 14)).toFixed(1)),
-      });
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handlePointerMove);
-  }, []);
-
   return (
     <section
       id="purpose-section"
@@ -204,14 +170,10 @@ export function HomePurposeSection() {
         className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 py-20 flex flex-col md:flex-row items-center md:items-end gap-8 md:gap-12 will-change-[opacity,transform]"
       >
         {/* Jera pointing toward the Why I Built PinkSnap quote */}
-        <div
-          ref={axolotlRef}
-          className="w-40 sm:w-48 md:w-56 shrink-0 select-none"
-        >
+        <div className="w-40 sm:w-48 md:w-56 shrink-0 select-none">
           <AxolotlSvg
             mood="happy"
             armPose="pointing-right"
-            lookOffset={lookOffset}
             className="w-full h-auto block drop-shadow-[0_14px_28px_rgba(245,61,137,0.18)]"
           />
         </div>
