@@ -177,17 +177,7 @@ export default function Home() {
     if (!main || !strip || strip.offsetHeight === 0) return;
 
     const scrollTop = Math.max(0, main.scrollTop);
-    const purposeEl = main.querySelector('#purpose-section') as HTMLElement | null;
-
-    let maxY = 240;
-    if (purposeEl) {
-      maxY = Math.min(
-        240,
-        Math.max(0, (purposeEl.offsetTop + purposeEl.offsetHeight - window.innerHeight) * 0.22),
-      );
-    }
-
-    stripAnimRef.current.targetY = Math.min(scrollTop * 0.22, maxY);
+    stripAnimRef.current.targetY = scrollTop;
 
     if (!stripAnimRef.current.rafId) {
       stripAnimRef.current.rafId = requestAnimationFrame(runStripAnimation);

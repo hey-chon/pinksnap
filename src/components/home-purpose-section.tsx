@@ -48,29 +48,42 @@ export function HomePurposeSection() {
 
     const scroller = section.closest('main') || undefined;
     const words = section.querySelectorAll<HTMLElement>('.purpose-word');
-    const heading = section.querySelector<HTMLElement>('#purpose-heading');
 
     if (prefersReducedMotion) {
       gsap.set(words, { opacity: 1, y: 0 });
       if (ruleRef.current) gsap.set(ruleRef.current, { scaleX: 1 });
-      if (heading) gsap.set(heading, { opacity: 1, y: 0 });
       if (axolotlRef.current) gsap.set(axolotlRef.current, { opacity: 1, y: 0, scale: 1 });
       return;
     }
 
+    const isTouchOrSmall =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          scroller,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: false,
-          scrub: 0.9,
-        },
+        scrollTrigger: isTouchOrSmall
+          ? {
+              trigger: section,
+              scroller,
+              start: 'top 78%',
+              end: 'top 25%',
+              pin: false,
+              scrub: 0.5,
+            }
+          : {
+              trigger: section,
+              scroller,
+              start: 'top top',
+              end: '+=160%',
+              pin: true,
+              pinType: 'transform',
+              anticipatePin: 1,
+              scrub: 1,
+            },
       });
 
-      // Choreographed entrance: Jera + eyebrow + hairline rule
+      // Axolotl pop-up entrance
       if (axolotlRef.current) {
         tl.fromTo(
           axolotlRef.current,
@@ -80,37 +93,30 @@ export function HomePurposeSection() {
         );
       }
 
-      if (heading) {
-        tl.fromTo(
-          heading,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' },
-          0.02,
-        );
-      }
-
+      // Act 1: Draw hairline rule & reveal quote word-by-word
       if (ruleRef.current) {
         tl.fromTo(
           ruleRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.2, ease: 'power3.out' },
-          0.04,
+          { scaleX: 1, duration: 0.18, ease: 'power2.out' },
+          0,
         );
       }
 
-      // Crisp word-by-word editorial reveal
       tl.fromTo(
         words,
-        { opacity: 0.12, y: 16 },
+        { opacity: 0.14, y: 14 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.035,
-          duration: 0.26,
-          ease: 'power3.out',
+          stagger: 0.04,
+          duration: 0.3,
+          ease: 'power2.out',
         },
-        0.06,
+        0.04,
       );
+
+      tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -142,9 +148,8 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[260svh]"
+      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
     >
-      <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -198,7 +203,6 @@ export function HomePurposeSection() {
           ))}
         </p>
         </div>
-      </div>
       </div>
     </section>
   );
