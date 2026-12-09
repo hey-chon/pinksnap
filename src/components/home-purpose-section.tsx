@@ -119,7 +119,36 @@ export function HomePurposeSection() {
       tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // iOS Safari nested overflow-y-auto fix: keep ScrollTrigger synced during touch/momentum scroll
+    // and refresh offsets right before #purpose-section enters the viewport.
+    let io: IntersectionObserver | null = null;
+    if (isTouchOrSmall && scroller) {
+      scroller.addEventListener('scroll', ScrollTrigger.update, { passive: true });
+      scroller.addEventListener('touchmove', ScrollTrigger.update, { passive: true });
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            ScrollTrigger.refresh();
+          }
+        },
+        { root: scroller, rootMargin: '250px 0px' },
+      );
+      io.observe(section);
+    }
+
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      io?.disconnect();
+      if (isTouchOrSmall && scroller) {
+        scroller.removeEventListener('scroll', ScrollTrigger.update);
+        scroller.removeEventListener('touchmove', ScrollTrigger.update);
+      }
+      ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
