@@ -119,7 +119,14 @@ export function HomePurposeSection() {
       tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
