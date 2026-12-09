@@ -48,10 +48,13 @@ export function HomePurposeSection() {
 
     const scroller = section.closest('main') || undefined;
     const words = section.querySelectorAll<HTMLElement>('.purpose-word');
+    const heading = section.querySelector<HTMLElement>('#purpose-heading');
 
     if (prefersReducedMotion) {
       gsap.set(words, { opacity: 1, y: 0 });
       if (ruleRef.current) gsap.set(ruleRef.current, { scaleX: 1 });
+      if (heading) gsap.set(heading, { opacity: 1, y: 0 });
+      if (axolotlRef.current) gsap.set(axolotlRef.current, { opacity: 1, y: 0, scale: 1 });
       return;
     }
 
@@ -63,31 +66,50 @@ export function HomePurposeSection() {
           start: 'top top',
           end: 'bottom bottom',
           pin: false,
-          scrub: 1.4,
+          scrub: 0.9,
         },
       });
 
-      // Act 1: Draw hairline rule & reveal quote word-by-word
-      if (ruleRef.current) {
+      // Choreographed entrance: Jera + eyebrow + hairline rule
+      if (axolotlRef.current) {
         tl.fromTo(
-          ruleRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.18, ease: 'power2.out' },
+          axolotlRef.current,
+          { opacity: 0.25, y: 24, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' },
           0,
         );
       }
 
+      if (heading) {
+        tl.fromTo(
+          heading,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' },
+          0.02,
+        );
+      }
+
+      if (ruleRef.current) {
+        tl.fromTo(
+          ruleRef.current,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.2, ease: 'power3.out' },
+          0.04,
+        );
+      }
+
+      // Crisp word-by-word editorial reveal
       tl.fromTo(
         words,
-        { opacity: 0.14, y: 14 },
+        { opacity: 0.12, y: 16 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.04,
-          duration: 0.3,
-          ease: 'power2.out',
+          stagger: 0.035,
+          duration: 0.26,
+          ease: 'power3.out',
         },
-        0.04,
+        0.06,
       );
     }, sectionRef);
 
@@ -120,7 +142,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[340svh]"
+      className="relative z-10 w-full min-h-[260svh]"
     >
       <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}

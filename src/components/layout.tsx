@@ -36,6 +36,7 @@ export function TopNav({
   // Lock body scroll when sidebar is open (prevents iOS rubber-band jank)
   useEffect(() => {
     if (!isSidebarOpen) return;
+    document.documentElement.dataset.menuOpen = 'true';
     const scrollY = window.scrollY;
     document.body.style.position = 'fixed';
     document.body.style.top = `-${scrollY}px`;
@@ -43,6 +44,7 @@ export function TopNav({
     document.body.style.right = '0';
     document.body.style.overflow = 'hidden';
     return () => {
+      delete document.documentElement.dataset.menuOpen;
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.left = '';

@@ -17,7 +17,22 @@ export function FloatingScrollbar({
   const [hovered, setHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.menuOpen === 'true',
+  );
   const scrollTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const sync = () => setIsMenuOpen(document.documentElement.dataset.menuOpen === 'true');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-menu-open'],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const getNavBottom = useCallback(() => {
     const nav = document.querySelector(navSelector);
@@ -112,7 +127,7 @@ export function FloatingScrollbar({
     setIsDragging(false);
   }, []);
 
-  if (!thumbState.show) return null;
+  if (!thumbState.show || isMenuOpen) return null;
 
   const isActive = hovered || isDragging || isScrolling;
 
