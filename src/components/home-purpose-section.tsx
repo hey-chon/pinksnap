@@ -68,7 +68,7 @@ export function HomePurposeSection() {
           start: 'top top',
           end: 'bottom bottom',
           pin: false,
-          scrub: 1,
+          scrub: 0.35,
         },
       });
 
@@ -142,15 +142,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[260svh]"
+      className="relative z-10 w-full min-h-[260svh] overflow-x-clip"
     >
-      <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
-      {/* Subtle Ambient Rose Glow */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_48%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.04)_42%,transparent_65%)]"
-        aria-hidden="true"
-      />
-
+      <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center">
       {/* Editorial Quote with Pointing Axolotl */}
       <div
         ref={quoteGroupRef}
