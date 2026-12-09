@@ -60,28 +60,25 @@ export function HomePurposeSection() {
       typeof window !== 'undefined' &&
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
 
+    let cleanupMobile: (() => void) | undefined;
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: isTouchOrSmall
-          ? {
-              trigger: section,
-              scroller,
-              start: 'top 78%',
-              end: 'top 25%',
-              pin: false,
-              scrub: 0.5,
-            }
+      const tl = gsap.timeline(
+        isTouchOrSmall
+          ? { paused: true }
           : {
-              trigger: section,
-              scroller,
-              start: 'top top',
-              end: '+=160%',
-              pin: true,
-              pinType: 'transform',
-              anticipatePin: 1,
-              scrub: 1,
+              scrollTrigger: {
+                trigger: section,
+                scroller,
+                start: 'top top',
+                end: '+=160%',
+                pin: true,
+                pinType: 'transform',
+                anticipatePin: 1,
+                scrub: 1,
+              },
             },
-      });
+      );
 
       // Axolotl pop-up entrance
       if (axolotlRef.current) {
@@ -116,37 +113,52 @@ export function HomePurposeSection() {
         0.04,
       );
 
-      tl.to({}, { duration: 0.2 });
+      if (!isTouchOrSmall) {
+        tl.to({}, { duration: 0.2 });
+      } else {
+        let mobileRaf = 0;
+        const syncMobileProgress = () => {
+          mobileRaf = 0;
+          const rect = section.getBoundingClientRect();
+          const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+          const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
+          const totalTravel = Math.max(1, rect.height - scrollerHeight);
+          const scrolledIntoPin = scrollerTop - rect.top;
+          const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
+          tl.progress(progress);
+        };
+
+        const onMobileScroll = () => {
+          if (!mobileRaf) {
+            mobileRaf = requestAnimationFrame(syncMobileProgress);
+          }
+        };
+
+        syncMobileProgress();
+        scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
+        scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
+        window.addEventListener('scroll', onMobileScroll, { passive: true });
+        window.addEventListener('resize', onMobileScroll, { passive: true });
+
+        cleanupMobile = () => {
+          if (mobileRaf) cancelAnimationFrame(mobileRaf);
+          scroller?.removeEventListener('scroll', onMobileScroll);
+          scroller?.removeEventListener('touchmove', onMobileScroll);
+          window.removeEventListener('scroll', onMobileScroll);
+          window.removeEventListener('resize', onMobileScroll);
+        };
+      }
     }, sectionRef);
 
-    // iOS Safari nested overflow-y-auto fix: keep ScrollTrigger synced during touch/momentum scroll
-    // and refresh offsets right before #purpose-section enters the viewport.
-    let io: IntersectionObserver | null = null;
-    if (isTouchOrSmall && scroller) {
-      scroller.addEventListener('scroll', ScrollTrigger.update, { passive: true });
-      scroller.addEventListener('touchmove', ScrollTrigger.update, { passive: true });
-      io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            ScrollTrigger.refresh();
-          }
-        },
-        { root: scroller, rootMargin: '250px 0px' },
-      );
-      io.observe(section);
-    }
-
-    const rafId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    const rafId = !isTouchOrSmall
+      ? requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+        })
+      : 0;
 
     return () => {
-      cancelAnimationFrame(rafId);
-      io?.disconnect();
-      if (isTouchOrSmall && scroller) {
-        scroller.removeEventListener('scroll', ScrollTrigger.update);
-        scroller.removeEventListener('touchmove', ScrollTrigger.update);
-      }
+      if (rafId) cancelAnimationFrame(rafId);
+      cleanupMobile?.();
       ctx.revert();
     };
   }, []);
@@ -177,8 +189,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
+      className="relative z-10 w-full min-h-[210svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
+      <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -232,6 +245,7 @@ export function HomePurposeSection() {
           ))}
         </p>
         </div>
+      </div>
       </div>
     </section>
   );
