@@ -63,7 +63,7 @@ export function HomePurposeSection() {
           start: 'top top',
           end: 'bottom bottom',
           pin: false,
-          scrub: 1,
+          scrub: 1.4,
         },
       });
 
@@ -89,8 +89,6 @@ export function HomePurposeSection() {
         },
         0.04,
       );
-
-      tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -122,7 +120,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[260svh]"
+      className="relative z-10 w-full min-h-[340svh]"
     >
       <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
