@@ -62,25 +62,14 @@ export function HomePurposeSection() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: isTouchOrSmall
-          ? {
-              trigger: section,
-              scroller,
-              start: 'top 78%',
-              end: 'top 25%',
-              pin: false,
-              scrub: 0.5,
-            }
-          : {
-              trigger: section,
-              scroller,
-              start: 'top top',
-              end: '+=160%',
-              pin: true,
-              pinType: 'transform',
-              anticipatePin: 1,
-              scrub: 1,
-            },
+        scrollTrigger: {
+          trigger: section,
+          scroller,
+          start: 'top top',
+          end: 'bottom bottom',
+          pin: false,
+          scrub: 1,
+        },
       });
 
       // Axolotl pop-up entrance (mobile/tablet only)
@@ -115,8 +104,6 @@ export function HomePurposeSection() {
         },
         0.04,
       );
-
-      tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
     const rafId = requestAnimationFrame(() => {
@@ -155,8 +142,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
+      className="relative z-10 w-full min-h-[260svh]"
     >
+      <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -210,6 +198,7 @@ export function HomePurposeSection() {
           ))}
         </p>
         </div>
+      </div>
       </div>
     </section>
   );
