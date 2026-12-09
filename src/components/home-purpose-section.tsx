@@ -100,9 +100,9 @@ export function HomePurposeSection() {
         0.04,
       );
 
-      if (!isTouchOrSmall) {
-        tl.to({}, { duration: 0.2 });
-      } else {
+      tl.to({}, { duration: 0.2 });
+
+      if (isTouchOrSmall) {
         let mobileRaf = 0;
         const syncMobileProgress = () => {
           mobileRaf = 0;
@@ -155,7 +155,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[210svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
+      className="relative z-10 w-full min-h-[260svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
