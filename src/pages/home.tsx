@@ -11,10 +11,8 @@ import { HomePurposeSection } from '@/components/home-purpose-section';
 
 function ArtisanShowcaseCard({
   template,
-  onSelect,
 }: {
   template: ArtisanTemplate;
-  onSelect: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [imgSrc, setImgSrc] = useState<string | null>(null);
@@ -23,6 +21,9 @@ function ArtisanShowcaseCard({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -30,13 +31,8 @@ function ArtisanShowcaseCard({
           rendered.current = true;
           observer.disconnect();
 
-          // Use requestIdleCallback (or setTimeout fallback) to stagger rendering
-          // and avoid blocking the main thread on page load
-          const scheduleRender = (typeof window !== 'undefined' && 'requestIdleCallback' in window)
-            ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 800 })
-            : (cb: () => void) => setTimeout(cb, 60);
-
-          scheduleRender(() => {
+          const runRender = () => {
+            if (cancelled) return;
             // Render to an offscreen canvas, then convert to a static image
             const dpr = Math.min(2, window.devicePixelRatio || 2);
             const targetHeight = 320;
@@ -60,45 +56,51 @@ function ArtisanShowcaseCard({
               } else {
                 template.paintBg(ctx, renderW, renderH, renderScale, now);
               }
+              if (cancelled) return;
               if (template.paintFgAsync) {
                 await template.paintFgAsync(ctx, renderW, renderH, renderScale, now);
               } else {
                 template.paintFg(ctx, renderW, renderH, renderScale, now);
               }
+              if (cancelled) return;
               // Convert canvas to static image to free up the canvas GPU context
               setImgSrc(canvas.toDataURL('image/png'));
             };
             render();
-          });
+          };
+
+          if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+            idleId = (window as any).requestIdleCallback(runRender, { timeout: 800 });
+          } else {
+            timeoutId = setTimeout(runRender, 60);
+          }
         }
       },
       { rootMargin: '0px' },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      if (idleId !== undefined && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+        (window as any).cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    };
   }, [template]);
 
   const photoCount = template.slots?.length ? `${template.slots.length} photos` : '4 photos';
   const aspectRatio = template.nw / template.nh;
 
   return (
-    <button
-      type="button"
-      onClick={(e) => {
-        if (typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
-          e.preventDefault();
-          return;
-        }
-        onSelect();
-      }}
-      className="group relative flex flex-col items-center shrink-0 text-left focus:outline-none bg-transparent pointer-events-none select-none lg:pointer-events-auto lg:select-auto cursor-default lg:cursor-pointer"
-      title={`Try ${template.label} Artisan theme`}
-    >
+    <div className="group relative flex flex-col items-center shrink-0 text-left select-none">
       {/* Strip frame with realistic photobooth paper card and suspended shadow */}
       <div
         ref={containerRef}
-        className="relative overflow-hidden rounded-xl bg-[#1a0a12]/70 p-1 sm:p-1.5 transition-all duration-300 group-hover:scale-[1.05] group-hover:-translate-y-1.5 group-active:scale-95 shadow-[0_18px_38px_rgba(0,0,0,0.7),0_4px_12px_rgba(0,0,0,0.5)] group-hover:shadow-[0_24px_50px_rgba(245,61,137,0.35),0_6px_16px_rgba(0,0,0,0.6)] ring-1 ring-white/10 group-hover:ring-pink-500/40"
+        className="relative overflow-hidden rounded-xl bg-[#1a0a12]/70 p-1 sm:p-1.5 transition-transform duration-150 ease-out will-change-transform group-hover:scale-[1.05] group-hover:-translate-y-1.5 shadow-[0_18px_38px_rgba(0,0,0,0.7),0_4px_12px_rgba(0,0,0,0.5)] group-hover:shadow-[0_24px_50px_rgba(245,61,137,0.35),0_6px_16px_rgba(0,0,0,0.6)] ring-1 ring-white/10 group-hover:ring-pink-500/40"
       >
         {/* Subtle realistic photo sheen glare across strip */}
         <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none z-10 rounded-lg" />
@@ -117,25 +119,17 @@ function ArtisanShowcaseCard({
             style={{ aspectRatio }}
           />
         )}
-
-        {/* White "USE THEME →" badge placed at bottom with arrow */}
-        <div className="absolute inset-0 flex items-end justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none p-2 sm:p-2.5 z-20">
-          <span className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-neutral-900 text-[10px] font-black uppercase tracking-wider shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-            <span>USE THEME</span>
-            <span className="text-xs font-black">→</span>
-          </span>
-        </div>
       </div>
 
       <div className="text-center mt-3 max-w-[130px]">
-        <p className="font-display text-xs sm:text-sm font-black text-white/95 tracking-wide uppercase group-hover:text-pink-400 transition-colors drop-shadow-sm">
+        <p className="font-display text-xs sm:text-sm font-black text-white/95 tracking-wide uppercase group-hover:text-pink-400 transition-colors duration-150 drop-shadow-sm">
           {template.label}
         </p>
         <p className="text-[10px] font-bold text-pink-200/60 uppercase tracking-widest mt-0.5">
           {photoCount}
         </p>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -502,10 +496,6 @@ export default function Home() {
                   <ArtisanShowcaseCard
                     key={`${template.id}-${idx}`}
                     template={template}
-                    onSelect={() => {
-                      sessionStorage.setItem('ps_edit_artisan', template.id);
-                      handleGetStarted();
-                    }}
                   />
                 ))}
               </div>
