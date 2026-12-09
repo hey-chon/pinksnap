@@ -181,8 +181,7 @@ export default function Home() {
 
     let maxY = Infinity;
     if (purposeEl) {
-      const contentBottomInDoc = purposeEl.offsetTop + purposeEl.offsetHeight;
-      maxY = Math.max(0, contentBottomInDoc - strip.offsetHeight - strip.offsetTop);
+      maxY = Math.max(0, purposeEl.offsetTop + purposeEl.offsetHeight - window.innerHeight);
     }
 
     stripAnimRef.current.targetY = Math.min(scrollTop, maxY);
