@@ -9,84 +9,12 @@ import { AxolotlHoldingBadge } from '@/components/axolotl/axolotl-holding-badge'
 import { FloatingScrollbar } from '@/components/floating-scrollbar';
 import { HomePurposeSection } from '@/components/home-purpose-section';
 
-let pickerAudioCtx: AudioContext | null = null;
-let pickerNoiseBuffer: AudioBuffer | null = null;
-
-function getPickerNoiseBuffer(ctx: AudioContext) {
-  if (pickerNoiseBuffer && pickerNoiseBuffer.sampleRate === ctx.sampleRate) {
-    return pickerNoiseBuffer;
-  }
-  const length = Math.floor(ctx.sampleRate * 0.02);
-  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < length; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (length * 0.28));
-  }
-  pickerNoiseBuffer = buffer;
-  return buffer;
-}
-
-function playArtisanPickerTick() {
-  if (typeof window === 'undefined') return;
-  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-
-    if (!pickerAudioCtx) {
-      pickerAudioCtx = new AudioCtx();
-    }
-    if (pickerAudioCtx.state === 'suspended') {
-      void pickerAudioCtx.resume().catch(() => {});
-    }
-    if (pickerAudioCtx.state !== 'running') return;
-
-    const now = pickerAudioCtx.currentTime;
-
-    // 1. Sharp metallic revolver-cylinder ratchet click (bandpass noise transient)
-    const noise = pickerAudioCtx.createBufferSource();
-    noise.buffer = getPickerNoiseBuffer(pickerAudioCtx);
-
-    const filter = pickerAudioCtx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(2600, now);
-    filter.Q.setValueAtTime(4.2, now);
-
-    const noiseGain = pickerAudioCtx.createGain();
-    noiseGain.gain.setValueAtTime(0.28, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
-
-    noise.connect(filter);
-    filter.connect(noiseGain);
-    noiseGain.connect(pickerAudioCtx.destination);
-    noise.start(now);
-
-    // 2. Crisp metallic pawl snap
-    const osc = pickerAudioCtx.createOscillator();
-    const oscGain = pickerAudioCtx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(1750, now);
-    osc.frequency.exponentialRampToValueAtTime(520, now + 0.016);
-
-    oscGain.gain.setValueAtTime(0.045, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
-
-    osc.connect(oscGain);
-    oscGain.connect(pickerAudioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.02);
-  } catch {
-    // Ignore autoplay or Web Audio restrictions
-  }
-}
-
 function ArtisanShowcaseCard({
   template,
+  onSelect,
 }: {
   template: ArtisanTemplate;
+  onSelect: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [imgSrc, setImgSrc] = useState<string | null>(null);
@@ -95,9 +23,6 @@ function ArtisanShowcaseCard({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -105,8 +30,13 @@ function ArtisanShowcaseCard({
           rendered.current = true;
           observer.disconnect();
 
-          const runRender = () => {
-            if (cancelled) return;
+          // Use requestIdleCallback (or setTimeout fallback) to stagger rendering
+          // and avoid blocking the main thread on page load
+          const scheduleRender = (typeof window !== 'undefined' && 'requestIdleCallback' in window)
+            ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 800 })
+            : (cb: () => void) => setTimeout(cb, 60);
+
+          scheduleRender(() => {
             // Render to an offscreen canvas, then convert to a static image
             const dpr = Math.min(2, window.devicePixelRatio || 2);
             const targetHeight = 320;
@@ -130,54 +60,45 @@ function ArtisanShowcaseCard({
               } else {
                 template.paintBg(ctx, renderW, renderH, renderScale, now);
               }
-              if (cancelled) return;
               if (template.paintFgAsync) {
                 await template.paintFgAsync(ctx, renderW, renderH, renderScale, now);
               } else {
                 template.paintFg(ctx, renderW, renderH, renderScale, now);
               }
-              if (cancelled) return;
               // Convert canvas to static image to free up the canvas GPU context
               setImgSrc(canvas.toDataURL('image/png'));
             };
             render();
-          };
-
-          if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-            idleId = (window as any).requestIdleCallback(runRender, { timeout: 800 });
-          } else {
-            timeoutId = setTimeout(runRender, 60);
-          }
+          });
         }
       },
       { rootMargin: '0px' },
     );
 
     observer.observe(el);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      if (idleId !== undefined && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
-        (window as any).cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== undefined) {
-        clearTimeout(timeoutId);
-      }
-    };
+    return () => observer.disconnect();
   }, [template]);
 
   const photoCount = template.slots?.length ? `${template.slots.length} photos` : '4 photos';
   const aspectRatio = template.nw / template.nh;
 
   return (
-    <div
-      onMouseEnter={playArtisanPickerTick}
-      className="group relative flex flex-col items-center shrink-0 text-left select-none"
+    <button
+      type="button"
+      onClick={(e) => {
+        if (typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+          e.preventDefault();
+          return;
+        }
+        onSelect();
+      }}
+      className="group relative flex flex-col items-center shrink-0 text-left focus:outline-none bg-transparent pointer-events-none select-none lg:pointer-events-auto lg:select-auto cursor-default lg:cursor-pointer"
+      title={`Try ${template.label} Artisan theme`}
     >
       {/* Strip frame with realistic photobooth paper card and suspended shadow */}
       <div
         ref={containerRef}
-        className="relative overflow-hidden rounded-xl bg-[#1a0a12]/70 p-1 sm:p-1.5 transition-transform duration-150 ease-out will-change-transform group-hover:scale-[1.05] group-hover:-translate-y-1.5 shadow-[0_18px_38px_rgba(0,0,0,0.7),0_4px_12px_rgba(0,0,0,0.5)] group-hover:shadow-[0_24px_50px_rgba(245,61,137,0.35),0_6px_16px_rgba(0,0,0,0.6)] ring-1 ring-white/10 group-hover:ring-pink-500/40"
+        className="relative overflow-hidden rounded-xl bg-[#1a0a12]/70 p-1 sm:p-1.5 transition-all duration-300 group-hover:scale-[1.05] group-hover:-translate-y-1.5 group-active:scale-95 shadow-[0_18px_38px_rgba(0,0,0,0.7),0_4px_12px_rgba(0,0,0,0.5)] group-hover:shadow-[0_24px_50px_rgba(245,61,137,0.35),0_6px_16px_rgba(0,0,0,0.6)] ring-1 ring-white/10 group-hover:ring-pink-500/40"
       >
         {/* Subtle realistic photo sheen glare across strip */}
         <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none z-10 rounded-lg" />
@@ -196,17 +117,25 @@ function ArtisanShowcaseCard({
             style={{ aspectRatio }}
           />
         )}
+
+        {/* White "USE THEME →" badge placed at bottom with arrow */}
+        <div className="absolute inset-0 flex items-end justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none p-2 sm:p-2.5 z-20">
+          <span className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-neutral-900 text-[10px] font-black uppercase tracking-wider shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <span>USE THEME</span>
+            <span className="text-xs font-black">→</span>
+          </span>
+        </div>
       </div>
 
       <div className="text-center mt-3 max-w-[130px]">
-        <p className="font-display text-xs sm:text-sm font-black text-white/95 tracking-wide uppercase group-hover:text-pink-400 transition-colors duration-150 drop-shadow-sm">
+        <p className="font-display text-xs sm:text-sm font-black text-white/95 tracking-wide uppercase group-hover:text-pink-400 transition-colors drop-shadow-sm">
           {template.label}
         </p>
         <p className="text-[10px] font-bold text-pink-200/60 uppercase tracking-widest mt-0.5">
           {photoCount}
         </p>
       </div>
-    </div>
+    </button>
   );
 }
 
@@ -498,9 +427,12 @@ export default function Home() {
         <section
           id="artisan-showcase-section"
           aria-labelledby="artisan-showcase-title"
-          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60 pt-[6.5rem] pb-[9.5rem] lg:pb-52 min-h-[112vh] lg:min-h-[126vh]"
+          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60"
           style={{
             backgroundColor: '#120409',
+            minHeight: '112vh',
+            paddingTop: '6.5rem',
+            paddingBottom: '9.5rem',
           }}
         >
           {/* Layer 1: Red Velvet Curtain Backdrop Image (Spans Full Width End-to-End) */}
@@ -573,6 +505,10 @@ export default function Home() {
                   <ArtisanShowcaseCard
                     key={`${template.id}-${idx}`}
                     template={template}
+                    onSelect={() => {
+                      sessionStorage.setItem('ps_edit_artisan', template.id);
+                      handleGetStarted();
+                    }}
                   />
                 ))}
               </div>

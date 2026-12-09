@@ -62,18 +62,29 @@ export function HomePurposeSection() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          scroller,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: false,
-          scrub: 0.35,
-        },
+        scrollTrigger: isTouchOrSmall
+          ? {
+              trigger: section,
+              scroller,
+              start: 'top 78%',
+              end: 'top 25%',
+              pin: false,
+              scrub: 0.5,
+            }
+          : {
+              trigger: section,
+              scroller,
+              start: 'top top',
+              end: '+=160%',
+              pin: true,
+              pinType: 'transform',
+              anticipatePin: 1,
+              scrub: 1,
+            },
       });
 
-      // Axolotl pop-up entrance (mobile/tablet only)
-      if (axolotlRef.current && isTouchOrSmall) {
+      // Axolotl pop-up entrance
+      if (axolotlRef.current) {
         tl.fromTo(
           axolotlRef.current,
           { opacity: 0.25, y: 24, scale: 0.92 },
@@ -104,16 +115,11 @@ export function HomePurposeSection() {
         },
         0.04,
       );
+
+      tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
-    const rafId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
@@ -142,9 +148,14 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[260svh] overflow-x-clip"
+      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-x-clip"
     >
-      <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center">
+      {/* Subtle Ambient Rose Glow */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
+        aria-hidden="true"
+      />
+
       {/* Editorial Quote with Pointing Axolotl */}
       <div
         ref={quoteGroupRef}
@@ -192,7 +203,6 @@ export function HomePurposeSection() {
           ))}
         </p>
         </div>
-      </div>
       </div>
     </section>
   );
