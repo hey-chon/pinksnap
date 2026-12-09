@@ -9,6 +9,80 @@ import { AxolotlHoldingBadge } from '@/components/axolotl/axolotl-holding-badge'
 import { FloatingScrollbar } from '@/components/floating-scrollbar';
 import { HomePurposeSection } from '@/components/home-purpose-section';
 
+let pickerAudioCtx: AudioContext | null = null;
+let pickerNoiseBuffer: AudioBuffer | null = null;
+
+function getPickerNoiseBuffer(ctx: AudioContext) {
+  if (pickerNoiseBuffer && pickerNoiseBuffer.sampleRate === ctx.sampleRate) {
+    return pickerNoiseBuffer;
+  }
+  const length = Math.floor(ctx.sampleRate * 0.02);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (length * 0.28));
+  }
+  pickerNoiseBuffer = buffer;
+  return buffer;
+}
+
+function playArtisanPickerTick() {
+  if (typeof window === 'undefined') return;
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!pickerAudioCtx) {
+      pickerAudioCtx = new AudioCtx();
+    }
+    if (pickerAudioCtx.state === 'suspended') {
+      void pickerAudioCtx.resume().catch(() => {});
+    }
+    if (pickerAudioCtx.state !== 'running') return;
+
+    const now = pickerAudioCtx.currentTime;
+
+    // 1. Sharp metallic revolver-cylinder ratchet click (bandpass noise transient)
+    const noise = pickerAudioCtx.createBufferSource();
+    noise.buffer = getPickerNoiseBuffer(pickerAudioCtx);
+
+    const filter = pickerAudioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(2600, now);
+    filter.Q.setValueAtTime(4.2, now);
+
+    const noiseGain = pickerAudioCtx.createGain();
+    noiseGain.gain.setValueAtTime(0.28, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(pickerAudioCtx.destination);
+    noise.start(now);
+
+    // 2. Crisp metallic pawl snap
+    const osc = pickerAudioCtx.createOscillator();
+    const oscGain = pickerAudioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(1750, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.016);
+
+    oscGain.gain.setValueAtTime(0.045, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+    osc.connect(oscGain);
+    oscGain.connect(pickerAudioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.02);
+  } catch {
+    // Ignore autoplay or Web Audio restrictions
+  }
+}
+
 function ArtisanShowcaseCard({
   template,
 }: {
@@ -96,7 +170,10 @@ function ArtisanShowcaseCard({
   const aspectRatio = template.nw / template.nh;
 
   return (
-    <div className="group relative flex flex-col items-center shrink-0 text-left select-none">
+    <div
+      onMouseEnter={playArtisanPickerTick}
+      className="group relative flex flex-col items-center shrink-0 text-left select-none"
+    >
       {/* Strip frame with realistic photobooth paper card and suspended shadow */}
       <div
         ref={containerRef}
