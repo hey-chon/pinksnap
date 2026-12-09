@@ -178,11 +178,10 @@ export default function Home() {
 
     const scrollTop = Math.max(0, main.scrollTop);
     const purposeEl = main.querySelector('#purpose-section') as HTMLElement | null;
-    const contentEl = purposeEl?.querySelector(':scope > div') as HTMLElement | null;
 
     let maxY = Infinity;
-    if (purposeEl && contentEl) {
-      const contentBottomInDoc = purposeEl.offsetTop + contentEl.offsetHeight;
+    if (purposeEl) {
+      const contentBottomInDoc = purposeEl.offsetTop + purposeEl.offsetHeight;
       maxY = Math.max(0, contentBottomInDoc - strip.offsetHeight - strip.offsetTop);
     }
 
