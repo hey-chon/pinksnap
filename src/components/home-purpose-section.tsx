@@ -63,7 +63,7 @@ export function HomePurposeSection() {
           start: 'top top',
           end: 'bottom bottom',
           pin: false,
-          scrub: 0.6,
+          scrub: 1,
         },
       });
 
@@ -122,7 +122,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[220svh]"
+      className="relative z-10 w-full min-h-[260svh]"
     >
       <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}

@@ -182,7 +182,7 @@ export default function Home() {
 
     let maxY = Infinity;
     if (purposeEl && contentEl) {
-      const contentBottomInDoc = purposeEl.offsetTop + contentEl.offsetTop + contentEl.offsetHeight;
+      const contentBottomInDoc = purposeEl.offsetTop + contentEl.offsetHeight;
       maxY = Math.max(0, contentBottomInDoc - strip.offsetHeight - strip.offsetTop);
     }
 
