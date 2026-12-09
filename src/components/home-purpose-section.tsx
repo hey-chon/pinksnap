@@ -61,22 +61,27 @@ export function HomePurposeSection() {
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline(
-        isTouchOrSmall
-          ? { paused: true }
+      const tl = gsap.timeline({
+        scrollTrigger: isTouchOrSmall
+          ? {
+              trigger: section,
+              scroller,
+              start: 'top 78%',
+              end: 'top 25%',
+              pin: false,
+              scrub: 0.5,
+            }
           : {
-              scrollTrigger: {
-                trigger: section,
-                scroller,
-                start: 'top top',
-                end: '+=160%',
-                pin: true,
-                pinType: 'transform',
-                anticipatePin: 1,
-                scrub: 1,
-              },
+              trigger: section,
+              scroller,
+              start: 'top top',
+              end: '+=160%',
+              pin: true,
+              pinType: 'transform',
+              anticipatePin: 1,
+              scrub: 1,
             },
-      );
+      });
 
       // Axolotl pop-up entrance (mobile/tablet only)
       if (axolotlRef.current && isTouchOrSmall) {
@@ -111,52 +116,15 @@ export function HomePurposeSection() {
         0.04,
       );
 
-      if (!isTouchOrSmall) {
-        tl.to({}, { duration: 0.2 });
-      }
-
-      if (isTouchOrSmall) {
-        let mobileRaf = 0;
-        const syncMobileProgress = () => {
-          mobileRaf = 0;
-          const rect = section.getBoundingClientRect();
-          const vh = window.innerHeight || 800;
-          const startY = vh * 0.84;
-          const endY = vh * 0.22;
-          const raw = (startY - rect.top) / Math.max(1, startY - endY);
-          const progress = Math.max(0, Math.min(1, raw));
-          tl.progress(progress);
-        };
-
-        const onMobileScroll = () => {
-          if (!mobileRaf) {
-            mobileRaf = requestAnimationFrame(syncMobileProgress);
-          }
-        };
-
-        syncMobileProgress();
-        scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
-        window.addEventListener('scroll', onMobileScroll, { passive: true });
-        window.addEventListener('resize', onMobileScroll, { passive: true });
-
-        return () => {
-          if (mobileRaf) cancelAnimationFrame(mobileRaf);
-          scroller?.removeEventListener('scroll', onMobileScroll);
-          window.removeEventListener('scroll', onMobileScroll);
-          window.removeEventListener('resize', onMobileScroll);
-        };
-      }
-      return undefined;
+      tl.to({}, { duration: 0.2 });
     }, sectionRef);
 
-    const rafId = !isTouchOrSmall
-      ? requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
-        })
-      : 0;
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, []);
