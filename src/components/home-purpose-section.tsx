@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AxolotlSvg } from '@/components/axolotl/axolotl-svg';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const STATEMENT_WORDS: Array<{ text: string; accent?: boolean }> = [
   { text: 'Because' },
@@ -54,18 +55,31 @@ export function HomePurposeSection() {
       return;
     }
 
+    const isTouchOrSmall =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          scroller,
-          start: 'top top',
-          end: '+=160%',
-          pin: true,
-          pinType: 'transform',
-          anticipatePin: 1,
-          scrub: 1,
-        },
+        scrollTrigger: isTouchOrSmall
+          ? {
+              trigger: section,
+              scroller,
+              start: 'top 78%',
+              end: 'top 25%',
+              pin: false,
+              scrub: 0.5,
+            }
+          : {
+              trigger: section,
+              scroller,
+              start: 'top top',
+              end: '+=160%',
+              pin: true,
+              pinType: 'transform',
+              anticipatePin: 1,
+              scrub: 1,
+            },
       });
 
       // Act 1: Draw hairline rule & reveal quote word-by-word
