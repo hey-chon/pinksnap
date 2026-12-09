@@ -147,7 +147,7 @@ export function HomePurposeSection() {
       <div className="sticky top-0 w-full h-[100svh] flex flex-col justify-center overflow-x-clip">
       {/* Subtle Ambient Rose Glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_48%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.04)_42%,transparent_65%)]"
         aria-hidden="true"
       />
 
