@@ -427,12 +427,9 @@ export default function Home() {
         <section
           id="artisan-showcase-section"
           aria-labelledby="artisan-showcase-title"
-          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60"
+          className="relative z-10 w-full my-0 flex flex-col justify-center overflow-hidden border-y border-red-950/60 pt-24 pb-32 lg:pb-52 min-h-[105vh] lg:min-h-[126vh]"
           style={{
             backgroundColor: '#120409',
-            minHeight: '112vh',
-            paddingTop: '6.5rem',
-            paddingBottom: '9.5rem',
           }}
         >
           {/* Layer 1: Red Velvet Curtain Backdrop Image (Spans Full Width End-to-End) */}

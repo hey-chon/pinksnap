@@ -83,8 +83,8 @@ export function HomePurposeSection() {
             },
       });
 
-      // Axolotl pop-up entrance
-      if (axolotlRef.current) {
+      // Axolotl pop-up entrance (mobile/tablet only)
+      if (axolotlRef.current && isTouchOrSmall) {
         tl.fromTo(
           axolotlRef.current,
           { opacity: 0.25, y: 24, scale: 0.92 },
