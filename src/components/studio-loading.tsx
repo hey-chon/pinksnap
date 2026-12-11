@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Sparkles } from 'lucide-react';
-import { AxolotlMascot } from '@/components/axolotl/axolotl-mascot';
 
 export default function StudioLoading() {
   const [, setLocation] = useLocation();
@@ -20,101 +18,63 @@ export default function StudioLoading() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-white"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#fff2f7] via-[#ffd9e9] to-[#ffafd0]"
+      role="status"
+      aria-label="Loading PinkSnap"
     >
-      {/* Inline keyframes for loading-specific animations */}
       <style>{`
-        @keyframes loading-float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-12px) rotate(3deg); }
+        @keyframes ps-ball-smash {
+          0%, 100% {
+            transform: translate3d(-50%, -62px, 0) scale(1, 1);
+            animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.25);
+          }
+          42% {
+            transform: translate3d(-50%, -6px, 0) scale(1.18, 0.78);
+            animation-timing-function: cubic-bezier(0.22, 0.85, 0.36, 1);
+          }
+          54% {
+            transform: translate3d(-50%, -18px, 0) scale(0.92, 1.1);
+            animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          }
         }
-        @keyframes loading-pulse-ring {
-          0% { transform: scale(1); opacity: .6; }
-          50% { transform: scale(1.08); opacity: 1; }
-          100% { transform: scale(1); opacity: .6; }
-        }
-        @keyframes loading-sparkle {
-          0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-          50% { opacity: 1; transform: scale(1) rotate(180deg); }
-        }
-        @keyframes bounce-dots {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-4px); }
+        @keyframes ps-word-squash {
+          0%, 36%, 68%, 100% {
+            transform: scale(1, 1) translateY(0);
+          }
+          43% {
+            transform: scale(1.06, 0.86) translateY(5px);
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          56% {
+            transform: scale(0.98, 1.04) translateY(-2px);
+          }
         }
       `}</style>
 
-      {/* Ambient glow blobs — soft pink tones */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div style={{
-          position: 'absolute', top: '8%', left: '5%',
-          width: '380px', height: '380px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(245,61,137,.12) 0%, transparent 65%)',
-          filter: 'blur(70px)',
-        }} />
-        <div style={{
-          position: 'absolute', bottom: '10%', right: '5%',
-          width: '320px', height: '320px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,182,210,.18) 0%, transparent 65%)',
-          filter: 'blur(70px)',
-        }} />
-        <div style={{
-          position: 'absolute', top: '45%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: '500px', height: '500px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,200,220,.12) 0%, transparent 55%)',
-          filter: 'blur(90px)',
-        }} />
-      </div>
-
-      {/* Floating decorative sparkles */}
-      {[
-        { top: '18%', left: '15%', size: 10, delay: '0s', dur: '3s' },
-        { top: '25%', right: '18%', size: 8, delay: '0.8s', dur: '2.6s' },
-        { top: '72%', left: '20%', size: 6, delay: '1.4s', dur: '3.2s' },
-        { top: '65%', right: '14%', size: 9, delay: '0.4s', dur: '2.8s' },
-        { top: '40%', left: '8%', size: 7, delay: '1s', dur: '3.4s' },
-        { top: '50%', right: '10%', size: 5, delay: '1.8s', dur: '2.4s' },
-      ].map((s, i) => (
-        <div
-          key={i}
-          className="absolute pointer-events-none"
-          style={{
-            top: s.top, left: (s as any).left, right: (s as any).right,
-            width: s.size, height: s.size,
-            animation: `loading-sparkle ${s.dur} ease-in-out ${s.delay} infinite`,
-          }}
-        >
-          <Sparkles style={{ width: s.size, height: s.size, color: '#f53d89', opacity: 0.4 }} />
-        </div>
-      ))}
-
-      <main className="relative z-10 w-full max-w-sm text-center flex flex-col items-center justify-center">
-
-        {/* Axolotl Mascot Warming Up */}
-        <div className="reveal-pop relative mx-auto mb-6 flex flex-col items-center justify-center">
-          <AxolotlMascot
-            defaultMood="happy"
-            speech="Warming up the photobooth... ✨"
-            showSpeech={true}
-            interactive={true}
-            soundEnabled={false}
-            trackPointer={true}
-            size="md"
+      <main className="relative flex flex-col items-center justify-center select-none px-6">
+        <div className="relative inline-flex items-center justify-center">
+          {/* Bouncing ball smashing onto PINKSNAP */}
+          <div
+            className="pointer-events-none absolute left-1/2 -top-2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-white via-[#ff6ba8] to-[#e01e70] shadow-[0_6px_18px_rgba(245,61,137,0.45)] ring-2 ring-white/70"
+            style={{
+              animation: 'ps-ball-smash 1.15s infinite',
+              willChange: 'transform',
+            }}
+            aria-hidden="true"
           />
-        </div>
 
-        {/* Wordmark */}
-        <div className="reveal-pop flex items-center justify-center font-black text-[32px] leading-none tracking-[-.04em]">
-          <span style={{ color: '#1a0f14' }}>PINK</span>
-          <span style={{ color: '#f53d89' }}>SNAP</span>
+          {/* Big PINKSNAP wordmark */}
+          <h1
+            className="font-hero text-6xl sm:text-8xl md:text-9xl font-black tracking-[-0.04em] leading-none uppercase origin-bottom drop-shadow-[0_10px_28px_rgba(245,61,137,0.22)]"
+            style={{
+              animation: 'ps-word-squash 1.15s infinite',
+              willChange: 'transform',
+            }}
+          >
+            <span className="text-[#1a0f14]">PINK</span>
+            <span className="text-[#f53d89]">SNAP</span>
+          </h1>
         </div>
-        
-        {/* Subtle loading indication to replace the bar */}
-        <div className="mt-5 flex items-center justify-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-primary" style={{ animation: 'bounce-dots 1s ease-in-out infinite 0s' }} />
-          <div className="w-1.5 h-1.5 rounded-full bg-primary/70" style={{ animation: 'bounce-dots 1s ease-in-out infinite 0.15s' }} />
-          <div className="w-1.5 h-1.5 rounded-full bg-primary/40" style={{ animation: 'bounce-dots 1s ease-in-out infinite 0.3s' }} />
-        </div>
-
       </main>
     </div>
   );
