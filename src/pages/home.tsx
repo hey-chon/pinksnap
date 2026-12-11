@@ -523,8 +523,8 @@ export default function Home() {
 
           {/* Section Inner Content — Centered inside full viewport height */}
           <div className="relative z-10 w-full pt-6 sm:pt-10 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-center flex-1">
-            {/* Cinematic Photobooth Header — Full Horizontal */}
-            <div className="w-full px-5 sm:px-8 mb-8">
+            {/* Cinematic Photobooth Header — Full Horizontal with left breathing room */}
+            <div className="w-full pl-8 sm:pl-14 lg:pl-24 pr-5 sm:pr-8 lg:pr-12 mb-8">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-black tracking-[.28em] text-pink-400 uppercase mb-1.5 drop-shadow-sm">
