@@ -538,19 +538,9 @@ export default function Home() {
                   </h2>
                 </div>
 
-                <div className="flex flex-col sm:items-end sm:text-right gap-2">
-                  <p className="text-[11px] sm:text-xs font-bold text-pink-100/75 tracking-wider uppercase">
-                    Curated layouts &amp; Premium Prints
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleGetStarted}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-pink-400/40 text-xs font-black text-white hover:text-pink-300 uppercase tracking-wider backdrop-blur-md shadow-[0_4px_16px_rgba(245,61,137,0.3)] transition-all hover:scale-105 active:scale-95 cursor-pointer w-fit"
-                  >
-                    <span>TRY ARTISAN</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pink-400" />
-                  </button>
-                </div>
+                <p className="text-[11px] sm:text-xs font-bold text-pink-100/75 tracking-wider uppercase sm:text-right leading-none sm:pb-1">
+                  Curated layouts &amp; Premium Prints
+                </p>
               </div>
             </div>
 
