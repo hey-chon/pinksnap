@@ -162,6 +162,10 @@ export default function StudioLoading() {
             ))}
           </h1>
         </div>
+
+        <p className="mt-5 font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#1a0f14]/65">
+          PLEASE WAIT...
+        </p>
       </main>
     </div>
   );
