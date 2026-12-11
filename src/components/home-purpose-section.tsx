@@ -169,36 +169,46 @@ export function HomePurposeSection() {
         ref={quoteGroupRef}
         className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 py-20 flex flex-col md:flex-row items-center md:items-end gap-8 md:gap-12 will-change-[opacity,transform]"
       >
+        {/* Layered organic rose glow behind Jera & quote (no rectangular edge) */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[520px] h-[260px] sm:h-[360px] rounded-full bg-primary/[0.09] blur-[95px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute left-[18%] top-[55%] -translate-y-1/2 w-[220px] sm:w-[300px] h-[220px] sm:h-[300px] rounded-full bg-[#ff7ab8]/[0.11] blur-[80px]"
+          aria-hidden="true"
+        />
+
         {/* Jera pointing toward the Why I Built PinkSnap quote */}
-        <div className="w-40 sm:w-48 md:w-56 shrink-0 select-none">
+        <div className="relative z-10 w-40 sm:w-48 md:w-56 shrink-0 select-none">
           <AxolotlSvg
             mood="happy"
             armPose="pointing-right"
-            className="w-full h-auto block drop-shadow-[0_14px_28px_rgba(245,61,137,0.18)]"
+            className="w-full h-auto block drop-shadow-[0_14px_32px_rgba(245,61,137,0.24)]"
           />
         </div>
 
-        <div className="flex-1 flex flex-col items-start text-left">
+        <div className="relative z-10 flex-1 flex flex-col items-start text-left">
         <p
           id="purpose-heading"
-          className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#1c1018]/55 mb-4 sm:mb-5"
+          className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.24em] uppercase text-[#a62259]/80 drop-shadow-[0_0_12px_rgba(245,61,137,0.22)] mb-4 sm:mb-5"
         >
           Why I Built PinkSnap
         </p>
 
         <div
           ref={ruleRef}
-          className="w-12 h-[2px] bg-primary/85 shadow-[0_0_12px_rgba(245,61,137,0.38)] origin-left mb-7 sm:mb-9"
+          className="w-14 h-[2.5px] rounded-full bg-gradient-to-r from-primary via-[#ff6fa9] to-primary/20 shadow-[0_0_18px_rgba(245,61,137,0.5)] origin-left mb-7 sm:mb-9"
           aria-hidden="true"
         />
 
-        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.1rem] font-medium tracking-[-0.03em] leading-[1.14] text-[#1c1018]/90 select-none">
+        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.15rem] font-medium tracking-[-0.02em] leading-[1.16] text-[#1c1018] drop-shadow-[0_2px_10px_rgba(28,16,24,0.06)] select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.24em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.26em] will-change-[opacity,transform] ${
                 word.accent
-                  ? 'font-semibold text-primary drop-shadow-[0_0_18px_rgba(245,61,137,0.28)]'
+                  ? 'font-semibold text-primary drop-shadow-[0_0_24px_rgba(245,61,137,0.42)]'
                   : ''
               }`}
             >
