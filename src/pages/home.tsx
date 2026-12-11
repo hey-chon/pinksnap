@@ -523,8 +523,8 @@ export default function Home() {
 
           {/* Section Inner Content — Centered inside full viewport height */}
           <div className="relative z-10 w-full pt-6 sm:pt-10 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-center flex-1">
-            {/* Cinematic Photobooth Header */}
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-8">
+            {/* Cinematic Photobooth Header — Full Horizontal */}
+            <div className="w-full px-5 sm:px-8 mb-8">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-black tracking-[.28em] text-pink-400 uppercase mb-1.5 drop-shadow-sm">
@@ -532,20 +532,20 @@ export default function Home() {
                   </p>
                   <h2
                     id="artisan-showcase-title"
-                    className="font-hero text-5xl sm:text-7xl md:text-8xl tracking-tight text-white leading-[0.88] uppercase drop-shadow-md"
+                    className="font-hero text-5xl sm:text-7xl md:text-8xl tracking-tight text-white leading-[0.9] uppercase drop-shadow-md"
                   >
                     ARTISAN <span className="text-primary cinematic-glow-pink">STRIPS.</span>
                   </h2>
                 </div>
 
-                <div className="flex flex-col sm:items-end gap-2">
-                  <p className="text-[11px] sm:text-xs font-bold text-pink-100/70 tracking-wider uppercase">
-                    Curated layouts & Premium Prints
+                <div className="flex flex-col sm:items-end sm:text-right gap-2">
+                  <p className="text-[11px] sm:text-xs font-bold text-pink-100/75 tracking-wider uppercase">
+                    Curated layouts &amp; Premium Prints
                   </p>
                   <button
                     type="button"
                     onClick={handleGetStarted}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-pink-400/40 text-xs font-black text-white hover:text-pink-300 uppercase tracking-wider backdrop-blur-md shadow-[0_4px_16px_rgba(245,61,137,0.3)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-pink-400/40 text-xs font-black text-white hover:text-pink-300 uppercase tracking-wider backdrop-blur-md shadow-[0_4px_16px_rgba(245,61,137,0.3)] transition-all hover:scale-105 active:scale-95 cursor-pointer w-fit"
                   >
                     <span>TRY ARTISAN</span>
                     <ArrowRight className="w-3.5 h-3.5 text-pink-400" />
@@ -554,9 +554,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Horizontal Infinite Marquee Loop spanning full width from left edge to right edge */}
+            {/* Full Horizontal Infinite Marquee Loop spanning edge-to-edge */}
             <div className="artisan-marquee-wrapper overflow-hidden py-4 lg:py-8 w-full">
-              <div className="artisan-marquee-track gap-5 sm:gap-7 lg:gap-12 xl:gap-14 px-4 sm:px-8 lg:px-12">
+              <div className="artisan-marquee-track flex flex-row items-start gap-5 sm:gap-7 lg:gap-12 xl:gap-14">
                 {[...ARTISAN_TEMPLATES, ...ARTISAN_TEMPLATES].map((template, idx) => (
                   <ArtisanShowcaseCard
                     key={`${template.id}-${idx}`}
