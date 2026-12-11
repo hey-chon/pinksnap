@@ -111,7 +111,7 @@ function ArtisanShowcaseCard({
           scheduleRender(() => {
             // Render to an offscreen canvas, then convert to a static image
             const dpr = Math.min(2, window.devicePixelRatio || 2);
-            const targetHeight = 320;
+            const targetHeight = window.innerWidth >= 1024 ? 420 : 320;
             const targetWidth = Math.round(template.nw * (targetHeight / template.nh));
             const renderScale = (targetHeight * dpr) / template.nh;
             const renderW = Math.round(targetWidth * dpr);
@@ -171,13 +171,13 @@ function ArtisanShowcaseCard({
           <img
             src={imgSrc}
             alt={template.label}
-            className="block h-[260px] sm:h-[300px] md:h-[320px] w-auto rounded-lg select-none"
+            className="block h-[260px] sm:h-[300px] md:h-[320px] lg:h-[400px] xl:h-[420px] w-auto rounded-lg select-none"
             draggable={false}
             style={{ aspectRatio }}
           />
         ) : (
           <div
-            className="h-[260px] sm:h-[300px] md:h-[320px] rounded-lg bg-white/10 animate-pulse"
+            className="h-[260px] sm:h-[300px] md:h-[320px] lg:h-[400px] xl:h-[420px] rounded-lg bg-white/10 animate-pulse"
             style={{ aspectRatio }}
           />
         )}
@@ -555,8 +555,8 @@ export default function Home() {
             </div>
 
             {/* Horizontal Infinite Marquee Loop spanning full width from left edge to right edge */}
-            <div className="artisan-marquee-wrapper overflow-hidden py-4 w-full">
-              <div className="artisan-marquee-track gap-5 sm:gap-7 px-4 sm:px-8">
+            <div className="artisan-marquee-wrapper overflow-hidden py-4 lg:py-8 w-full">
+              <div className="artisan-marquee-track gap-5 sm:gap-7 lg:gap-12 xl:gap-14 px-4 sm:px-8 lg:px-12">
                 {[...ARTISAN_TEMPLATES, ...ARTISAN_TEMPLATES].map((template, idx) => (
                   <ArtisanShowcaseCard
                     key={`${template.id}-${idx}`}
