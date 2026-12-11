@@ -1724,3 +1724,104 @@ img[oncontextmenu],
   -webkit-user-select: none;
   touch-action: manipulation;
 }
+
+/* ==========================================================================
+   Android-Only Responsiveness (Older 320px-360px to Newer Android Phones)
+   Scoped strictly to html.is-android so desktop & iOS remain untouched.
+   ========================================================================== */
+
+html.is-android,
+html.is-android body {
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.is-android * {
+  -webkit-tap-highlight-color: rgba(245, 61, 137, 0.14);
+}
+
+html.is-android button,
+html.is-android a,
+html.is-android [role="button"],
+html.is-android input,
+html.is-android select,
+html.is-android textarea {
+  touch-action: manipulation;
+}
+
+html.is-android main {
+  min-width: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-android .artisan-marquee-track,
+html.is-android .creator-marquee-track {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Fallback for older Android WebView/Chrome without dvh/svh support */
+@supports not (height: 100dvh) {
+  html.is-android .min-h-\[100svh\] {
+    min-height: calc(var(--android-vh, 1vh) * 100) !important;
+  }
+  html.is-android .h-\[100svh\] {
+    height: calc(var(--android-vh, 1vh) * 100) !important;
+  }
+  html.is-android .min-h-\[100dvh\] {
+    min-height: calc(var(--android-vh, 1vh) * 100) !important;
+  }
+  html.is-android .h-\[100dvh\] {
+    height: calc(var(--android-vh, 1vh) * 100) !important;
+  }
+  html.is-android .min-h-\[260svh\] {
+    min-height: calc(var(--android-vh, 1vh) * 260) !important;
+  }
+}
+
+/* Narrow / older Android phones (320px - 380px width) */
+@media (max-width: 380px) {
+  html.is-android #purpose-section p.font-sans {
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+  }
+
+  html.is-android #artisan-showcase-title {
+    font-size: 2.65rem !important;
+    line-height: 0.92 !important;
+  }
+
+  html.is-android #credits-title {
+    font-size: 1.5rem !important;
+    white-space: normal !important;
+  }
+
+  html.is-android .booth-cabinet,
+  html.is-android .ticket,
+  html.is-android .studio-panel,
+  html.is-android .edit-card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html.is-android #creator-section {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+/* Standard Android phones (<= 640px) */
+@media (max-width: 640px) {
+  html.is-android input,
+  html.is-android select,
+  html.is-android textarea {
+    font-size: 16px;
+  }
+
+  html.is-android #creator-section {
+    min-height: calc(var(--android-vh, 1vh) * 100);
+  }
+}

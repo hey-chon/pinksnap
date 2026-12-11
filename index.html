@@ -26,6 +26,12 @@
     <script>
       if (/android/i.test(navigator.userAgent)) {
         document.documentElement.classList.add('is-android');
+        var syncAndroidVh = function () {
+          document.documentElement.style.setProperty('--android-vh', (window.innerHeight * 0.01) + 'px');
+        };
+        syncAndroidVh();
+        window.addEventListener('resize', syncAndroidVh, { passive: true });
+        window.addEventListener('orientationchange', syncAndroidVh, { passive: true });
       }
     </script>
   </head>
