@@ -111,7 +111,7 @@ function ArtisanShowcaseCard({
           scheduleRender(() => {
             // Render to an offscreen canvas, then convert to a static image
             const dpr = Math.min(2, window.devicePixelRatio || 2);
-            const targetHeight = window.innerWidth >= 1024 ? 420 : 320;
+            const targetHeight = window.innerWidth >= 1024 ? 380 : 320;
             const targetWidth = Math.round(template.nw * (targetHeight / template.nh));
             const renderScale = (targetHeight * dpr) / template.nh;
             const renderW = Math.round(targetWidth * dpr);
@@ -171,13 +171,13 @@ function ArtisanShowcaseCard({
           <img
             src={imgSrc}
             alt={template.label}
-            className="block h-[260px] sm:h-[300px] md:h-[320px] lg:h-[400px] xl:h-[420px] w-auto rounded-lg select-none"
+            className="block h-[260px] sm:h-[300px] md:h-[320px] lg:h-[360px] xl:h-[380px] w-auto rounded-lg select-none"
             draggable={false}
             style={{ aspectRatio }}
           />
         ) : (
           <div
-            className="h-[260px] sm:h-[300px] md:h-[320px] lg:h-[400px] xl:h-[420px] rounded-lg bg-white/10 animate-pulse"
+            className="h-[260px] sm:h-[300px] md:h-[320px] lg:h-[360px] xl:h-[380px] rounded-lg bg-white/10 animate-pulse"
             style={{ aspectRatio }}
           />
         )}
