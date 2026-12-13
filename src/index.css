@@ -1765,8 +1765,8 @@ html.is-android body {
     margin-bottom: 0.5rem !important;
   }
   html.is-android #purpose-section p.font-sans {
-    font-size: 2.05rem !important;
-    line-height: 1.15 !important;
+    font-size: 1.52rem !important;
+    line-height: 1.2 !important;
   }
   html.is-android #purpose-section p.font-sans,
   html.is-android #purpose-section .purpose-word,
@@ -1828,8 +1828,8 @@ html.is-android .creator-marquee-track {
     width: 10rem !important;
   }
   html.is-android #purpose-section p.font-sans {
-    font-size: 1.82rem !important;
-    line-height: 1.15 !important;
+    font-size: 1.38rem !important;
+    line-height: 1.2 !important;
   }
 
   html.is-android #artisan-showcase-title {
