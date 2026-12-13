@@ -82,9 +82,17 @@ export function HomePurposeSection() {
       const syncMobileProgress = () => {
         mobileRaf = 0;
         const rect = section.getBoundingClientRect();
-        const totalTravel = Math.max(1, rect.height - cachedScrollerHeight);
-        const scrolledIntoPin = cachedScrollerTop - rect.top;
-        const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
+        const extraTravel = rect.height - cachedScrollerHeight;
+        let progress: number;
+        if (extraTravel > 24) {
+          const scrolledIntoPin = cachedScrollerTop - rect.top;
+          progress = Math.max(0, Math.min(1, scrolledIntoPin / extraTravel));
+        } else {
+          // Compact Android section without tall runway: reveal smoothly across viewport entry
+          const startY = cachedScrollerTop + cachedScrollerHeight * 0.85;
+          const endY = cachedScrollerTop + cachedScrollerHeight * 0.22;
+          progress = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
+        }
 
         if (ruleRef.current) {
           const ruleP = Math.max(0, Math.min(1, progress / 0.2));
