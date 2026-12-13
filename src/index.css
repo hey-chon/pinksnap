@@ -1736,10 +1736,27 @@ html.is-android body {
   max-width: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Match iPhone visual proportions & prevent oversized Android system font scaling */
+@media (max-width: 767px) {
+  html.is-android {
+    font-size: clamp(13.5px, 3.85vw, 15.5px);
+  }
+
+  /* Keep scrolling 60fps on older Android GPUs by toning down heavy blur layers */
+  html.is-android .blur-3xl {
+    filter: blur(28px) !important;
+  }
+  html.is-android .backdrop-blur-md {
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+  }
 }
 
 html.is-android * {
-  -webkit-tap-highlight-color: rgba(245, 61, 137, 0.14);
+  -webkit-tap-highlight-color: transparent;
 }
 
 html.is-android button,
@@ -1776,6 +1793,9 @@ html.is-android .creator-marquee-track {
   }
   html.is-android .h-\[100dvh\] {
     height: calc(var(--android-vh, 1vh) * 100) !important;
+  }
+  html.is-android .min-h-\[210svh\] {
+    min-height: calc(var(--android-vh, 1vh) * 210) !important;
   }
   html.is-android .min-h-\[260svh\] {
     min-height: calc(var(--android-vh, 1vh) * 260) !important;
