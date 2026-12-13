@@ -58,84 +58,103 @@ export function HomePurposeSection() {
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
 
     let cleanupMobile: (() => void) | undefined;
+    let ctx: gsap.Context | undefined;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline(
-        isTouchOrSmall
-          ? { paused: true }
-          : {
-              scrollTrigger: {
-                trigger: section,
-                scroller,
-                start: 'top top',
-                end: '+=160%',
-                pin: true,
-                pinType: 'transform',
-                anticipatePin: 1,
-                scrub: 1,
-              },
-            },
-      );
+    if (isTouchOrSmall) {
+      // Lightweight, 60fps native scroll-driven reveal on mobile/Android/iOS (zero GSAP overhead)
+      const wordCount = words.length;
+      const wordSpan = 0.22;
+      const totalStagger = 0.72;
+      let mobileRaf = 0;
 
-      // Act 1: Draw hairline rule & reveal quote word-by-word
-      if (ruleRef.current) {
+      const syncMobileProgress = () => {
+        mobileRaf = 0;
+        const rect = section.getBoundingClientRect();
+        const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+        const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
+        const totalTravel = Math.max(1, rect.height - scrollerHeight);
+        const scrolledIntoPin = scrollerTop - rect.top;
+        const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
+
+        if (ruleRef.current) {
+          const ruleP = Math.max(0, Math.min(1, progress / 0.2));
+          const easedRule = 1 - Math.pow(1 - ruleP, 2);
+          ruleRef.current.style.transform = `scaleX(${easedRule.toFixed(3)})`;
+        }
+
+        for (let i = 0; i < wordCount; i++) {
+          const wordEl = words[i];
+          const start = wordCount > 1 ? (i / (wordCount - 1)) * totalStagger : 0;
+          const raw = (progress - start) / wordSpan;
+          const p = Math.max(0, Math.min(1, raw));
+          const eased = 1 - Math.pow(1 - p, 2);
+          const opacity = 0.14 + 0.86 * eased;
+          const y = 12 * (1 - eased);
+          wordEl.style.opacity = opacity.toFixed(3);
+          wordEl.style.transform = y > 0.05 ? `translate3d(0, ${y.toFixed(1)}px, 0)` : 'none';
+        }
+      };
+
+      const onMobileScroll = () => {
+        if (!mobileRaf) {
+          mobileRaf = requestAnimationFrame(syncMobileProgress);
+        }
+      };
+
+      syncMobileProgress();
+      scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
+      scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
+      window.addEventListener('scroll', onMobileScroll, { passive: true });
+      window.addEventListener('resize', onMobileScroll, { passive: true });
+
+      cleanupMobile = () => {
+        if (mobileRaf) cancelAnimationFrame(mobileRaf);
+        scroller?.removeEventListener('scroll', onMobileScroll);
+        scroller?.removeEventListener('touchmove', onMobileScroll);
+        window.removeEventListener('scroll', onMobileScroll);
+        window.removeEventListener('resize', onMobileScroll);
+      };
+    } else {
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            scroller,
+            start: 'top top',
+            end: '+=160%',
+            pin: true,
+            pinType: 'transform',
+            anticipatePin: 1,
+            scrub: 1,
+          },
+        });
+
+        // Act 1: Draw hairline rule & reveal quote word-by-word
+        if (ruleRef.current) {
+          tl.fromTo(
+            ruleRef.current,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.18, ease: 'power2.out' },
+            0,
+          );
+        }
+
         tl.fromTo(
-          ruleRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.18, ease: 'power2.out' },
-          0,
+          words,
+          { opacity: 0.14, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.04,
+            duration: 0.3,
+            ease: 'power2.out',
+          },
+          0.04,
         );
-      }
 
-      tl.fromTo(
-        words,
-        { opacity: 0.14, y: 14 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.04,
-          duration: 0.3,
-          ease: 'power2.out',
-        },
-        0.04,
-      );
-
-      tl.to({}, { duration: 0.2 });
-
-      if (isTouchOrSmall) {
-        let mobileRaf = 0;
-        const syncMobileProgress = () => {
-          mobileRaf = 0;
-          const rect = section.getBoundingClientRect();
-          const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
-          const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
-          const totalTravel = Math.max(1, rect.height - scrollerHeight);
-          const scrolledIntoPin = scrollerTop - rect.top;
-          const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
-          tl.progress(progress);
-        };
-
-        const onMobileScroll = () => {
-          if (!mobileRaf) {
-            mobileRaf = requestAnimationFrame(syncMobileProgress);
-          }
-        };
-
-        syncMobileProgress();
-        scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
-        scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
-        window.addEventListener('scroll', onMobileScroll, { passive: true });
-        window.addEventListener('resize', onMobileScroll, { passive: true });
-
-        cleanupMobile = () => {
-          if (mobileRaf) cancelAnimationFrame(mobileRaf);
-          scroller?.removeEventListener('scroll', onMobileScroll);
-          scroller?.removeEventListener('touchmove', onMobileScroll);
-          window.removeEventListener('scroll', onMobileScroll);
-          window.removeEventListener('resize', onMobileScroll);
-        };
-      }
-    }, sectionRef);
+        tl.to({}, { duration: 0.2 });
+      }, sectionRef);
+    }
 
     const rafId = !isTouchOrSmall
       ? requestAnimationFrame(() => {
@@ -146,7 +165,7 @@ export function HomePurposeSection() {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       cleanupMobile?.();
-      ctx.revert();
+      ctx?.revert();
     };
   }, []);
 
@@ -155,9 +174,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[260svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
+      className="relative z-10 w-full min-h-[210svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
-      <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center overflow-x-clip">
+      <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -167,20 +186,20 @@ export function HomePurposeSection() {
       {/* Editorial Quote with Pointing Axolotl */}
       <div
         ref={quoteGroupRef}
-        className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 py-20 flex flex-col md:flex-row items-center md:items-end gap-8 md:gap-12 will-change-[opacity,transform]"
+        className="relative w-full max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-14 md:py-20 flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-8 md:gap-12 overflow-x-clip"
       >
-        {/* Layered organic rose glow behind Jera & quote (no rectangular edge) */}
+        {/* Layered organic rose glow behind Jera & quote (desktop only to keep Android GPU 60fps) */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[520px] h-[260px] sm:h-[360px] rounded-full bg-primary/[0.09] blur-[95px]"
+          className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[360px] rounded-full bg-primary/[0.09] blur-[95px]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute left-[18%] top-[55%] -translate-y-1/2 w-[220px] sm:w-[300px] h-[220px] sm:h-[300px] rounded-full bg-[#ff7ab8]/[0.11] blur-[80px]"
+          className="hidden md:block pointer-events-none absolute left-[18%] top-[55%] -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-[#ff7ab8]/[0.11] blur-[80px]"
           aria-hidden="true"
         />
 
         {/* Jera pointing toward the Why I Built PinkSnap quote */}
-        <div className="relative z-10 w-40 sm:w-48 md:w-56 shrink-0 select-none">
+        <div className="relative z-10 w-28 sm:w-40 md:w-56 shrink-0 select-none">
           <AxolotlSvg
             mood="happy"
             armPose="pointing-right"
@@ -202,11 +221,11 @@ export function HomePurposeSection() {
           aria-hidden="true"
         />
 
-        <p className="font-sans text-[2rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.15rem] font-medium tracking-[-0.02em] leading-[1.16] text-[#1c1018] drop-shadow-[0_2px_10px_rgba(28,16,24,0.06)] select-none">
+        <p className="font-sans text-[1.68rem] sm:text-[2.85rem] md:text-[3.5rem] lg:text-[4.15rem] font-medium tracking-[-0.02em] leading-[1.18] sm:leading-[1.16] text-[#1c1018] drop-shadow-[0_2px_10px_rgba(28,16,24,0.06)] select-none">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
-              className={`purpose-word inline-block mr-[0.26em] will-change-[opacity,transform] ${
+              className={`purpose-word inline-block mr-[0.25em] ${
                 word.accent
                   ? 'font-semibold text-primary drop-shadow-[0_0_24px_rgba(245,61,137,0.42)]'
                   : ''
