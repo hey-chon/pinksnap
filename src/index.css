@@ -1754,16 +1754,7 @@ html.is-android body {
     backdrop-filter: blur(6px) !important;
   }
 
-  /* #purpose-section on Android: compact height with small space after "roll.", bigger axolotl, smaller single-line eyebrow */
-  html.is-android #purpose-section {
-    min-height: 0 !important;
-    padding-top: 2.25rem !important;
-    padding-bottom: 2.25rem !important;
-  }
-  html.is-android #purpose-section > div {
-    position: static !important;
-    min-height: 0 !important;
-  }
+  /* #purpose-section on Android: bigger axolotl on top, smaller single-line eyebrow & bigger quote below */
   html.is-android #purpose-section .shrink-0 {
     width: 11.5rem !important;
   }
