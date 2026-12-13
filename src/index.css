@@ -1754,7 +1754,20 @@ html.is-android body {
     backdrop-filter: blur(6px) !important;
   }
 
-  /* #purpose-section on Android: keep iPhone stacked layout (axolotl top, quote bottom) & remove heavy text drop-shadow filters */
+  /* #purpose-section on Android: bigger axolotl on top, straight single-line eyebrow & balanced quote below */
+  html.is-android #purpose-section .shrink-0 {
+    width: 9.5rem !important;
+  }
+  html.is-android #purpose-heading {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    letter-spacing: 0.18em !important;
+    margin-bottom: 0.55rem !important;
+  }
+  html.is-android #purpose-section p.font-sans {
+    font-size: 1.45rem !important;
+    line-height: 1.22 !important;
+  }
   html.is-android #purpose-section p.font-sans,
   html.is-android #purpose-section .purpose-word,
   html.is-android #purpose-heading {
@@ -1811,9 +1824,12 @@ html.is-android .creator-marquee-track {
 
 /* Narrow / older Android phones (320px - 380px width) */
 @media (max-width: 380px) {
+  html.is-android #purpose-section .shrink-0 {
+    width: 8.5rem !important;
+  }
   html.is-android #purpose-section p.font-sans {
-    font-size: 1.48rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.32rem !important;
+    line-height: 1.22 !important;
   }
 
   html.is-android #artisan-showcase-title {
