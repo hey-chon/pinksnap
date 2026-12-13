@@ -196,7 +196,7 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[210svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
+      className="relative z-10 w-full min-h-[165svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center">
       {/* Subtle Ambient Rose Glow */}
@@ -208,7 +208,7 @@ export function HomePurposeSection() {
       {/* Editorial Quote with Pointing Axolotl */}
       <div
         ref={quoteGroupRef}
-        className="relative w-full max-w-6xl mx-auto px-5 sm:px-10 py-8 sm:py-14 md:py-20 flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-8 md:gap-12 overflow-x-clip"
+        className="relative w-full max-w-6xl mx-auto px-5 sm:px-10 py-4 sm:py-10 md:py-20 flex flex-col md:flex-row items-center md:items-end gap-4 sm:gap-8 md:gap-12 overflow-x-clip"
       >
         {/* Layered organic rose glow behind Jera & quote (desktop only to keep Android GPU 60fps) */}
         <div

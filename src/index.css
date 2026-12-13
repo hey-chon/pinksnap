@@ -1814,8 +1814,8 @@ html.is-android .creator-marquee-track {
   html.is-android .h-\[100dvh\] {
     height: calc(var(--android-vh, 1vh) * 100) !important;
   }
-  html.is-android .min-h-\[210svh\] {
-    min-height: calc(var(--android-vh, 1vh) * 210) !important;
+  html.is-android .min-h-\[165svh\] {
+    min-height: calc(var(--android-vh, 1vh) * 165) !important;
   }
   html.is-android .min-h-\[260svh\] {
     min-height: calc(var(--android-vh, 1vh) * 260) !important;
