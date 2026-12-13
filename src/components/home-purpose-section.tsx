@@ -61,37 +61,56 @@ export function HomePurposeSection() {
     let ctx: gsap.Context | undefined;
 
     if (isTouchOrSmall) {
-      // Lightweight, 60fps native scroll-driven reveal on mobile/Android/iOS (zero GSAP overhead)
+      // Ultra-lightweight scroll-driven reveal on mobile/Android/iOS
+      const isAndroid =
+        typeof document !== 'undefined' &&
+        document.documentElement.classList.contains('is-android');
       const wordCount = words.length;
       const wordSpan = 0.22;
       const totalStagger = 0.72;
+      const lastOpacities = new Float32Array(wordCount).fill(-1);
+      let lastRuleScale = -1;
+      let cachedScrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+      let cachedScrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
       let mobileRaf = 0;
+
+      const updateMetrics = () => {
+        cachedScrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+        cachedScrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
+      };
 
       const syncMobileProgress = () => {
         mobileRaf = 0;
         const rect = section.getBoundingClientRect();
-        const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
-        const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
-        const totalTravel = Math.max(1, rect.height - scrollerHeight);
-        const scrolledIntoPin = scrollerTop - rect.top;
+        const totalTravel = Math.max(1, rect.height - cachedScrollerHeight);
+        const scrolledIntoPin = cachedScrollerTop - rect.top;
         const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
 
         if (ruleRef.current) {
           const ruleP = Math.max(0, Math.min(1, progress / 0.2));
-          const easedRule = 1 - Math.pow(1 - ruleP, 2);
-          ruleRef.current.style.transform = `scaleX(${easedRule.toFixed(3)})`;
+          const easedRule = Number((1 - Math.pow(1 - ruleP, 2)).toFixed(2));
+          if (easedRule !== lastRuleScale) {
+            lastRuleScale = easedRule;
+            ruleRef.current.style.transform = `scaleX(${easedRule})`;
+          }
         }
 
         for (let i = 0; i < wordCount; i++) {
-          const wordEl = words[i];
           const start = wordCount > 1 ? (i / (wordCount - 1)) * totalStagger : 0;
           const raw = (progress - start) / wordSpan;
           const p = Math.max(0, Math.min(1, raw));
           const eased = 1 - Math.pow(1 - p, 2);
-          const opacity = 0.14 + 0.86 * eased;
-          const y = 12 * (1 - eased);
-          wordEl.style.opacity = opacity.toFixed(3);
-          wordEl.style.transform = y > 0.05 ? `translate3d(0, ${y.toFixed(1)}px, 0)` : 'none';
+          const opacity = Number((0.14 + 0.86 * eased).toFixed(2));
+          if (Math.abs(opacity - lastOpacities[i]) < 0.015 && p > 0 && p < 1) continue;
+          if (opacity === lastOpacities[i]) continue;
+
+          lastOpacities[i] = opacity;
+          const wordEl = words[i];
+          wordEl.style.opacity = String(opacity);
+          if (!isAndroid) {
+            const y = 12 * (1 - eased);
+            wordEl.style.transform = y > 0.05 ? `translate3d(0, ${y.toFixed(1)}px, 0)` : 'none';
+          }
         }
       };
 
@@ -101,18 +120,21 @@ export function HomePurposeSection() {
         }
       };
 
+      const onMobileResize = () => {
+        updateMetrics();
+        onMobileScroll();
+      };
+
       syncMobileProgress();
       scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
-      scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
       window.addEventListener('scroll', onMobileScroll, { passive: true });
-      window.addEventListener('resize', onMobileScroll, { passive: true });
+      window.addEventListener('resize', onMobileResize, { passive: true });
 
       cleanupMobile = () => {
         if (mobileRaf) cancelAnimationFrame(mobileRaf);
         scroller?.removeEventListener('scroll', onMobileScroll);
-        scroller?.removeEventListener('touchmove', onMobileScroll);
         window.removeEventListener('scroll', onMobileScroll);
-        window.removeEventListener('resize', onMobileScroll);
+        window.removeEventListener('resize', onMobileResize);
       };
     } else {
       ctx = gsap.context(() => {

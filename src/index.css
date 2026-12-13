@@ -1754,27 +1754,11 @@ html.is-android body {
     backdrop-filter: blur(6px) !important;
   }
 
-  /* #purpose-section on Android: keep horizontal layout & compact sizing */
-  html.is-android #purpose-section > div > div {
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 0.85rem !important;
-    padding-inline: 1rem !important;
-    padding-block: 1.5rem !important;
-  }
-  html.is-android #purpose-section > div > div > div:first-of-type {
-    width: 5.25rem !important;
-    flex-shrink: 0 !important;
-  }
+  /* #purpose-section on Android: keep iPhone stacked layout (axolotl top, quote bottom) & remove heavy text drop-shadow filters */
+  html.is-android #purpose-section p.font-sans,
+  html.is-android #purpose-section .purpose-word,
   html.is-android #purpose-heading {
-    font-size: 9px !important;
-    letter-spacing: 0.18em !important;
-    margin-bottom: 0.35rem !important;
-  }
-  html.is-android #purpose-section p.font-sans {
-    font-size: 1.15rem !important;
-    line-height: 1.24 !important;
-    letter-spacing: -0.015em !important;
+    filter: none !important;
   }
 }
 
@@ -1827,12 +1811,9 @@ html.is-android .creator-marquee-track {
 
 /* Narrow / older Android phones (320px - 380px width) */
 @media (max-width: 380px) {
-  html.is-android #purpose-section > div > div > div:first-of-type {
-    width: 4.5rem !important;
-  }
   html.is-android #purpose-section p.font-sans {
-    font-size: 1.02rem !important;
-    line-height: 1.24 !important;
+    font-size: 1.48rem !important;
+    line-height: 1.2 !important;
   }
 
   html.is-android #artisan-showcase-title {
