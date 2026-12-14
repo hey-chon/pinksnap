@@ -56,75 +56,11 @@ export function HomePurposeSection() {
     const isTouchOrSmall =
       typeof window !== 'undefined' &&
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
-    const isAndroid =
-      typeof document !== 'undefined' &&
-      document.documentElement.classList.contains('is-android');
 
     let cleanupMobile: (() => void) | undefined;
     let ctx: gsap.Context | undefined;
 
-    if (isTouchOrSmall && !isAndroid) {
-      // Exact pre-Android-optimization iPhone behavior (commit 1eb2330)
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({ paused: true });
-
-        if (ruleRef.current) {
-          tl.fromTo(
-            ruleRef.current,
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.18, ease: 'power2.out' },
-            0,
-          );
-        }
-
-        tl.fromTo(
-          words,
-          { opacity: 0.14, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            stagger: 0.04,
-            duration: 0.3,
-            ease: 'power2.out',
-          },
-          0.04,
-        );
-
-        tl.to({}, { duration: 0.2 });
-
-        let mobileRaf = 0;
-        const syncMobileProgress = () => {
-          mobileRaf = 0;
-          const rect = section.getBoundingClientRect();
-          const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
-          const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
-          const totalTravel = Math.max(1, rect.height - scrollerHeight);
-          const scrolledIntoPin = scrollerTop - rect.top;
-          const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
-          tl.progress(progress);
-        };
-
-        const onMobileScroll = () => {
-          if (!mobileRaf) {
-            mobileRaf = requestAnimationFrame(syncMobileProgress);
-          }
-        };
-
-        syncMobileProgress();
-        scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
-        scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
-        window.addEventListener('scroll', onMobileScroll, { passive: true });
-        window.addEventListener('resize', onMobileScroll, { passive: true });
-
-        cleanupMobile = () => {
-          if (mobileRaf) cancelAnimationFrame(mobileRaf);
-          scroller?.removeEventListener('scroll', onMobileScroll);
-          scroller?.removeEventListener('touchmove', onMobileScroll);
-          window.removeEventListener('scroll', onMobileScroll);
-          window.removeEventListener('resize', onMobileScroll);
-        };
-      }, sectionRef);
-    } else if (isTouchOrSmall) {
+    if (isTouchOrSmall) {
       // Ultra-lightweight scroll-driven reveal on mobile/Android/iOS
       const isAndroid =
         typeof document !== 'undefined' &&
@@ -260,9 +196,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[120svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
+      className="relative z-10 w-full min-h-[165svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
-      <div className="sticky top-14 lg:static flex flex-col justify-center">
+      <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -285,7 +221,7 @@ export function HomePurposeSection() {
         />
 
         {/* Jera pointing toward the Why I Built PinkSnap quote */}
-        <div className="relative z-10 w-44 sm:w-48 md:w-56 shrink-0 select-none">
+        <div className="relative z-10 w-28 sm:w-40 md:w-56 shrink-0 select-none">
           <AxolotlSvg
             mood="happy"
             armPose="pointing-right"
