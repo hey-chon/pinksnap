@@ -1874,16 +1874,16 @@ html.is-android .creator-marquee-track {
    Scoped strictly to html.is-iphone so Android, tablets & desktop stay untouched.
    ========================================================================== */
 html.is-iphone #purpose-section {
-  min-height: 260svh !important;
+  min-height: 120svh !important;
 }
 
 html.is-iphone #purpose-section > div > div {
-  padding: 5rem 1.5rem !important;
-  gap: 2rem !important;
+  padding: 2.5rem 1.5rem 2rem !important;
+  gap: 1.5rem !important;
 }
 
 html.is-iphone #purpose-section .shrink-0 {
-  width: 10rem !important;
+  width: 11.5rem !important;
 }
 
 html.is-iphone #purpose-section p.font-sans {

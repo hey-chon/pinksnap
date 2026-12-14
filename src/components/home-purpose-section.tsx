@@ -260,9 +260,9 @@ export function HomePurposeSection() {
       id="purpose-section"
       ref={sectionRef}
       aria-labelledby="purpose-heading"
-      className="relative z-10 w-full min-h-[165svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
+      className="relative z-10 w-full min-h-[120svh] lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center"
     >
-      <div className="sticky top-0 min-h-[100svh] lg:static lg:min-h-0 flex flex-col justify-center">
+      <div className="sticky top-14 lg:static flex flex-col justify-center">
       {/* Subtle Ambient Rose Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_42%_50%,rgba(245,61,137,0.10)_0%,rgba(255,182,213,0.05)_48%,transparent_75%)]"
@@ -285,7 +285,7 @@ export function HomePurposeSection() {
         />
 
         {/* Jera pointing toward the Why I Built PinkSnap quote */}
-        <div className="relative z-10 w-28 sm:w-40 md:w-56 shrink-0 select-none">
+        <div className="relative z-10 w-44 sm:w-48 md:w-56 shrink-0 select-none">
           <AxolotlSvg
             mood="happy"
             armPose="pointing-right"
