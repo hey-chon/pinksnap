@@ -56,11 +56,75 @@ export function HomePurposeSection() {
     const isTouchOrSmall =
       typeof window !== 'undefined' &&
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
+    const isIPhone =
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('is-iphone');
 
     let cleanupMobile: (() => void) | undefined;
     let ctx: gsap.Context | undefined;
 
-    if (isTouchOrSmall) {
+    if (isIPhone) {
+      // Exact pre-Android-optimization iPhone behavior (commit 1eb2330)
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ paused: true });
+
+        if (ruleRef.current) {
+          tl.fromTo(
+            ruleRef.current,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.18, ease: 'power2.out' },
+            0,
+          );
+        }
+
+        tl.fromTo(
+          words,
+          { opacity: 0.14, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.04,
+            duration: 0.3,
+            ease: 'power2.out',
+          },
+          0.04,
+        );
+
+        tl.to({}, { duration: 0.2 });
+
+        let mobileRaf = 0;
+        const syncMobileProgress = () => {
+          mobileRaf = 0;
+          const rect = section.getBoundingClientRect();
+          const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+          const scrollerHeight = scroller ? scroller.clientHeight : window.innerHeight || 800;
+          const totalTravel = Math.max(1, rect.height - scrollerHeight);
+          const scrolledIntoPin = scrollerTop - rect.top;
+          const progress = Math.max(0, Math.min(1, scrolledIntoPin / totalTravel));
+          tl.progress(progress);
+        };
+
+        const onMobileScroll = () => {
+          if (!mobileRaf) {
+            mobileRaf = requestAnimationFrame(syncMobileProgress);
+          }
+        };
+
+        syncMobileProgress();
+        scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
+        scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
+        window.addEventListener('scroll', onMobileScroll, { passive: true });
+        window.addEventListener('resize', onMobileScroll, { passive: true });
+
+        cleanupMobile = () => {
+          if (mobileRaf) cancelAnimationFrame(mobileRaf);
+          scroller?.removeEventListener('scroll', onMobileScroll);
+          scroller?.removeEventListener('touchmove', onMobileScroll);
+          window.removeEventListener('scroll', onMobileScroll);
+          window.removeEventListener('resize', onMobileScroll);
+        };
+      }, sectionRef);
+    } else if (isTouchOrSmall) {
       // Ultra-lightweight scroll-driven reveal on mobile/Android/iOS
       const isAndroid =
         typeof document !== 'undefined' &&

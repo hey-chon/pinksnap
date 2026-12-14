@@ -1868,3 +1868,33 @@ html.is-android .creator-marquee-track {
     min-height: calc(var(--android-vh, 1vh) * 100);
   }
 }
+
+/* ==========================================================================
+   iPhone-Only #purpose-section Restoration (Pre-Android-Optimization View)
+   Scoped strictly to html.is-iphone so Android, tablets & desktop stay untouched.
+   ========================================================================== */
+html.is-iphone #purpose-section {
+  min-height: 260svh !important;
+}
+
+html.is-iphone #purpose-section > div > div {
+  padding: 5rem 1.5rem !important;
+  gap: 2rem !important;
+}
+
+html.is-iphone #purpose-section .shrink-0 {
+  width: 10rem !important;
+}
+
+html.is-iphone #purpose-section p.font-sans {
+  font-size: 2rem !important;
+  line-height: 1.16 !important;
+}
+
+html.is-iphone #purpose-section .purpose-word {
+  margin-right: 0.26em !important;
+}
+
+html.is-iphone #purpose-section .hidden.md\:block {
+  display: block !important;
+}

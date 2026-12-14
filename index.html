@@ -32,6 +32,8 @@
         syncAndroidVh();
         window.addEventListener('resize', syncAndroidVh, { passive: true });
         window.addEventListener('orientationchange', syncAndroidVh, { passive: true });
+      } else if (/iPhone|iPod/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('is-iphone');
       }
     </script>
   </head>
