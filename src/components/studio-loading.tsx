@@ -16,6 +16,7 @@ export default function StudioLoading() {
   const [, setLocation] = useLocation();
   const ballRef = useRef<HTMLDivElement>(null);
   const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const rippleRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   useEffect(() => {
     sessionStorage.removeItem('receipt_completed');
@@ -39,6 +40,20 @@ export default function StudioLoading() {
     let hopStart = performance.now();
     const hopDuration = 520;
     const impactStates = new Array<number>(LETTERS.length).fill(0);
+    const cachedCenters = new Float32Array(LETTERS.length);
+    const cachedTops = new Float32Array(LETTERS.length);
+
+    const measureLetters = () => {
+      for (let i = 0; i < LETTERS.length; i++) {
+        const el = letterRefs.current[i];
+        if (!el) continue;
+        cachedCenters[i] = el.offsetLeft + el.offsetWidth / 2;
+        cachedTops[i] = el.offsetTop;
+      }
+    };
+
+    measureLetters();
+    window.addEventListener('resize', measureLetters, { passive: true });
 
     const pickNextIndex = (current: number) => {
       let next = Math.floor(Math.random() * LETTERS.length);
@@ -48,23 +63,11 @@ export default function StudioLoading() {
       return next;
     };
 
-    const getLetterCenterX = (idx: number) => {
-      const el = letterRefs.current[idx];
-      if (!el) return 0;
-      return el.offsetLeft + el.offsetWidth / 2;
-    };
-
-    const getLetterTopY = (idx: number) => {
-      const el = letterRefs.current[idx];
-      return el ? el.offsetTop : 0;
-    };
-
     const tick = (now: number) => {
       const elapsed = now - hopStart;
       let t = elapsed / hopDuration;
 
       if (t >= 1) {
-        // Trigger smash on landed letter
         impactStates[toIdx] = now;
         fromIdx = toIdx;
         toIdx = pickNextIndex(fromIdx);
@@ -72,9 +75,9 @@ export default function StudioLoading() {
         t = 0;
       }
 
-      const startX = getLetterCenterX(fromIdx);
-      const endX = getLetterCenterX(toIdx);
-      const baseTop = getLetterTopY(toIdx);
+      const startX = cachedCenters[fromIdx];
+      const endX = cachedCenters[toIdx];
+      const baseTop = cachedTops[toIdx];
 
       // Smooth horizontal travel + parabolic jump arc
       const x = startX + (endX - startX) * t;
@@ -100,19 +103,22 @@ export default function StudioLoading() {
 
       ball.style.transform = `translate3d(${x.toFixed(1)}px, ${(baseTop + yOffset).toFixed(1)}px, 0) translate(-50%, -88%) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
-      // Animate letter squash & spring-back on impact
+      // Animate letter squash & lightweight impact ring on landing
       for (let i = 0; i < LETTERS.length; i++) {
         const el = letterRefs.current[i];
+        const ripple = rippleRefs.current[i];
         if (!el) continue;
         const hitAt = impactStates[i];
         if (!hitAt) {
           el.style.transform = '';
+          if (ripple) ripple.style.opacity = '0';
           continue;
         }
         const age = now - hitAt;
         if (age > 240) {
           impactStates[i] = 0;
           el.style.transform = '';
+          if (ripple) ripple.style.opacity = '0';
         } else {
           const p = age / 240;
           const wave = Math.sin(p * Math.PI) * (1 - p * 0.65);
@@ -120,6 +126,13 @@ export default function StudioLoading() {
           const lsx = 1 + 0.08 * wave;
           const ldy = 4 * wave;
           el.style.transform = `translate3d(0, ${ldy.toFixed(2)}px, 0) scale(${lsx.toFixed(3)}, ${lsy.toFixed(3)})`;
+
+          if (ripple) {
+            const rScale = 0.45 + p * 1.35;
+            const rOpacity = (1 - p) * 0.85;
+            ripple.style.opacity = rOpacity.toFixed(2);
+            ripple.style.transform = `translate3d(-50%, -50%, 0) scale(${rScale.toFixed(2)})`;
+          }
         }
       }
 
@@ -127,7 +140,10 @@ export default function StudioLoading() {
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', measureLetters);
+    };
   }, []);
 
   return (
@@ -148,7 +164,6 @@ export default function StudioLoading() {
         .ps-letter-spark-stroke {
           stroke-dasharray: 42 198;
           animation: ps-outline-spark 2.2s linear infinite;
-          filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 12px rgba(245, 61, 137, 0.85));
         }
       `}</style>
       <main className="relative flex flex-col items-center justify-center select-none px-6">
@@ -161,7 +176,7 @@ export default function StudioLoading() {
           />
 
           {/* Big PINKSNAP wordmark split into individual smashable letters with glowing outline spark */}
-          <h1 className="font-hero text-4xl sm:text-7xl md:text-9xl font-black tracking-[-0.03em] leading-none uppercase drop-shadow-[0_10px_28px_rgba(245,61,137,0.22)] flex items-baseline">
+          <h1 className="font-hero text-4xl sm:text-7xl md:text-9xl font-black tracking-[-0.03em] leading-none uppercase flex items-baseline">
             {LETTERS.map((item, idx) => (
               <span
                 key={idx}
@@ -172,6 +187,13 @@ export default function StudioLoading() {
                   item.accent ? 'text-[#f53d89]' : 'text-[#1a0f14]'
                 }`}
               >
+                <span
+                  ref={(el) => {
+                    rippleRefs.current[idx] = el;
+                  }}
+                  className="pointer-events-none absolute left-1/2 top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-[#f53d89]/80 opacity-0 will-change-transform z-10"
+                  aria-hidden="true"
+                />
                 {item.char}
                 <svg
                   viewBox="0 0 100 110"
