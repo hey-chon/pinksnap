@@ -56,14 +56,14 @@ export function HomePurposeSection() {
     const isTouchOrSmall =
       typeof window !== 'undefined' &&
       (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
-    const isIPhone =
+    const isAndroid =
       typeof document !== 'undefined' &&
-      document.documentElement.classList.contains('is-iphone');
+      document.documentElement.classList.contains('is-android');
 
     let cleanupMobile: (() => void) | undefined;
     let ctx: gsap.Context | undefined;
 
-    if (isIPhone) {
+    if (isTouchOrSmall && !isAndroid) {
       // Exact pre-Android-optimization iPhone behavior (commit 1eb2330)
       ctx = gsap.context(() => {
         const tl = gsap.timeline({ paused: true });

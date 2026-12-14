@@ -1870,6 +1870,38 @@ html.is-android .creator-marquee-track {
 }
 
 /* ==========================================================================
+   iPhone-Only #purpose-section Restoration (Pre-Android-Optimization 1eb2330)
+   Scoped to max-width: 767px & html:not(.is-android) so Android, tablets & desktop stay untouched.
+   ========================================================================== */
+@media (max-width: 767px) {
+  html:not(.is-android) #purpose-section {
+    min-height: 260svh !important;
+  }
+
+  html:not(.is-android) #purpose-section > div > div {
+    padding: 5rem 1.5rem !important;
+    gap: 2rem !important;
+  }
+
+  html:not(.is-android) #purpose-section .shrink-0 {
+    width: 10rem !important;
+  }
+
+  html:not(.is-android) #purpose-section p.font-sans {
+    font-size: 2rem !important;
+    line-height: 1.16 !important;
+  }
+
+  html:not(.is-android) #purpose-section .purpose-word {
+    margin-right: 0.26em !important;
+  }
+
+  html:not(.is-android) #purpose-section .hidden.md\:block {
+    display: block !important;
+  }
+}
+
+/* ==========================================================================
    iPhone-Only #purpose-section Restoration (Pre-Android-Optimization View)
    Scoped strictly to html.is-iphone so Android, tablets & desktop stay untouched.
    ========================================================================== */
