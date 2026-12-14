@@ -136,28 +136,68 @@ export default function StudioLoading() {
       role="status"
       aria-label="Loading PinkSnap"
     >
+      <style>{`
+        @keyframes ps-outline-spark {
+          0% {
+            stroke-dashoffset: 240;
+          }
+          100% {
+            stroke-dashoffset: 0;
+          }
+        }
+        .ps-letter-spark-stroke {
+          stroke-dasharray: 42 198;
+          animation: ps-outline-spark 2.2s linear infinite;
+          filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 12px rgba(245, 61, 137, 0.85));
+        }
+      `}</style>
       <main className="relative flex flex-col items-center justify-center select-none px-6">
         <div className="relative inline-flex items-baseline justify-center">
-          {/* Bouncing ball jumping randomly onto PINKSNAP letters */}
+          {/* Bouncing solid pink ball jumping randomly onto PINKSNAP letters */}
           <div
             ref={ballRef}
-            className="pointer-events-none absolute left-0 top-0 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-br from-white via-[#ff6ba8] to-[#e01e70] shadow-[0_6px_18px_rgba(245,61,137,0.45)] ring-2 ring-white/75 will-change-transform z-20"
+            className="pointer-events-none absolute left-0 top-0 w-3 h-3 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-[#f53d89] shadow-[0_6px_16px_rgba(245,61,137,0.35)] will-change-transform z-20"
             aria-hidden="true"
           />
 
-          {/* Big PINKSNAP wordmark split into individual smashable letters */}
-          <h1 className="font-hero text-6xl sm:text-8xl md:text-9xl font-black tracking-[-0.03em] leading-none uppercase drop-shadow-[0_10px_28px_rgba(245,61,137,0.22)] flex items-baseline">
+          {/* Big PINKSNAP wordmark split into individual smashable letters with glowing outline spark */}
+          <h1 className="font-hero text-4xl sm:text-7xl md:text-9xl font-black tracking-[-0.03em] leading-none uppercase drop-shadow-[0_10px_28px_rgba(245,61,137,0.22)] flex items-baseline">
             {LETTERS.map((item, idx) => (
               <span
                 key={idx}
                 ref={(el) => {
                   letterRefs.current[idx] = el;
                 }}
-                className={`inline-block origin-bottom will-change-transform ${
+                className={`relative inline-block origin-bottom will-change-transform ${
                   item.accent ? 'text-[#f53d89]' : 'text-[#1a0f14]'
                 }`}
               >
                 {item.char}
+                <svg
+                  viewBox="0 0 100 110"
+                  className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+                  aria-hidden="true"
+                >
+                  <text
+                    x="50"
+                    y="56"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="none"
+                    stroke={item.accent ? '#ffffff' : '#ff5ca3'}
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="ps-letter-spark-stroke"
+                    style={{
+                      fontFamily: 'inherit',
+                      fontSize: '104px',
+                      fontWeight: 900,
+                      animationDelay: `${idx * -0.22}s`,
+                    }}
+                  >
+                    {item.char}
+                  </text>
+                </svg>
               </span>
             ))}
           </h1>
