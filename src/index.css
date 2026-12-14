@@ -1868,3 +1868,10 @@ html.is-android .creator-marquee-track {
     min-height: calc(var(--android-vh, 1vh) * 100);
   }
 }
+
+/* iOS / non-Android phone: slightly larger axolotl so the quote block sits lower */
+@media (max-width: 767px) {
+  html:not(.is-android) #purpose-section .shrink-0 {
+    width: 11.5rem !important;
+  }
+}

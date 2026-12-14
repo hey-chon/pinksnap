@@ -127,12 +127,18 @@ export function HomePurposeSection() {
 
       syncMobileProgress();
       scroller?.addEventListener('scroll', onMobileScroll, { passive: true });
+      if (!isAndroid) {
+        scroller?.addEventListener('touchmove', onMobileScroll, { passive: true });
+      }
       window.addEventListener('scroll', onMobileScroll, { passive: true });
       window.addEventListener('resize', onMobileResize, { passive: true });
 
       cleanupMobile = () => {
         if (mobileRaf) cancelAnimationFrame(mobileRaf);
         scroller?.removeEventListener('scroll', onMobileScroll);
+        if (!isAndroid) {
+          scroller?.removeEventListener('touchmove', onMobileScroll);
+        }
         window.removeEventListener('scroll', onMobileScroll);
         window.removeEventListener('resize', onMobileResize);
       };
