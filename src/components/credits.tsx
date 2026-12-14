@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { ExternalLink, Facebook, Github, Instagram, Sparkles, Crown, Zap } from 'lucide-react';
 import { SiGooglegemini, SiLucide, SiReact, SiReplit, SiTailwindcss, SiTypescript, SiVite, SiSupabase } from 'react-icons/si';
-import gsap from 'gsap';
 
 const loopTools = [
   { name: 'Gemini', icon: SiGooglegemini },
@@ -23,38 +21,8 @@ const jimsonSocials = [
 ];
 
 export default function Credits() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!cardsRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const cards = cardsRef.current?.children;
-          if (!cards || cards.length === 0) return;
-
-          if (entry.isIntersecting) {
-            gsap.fromTo(
-              Array.from(cards),
-              { opacity: 0, y: 45, scale: 0.96 },
-              { opacity: 1, y: 0, scale: 1, duration: 0.85, stagger: 0.18, ease: 'power3.out' }
-            );
-          } else {
-            gsap.set(Array.from(cards), { opacity: 0, y: 45, scale: 0.96 });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(cardsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="creator-section" ref={sectionRef} aria-labelledby="credits-title" className="relative z-10 w-full max-w-6xl mx-auto min-h-[100dvh] flex flex-col justify-center pt-12 sm:pt-16 pb-12 sm:pb-16 my-0 px-4 sm:px-6">
+    <section id="creator-section" aria-labelledby="credits-title" className="relative z-10 w-full max-w-6xl mx-auto min-h-[100dvh] flex flex-col justify-center pt-12 sm:pt-16 pb-12 sm:pb-16 my-0 px-4 sm:px-6">
       {/* Cinematic Header matching Artisan Showcase */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6 px-1">
         <div className="min-w-0">
@@ -87,8 +55,8 @@ export default function Credits() {
         </div>
       </div>
 
-      {/* Creators Cards Grid with GSAP Scroll Reveal & Hover Effects */}
-      <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6 items-stretch">
+      {/* Creators Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6 items-stretch">
         
         {/* Jimson */}
         <div className="w-full h-full rounded-3xl bg-[#121118] border border-white/[0.12] text-white p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden group hover:-translate-y-2 hover:border-pink-500/50 hover:shadow-[0_24px_50px_rgba(245,61,137,0.2)] transition-all duration-300 ease-out">
