@@ -118,12 +118,12 @@ export default function Setup() {
 
       <main className="flex-1 overflow-y-auto flex flex-col items-center lg:justify-center px-4 py-6 sm:px-8 sm:py-10">
         <div className="w-full max-w-2xl md:max-w-[68rem]">
-          {/* Clean Header */}
+          {/* Clean Solid Black Header */}
           <header className="text-center md:text-left mb-7 sm:mb-9 lg:mb-10">
-            <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.28em] text-primary mb-2">
+            <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#1c1018] mb-2">
               01 · Format
             </p>
-            <h1 className="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
+            <h1 className="font-hero text-2xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
               Pick your strip layout
             </h1>
           </header>
