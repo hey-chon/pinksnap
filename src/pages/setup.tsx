@@ -122,6 +122,7 @@ export default function Setup() {
     if (!el) return;
 
     let rafId = 0;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
     let nextX = 50;
     let nextY = 45;
 
@@ -130,6 +131,12 @@ export default function Setup() {
       const rect = el.getBoundingClientRect();
       nextX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
       nextY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      el.style.setProperty('--cursor-active', '1');
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        el.style.setProperty('--cursor-active', '0');
+      }, 240);
+
       if (!rafId) {
         rafId = requestAnimationFrame(() => {
           rafId = 0;
@@ -139,10 +146,18 @@ export default function Setup() {
       }
     };
 
+    const handlePointerLeave = () => {
+      clearTimeout(idleTimer);
+      el.style.setProperty('--cursor-active', '0');
+    };
+
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('mouseleave', handlePointerLeave);
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(idleTimer);
       window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('mouseleave', handlePointerLeave);
     };
   }, []);
 
@@ -151,82 +166,26 @@ export default function Setup() {
       ref={stageRef}
       className="relative flex flex-col h-[100dvh] overflow-hidden bg-[radial-gradient(circle_at_18%_12%,#fff8fb_0%,#ffeff6_46%,#ffe2ee_100%)]"
     >
-      {/* Desktop cursor-reactive ambient glow & illuminated dot matrix */}
+      {/* Desktop cursor-reactive ambient glow & illuminated dot matrix (only visible while moving cursor) */}
       <div
-        className="hidden md:block pointer-events-none absolute inset-0"
+        className="hidden md:block pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
+          opacity: 'var(--cursor-active, 0)',
           background:
             'radial-gradient(460px circle at var(--mx, 50%) var(--my, 45%), rgba(245, 61, 137, 0.13), transparent 72%)',
         }}
         aria-hidden="true"
       />
       <div
-        className="hidden md:block pointer-events-none absolute inset-0 opacity-45"
+        className="hidden md:block pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
+          opacity: 'calc(var(--cursor-active, 0) * 0.45)',
           backgroundImage: 'radial-gradient(#1c1018 1.65px, transparent 1.65px)',
           backgroundSize: '28px 28px',
           WebkitMaskImage:
             'radial-gradient(230px circle at var(--mx, 50%) var(--my, 45%), #000 0%, transparent 100%)',
           maskImage:
             'radial-gradient(230px circle at var(--mx, 50%) var(--my, 45%), #000 0%, transparent 100%)',
-        }}
-        aria-hidden="true"
-      />
-      {/* Static in-place flickering black dot-matrix grid */}
-      <style>{`
-        @keyframes ps-matrix-flicker-a {
-          0%, 100% { opacity: 0.05; }
-          50%      { opacity: 0.28; }
-        }
-        @keyframes ps-matrix-flicker-b {
-          0%, 100% { opacity: 0.26; }
-          45%      { opacity: 0.04; }
-        }
-        @keyframes ps-matrix-flicker-c {
-          0%, 100% { opacity: 0.08; }
-          35%      { opacity: 0.30; }
-          70%      { opacity: 0.05; }
-        }
-      `}</style>
-      {/* Base subtle static black dot matrix */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage: 'radial-gradient(#1c1018 1.35px, transparent 1.35px)',
-          backgroundSize: '22px 22px',
-        }}
-        aria-hidden="true"
-      />
-      {/* In-place flickering dot-matrix subset A */}
-      <div
-        className="pointer-events-none absolute inset-0 will-change-[opacity] motion-reduce:hidden"
-        style={{
-          backgroundImage: 'radial-gradient(#1c1018 1.55px, transparent 1.55px)',
-          backgroundSize: '44px 44px',
-          backgroundPosition: '0 0',
-          animation: 'ps-matrix-flicker-a 2.9s ease-in-out infinite',
-        }}
-        aria-hidden="true"
-      />
-      {/* In-place flickering dot-matrix subset B */}
-      <div
-        className="pointer-events-none absolute inset-0 will-change-[opacity] motion-reduce:hidden"
-        style={{
-          backgroundImage: 'radial-gradient(#1c1018 1.55px, transparent 1.55px)',
-          backgroundSize: '44px 44px',
-          backgroundPosition: '22px 22px',
-          animation: 'ps-matrix-flicker-b 3.5s ease-in-out infinite',
-        }}
-        aria-hidden="true"
-      />
-      {/* In-place flickering dot-matrix subset C */}
-      <div
-        className="pointer-events-none absolute inset-0 will-change-[opacity] motion-reduce:hidden"
-        style={{
-          backgroundImage: 'radial-gradient(#1c1018 1.55px, transparent 1.55px)',
-          backgroundSize: '44px 44px',
-          backgroundPosition: '22px 0',
-          animation: 'ps-matrix-flicker-c 2.4s ease-in-out infinite',
         }}
         aria-hidden="true"
       />
