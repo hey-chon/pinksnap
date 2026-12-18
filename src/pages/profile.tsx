@@ -1886,45 +1886,40 @@ export default function ProfilePage() {
         </div>
       </main>
 
-      {/* ── Zero-Knowledge Vault Modal (Elegant & Compact) ── */}
+      {/* ── Zero-Knowledge Vault Modal (Minimalist B&W iOS-Sheet Style) ── */}
       {showVaultModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150"
           onClick={() => setShowVaultModal(false)}
         >
           <div
-            className="relative bg-white/95 dark:bg-zinc-900/95 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-6 sm:p-7 max-w-[440px] sm:max-w-[460px] w-full shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] border border-black/10 dark:border-white/10 animate-in zoom-in-95 duration-200"
+            className="relative bg-white text-black rounded-2xl p-5 sm:p-7 lg:p-9 max-w-[340px] sm:max-w-[500px] lg:max-w-[620px] w-full border border-black/10 shadow-[0_10px_40px_rgba(0,0,0,0.18)] animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-black/[0.06] dark:border-white/[0.08]">
-              <h3 className="font-hero text-base sm:text-lg tracking-tight font-extrabold text-neutral-900 dark:text-white">
-                Zero-Knowledge Vault
-              </h3>
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-black/45 mb-1.5">
+                  PINKSNAP
+                </p>
+                <h3 className="font-mono text-base sm:text-lg font-bold tracking-tight text-black">
+                  Zero-Knowledge Vault
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowVaultModal(false)}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-neutral-600 dark:text-neutral-300 flex items-center justify-center transition-all cursor-pointer active:scale-90"
+                className="w-7 h-7 rounded-full text-black/50 hover:text-black hover:bg-black/5 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
+            <p className="font-mono text-xs sm:text-[13px] text-black/65 leading-[1.75] tracking-[0.01em]">
               {isOwner
                 ? 'Your private gallery and photo strips are end-to-end encrypted with AES-256-GCM. When posted to your wall, DRM protection prevents others from downloading your strips.'
                 : `Strips on this wall are protected by PinkSnap DRM and cannot be downloaded by other users.`}
             </p>
-
-            <div className="mt-5 pt-3 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setShowVaultModal(false)}
-                className="px-5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm active:scale-95"
-              >
-                Close
-              </button>
-            </div>
           </div>
         </div>
       )}
