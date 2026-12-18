@@ -200,9 +200,9 @@ export default function Setup() {
                 animation: ps-rgb-wave 4s linear infinite;
               }
             `}</style>
-            <div className="relative w-full sm:w-auto inline-flex group p-[2.5px] rounded-full ps-rgb-ring shadow-[0_8px_28px_-6px_rgba(245,61,137,0.35)]">
+            <div className="relative w-full sm:w-auto inline-flex group p-[4px] rounded-full ps-rgb-ring shadow-[0_8px_28px_-6px_rgba(245,61,137,0.38)]">
               <div
-                className="pointer-events-none absolute -inset-1 rounded-full ps-rgb-ring blur-md opacity-60 group-hover:opacity-95 transition-opacity duration-300"
+                className="pointer-events-none absolute -inset-2 rounded-full ps-rgb-ring blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-300"
                 aria-hidden="true"
               />
               <Link
