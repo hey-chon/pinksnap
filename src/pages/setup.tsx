@@ -206,7 +206,7 @@ export default function Setup() {
           {/* Clean Solid Black Header */}
           <header className="text-center md:text-left mb-7 sm:mb-9 lg:mb-10">
             <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#1c1018] mb-2">
-              01 · Fo
+              01 · Format
             </p>
             <h1 className="font-hero text-2xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
               Pick your strip layout
