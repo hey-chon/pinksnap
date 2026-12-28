@@ -169,15 +169,39 @@ export function CanonCamera({
             width: '20.2%',
             aspectRatio: '1 / 1',
           }}
-          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center pointer-events-auto focus:outline-none transition-all ${
+          className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center pointer-events-auto focus:outline-none transition-all ${
             isComplete
               ? 'cursor-not-allowed'
               : 'cursor-pointer hover:brightness-105 active:brightness-95 active:scale-[0.97]'
           }`}
         >
+          <style>{`
+            @keyframes ps-shutter-rgb-wave {
+              0% { background-position: 0% 50%; }
+              50% { background-position: 100% 50%; }
+              100% { background-position: 0% 50%; }
+            }
+            .ps-shutter-rgb-ring {
+              background: linear-gradient(90deg, #f53d89, #ff85c0, #a855f7, #38bdf8, #ff6aa6, #f53d89);
+              background-size: 260% 100%;
+              animation: ps-shutter-rgb-wave 4s linear infinite;
+            }
+          `}</style>
+          {!isComplete && (
+            <>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-full ps-shutter-rgb-ring blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 rounded-full ps-shutter-rgb-ring blur-xl opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+              />
+            </>
+          )}
           {/* Elegant Champagne-Platinum Hardware Face (Solid, No opacity drop on click) */}
           <div
-            className={`w-full h-full rounded-full flex items-center justify-center transition-all ${
+            className={`relative z-10 w-full h-full rounded-full flex items-center justify-center transition-all ${
               isComplete
                 ? 'bg-emerald-600 border-2 border-white text-white shadow-md'
                 : isCapturing
