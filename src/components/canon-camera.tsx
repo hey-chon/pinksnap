@@ -182,7 +182,7 @@ export function CanonCamera({
               100% { background-position: 0% 50%; }
             }
             .ps-shutter-rgb-ring {
-              background: linear-gradient(90deg, #f53d89, #ff85c0, #a855f7, #38bdf8, #ff6aa6, #f53d89);
+              background: linear-gradient(90deg, #ffffff, #ffd6e8, #ff9ecb, #f53d89, #ff6aa6, #ffe4f1, #ffffff);
               background-size: 260% 100%;
               animation: ps-shutter-rgb-wave 4s linear infinite;
             }
@@ -191,11 +191,11 @@ export function CanonCamera({
             <>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full ps-shutter-rgb-ring blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+                className="pointer-events-none absolute -inset-6 rounded-full ps-shutter-rgb-ring blur-2xl opacity-75 group-hover:opacity-95 transition-opacity duration-300"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-full ps-shutter-rgb-ring blur-xl opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                className="pointer-events-none absolute -inset-3 rounded-full ps-shutter-rgb-ring blur-lg opacity-95 group-hover:opacity-100 transition-opacity duration-300"
               />
             </>
           )}
