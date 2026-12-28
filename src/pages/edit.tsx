@@ -80,12 +80,14 @@ function renderClassicStripCanvas(
     photos,
     footerCaption,
     scale = 1,
+    isShowcase = false,
   }: {
     layout: 'vertical-4' | 'quad-4' | 'horizontal-3';
     frame: FrameType;
     photos: (HTMLCanvasElement | null)[];
     footerCaption: string;
     scale?: number;
+    isShowcase?: boolean;
   },
 ) {
   const geometry = getStripGeometry(layout);
@@ -110,14 +112,24 @@ function renderClassicStripCanvas(
       ctx.clip();
       drawImageCover(ctx, image, position.x, position.y, geometry.shotWidth, geometry.shotHeight);
     } else {
-      ctx.fillStyle = frameOption.dark ? 'rgba(255,255,255,0.14)' : 'rgba(31,29,43,0.08)';
+      ctx.fillStyle = isShowcase
+        ? frameOption.dark
+          ? 'rgba(255,255,255,0.18)'
+          : 'rgba(255,255,255,0.45)'
+        : frameOption.dark
+        ? 'rgba(255,255,255,0.14)'
+        : 'rgba(31,29,43,0.08)';
       ctx.fill();
     }
     ctx.restore();
 
     ctx.save();
-    ctx.strokeStyle = frameOption.dark ? 'rgba(255,255,255,.32)' : 'rgba(31,29,43,.20)';
-    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = isShowcase
+      ? 'rgba(255,255,255,0.85)'
+      : frameOption.dark
+      ? 'rgba(255,255,255,.32)'
+      : 'rgba(31,29,43,.20)';
+    ctx.lineWidth = isShowcase ? 4.5 : 3.5;
     roundedRect(ctx, position.x, position.y, geometry.shotWidth, geometry.shotHeight, geometry.radius);
     ctx.stroke();
     ctx.restore();
@@ -209,13 +221,13 @@ const ArtisanThumbnailCard = React.memo(function ArtisanThumbnailCard({
       onClick={onClick}
       data-testid={`button-artisan-${template.id}`}
       aria-pressed={isSelected}
-      className={`group relative flex flex-col items-center justify-between p-2.5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
+      className={`group relative flex flex-col items-center justify-between p-3 sm:p-3.5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
         isSelected
           ? 'bg-primary/[0.08] border-2 border-primary ring-2 ring-primary/20 shadow-sm'
           : 'bg-white dark:bg-zinc-800/90 hover:bg-foreground/[0.02] border-2 border-black/10 dark:border-white/10 hover:border-foreground/30 shadow-xs'
       }`}
     >
-      <div className="w-full flex items-center justify-center py-2 min-h-[148px]">
+      <div className="w-full flex items-center justify-center py-2.5 min-h-[156px]">
         <div className="rounded-[4px] overflow-hidden shadow-sm bg-black/[0.04] p-1 border border-black/10 flex items-center justify-center">
           {thumbSrc ? (
             <img
@@ -273,7 +285,8 @@ const FrameThumbnailCard = React.memo(function FrameThumbnailCard({
       frame: option.id,
       photos: [],
       footerCaption: option.label.toUpperCase(),
-      scale: 0.28,
+      scale: 0.45,
+      isShowcase: true,
     });
     try {
       const url = canvas.toDataURL('image/jpeg', 0.88);
@@ -289,32 +302,30 @@ const FrameThumbnailCard = React.memo(function FrameThumbnailCard({
       onClick={onClick}
       data-testid={`button-frame-${option.id}`}
       aria-pressed={isSelected}
-      className={`group relative flex flex-col items-center justify-between p-2.5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
+      className={`group relative flex flex-col items-center justify-between px-3 py-4 sm:px-4 sm:py-5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
         isSelected
-          ? 'bg-primary/[0.08] border-2 border-primary ring-2 ring-primary/20 shadow-sm'
-          : 'bg-white dark:bg-zinc-800/90 hover:bg-foreground/[0.02] border-2 border-black/10 dark:border-white/10 hover:border-foreground/30 shadow-xs'
+          ? 'bg-primary/[0.08] border border-primary ring-2 ring-primary/25 shadow-sm'
+          : 'bg-foreground/[0.025] dark:bg-zinc-800/70 hover:bg-foreground/[0.05] border border-black/[0.07] dark:border-white/10 hover:border-foreground/20'
       }`}
     >
-      <div className="w-full flex items-center justify-center py-2 min-h-[148px]">
-        <div className="rounded-[4px] overflow-hidden shadow-sm bg-black/[0.04] p-1 border border-black/10 flex items-center justify-center">
-          {thumbSrc ? (
-            <img
-              src={thumbSrc}
-              alt={option.label}
-              className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]"
-            />
-          ) : (
-            <canvas ref={canvasRef} className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]" />
-          )}
-        </div>
+      <div className="w-full flex items-center justify-center px-2 py-2 min-h-[246px] sm:min-h-[268px]">
+        {thumbSrc ? (
+          <img
+            src={thumbSrc}
+            alt={option.label}
+            className="block pointer-events-none w-auto max-h-[228px] sm:max-h-[248px] object-contain rounded-[4px] shadow-[0_10px_24px_-8px_rgba(0,0,0,0.28)]"
+          />
+        ) : (
+          <canvas
+            ref={canvasRef}
+            className="block pointer-events-none w-auto max-h-[228px] sm:max-h-[248px] object-contain rounded-[4px] shadow-[0_10px_24px_-8px_rgba(0,0,0,0.28)]"
+          />
+        )}
       </div>
 
-      <div className="mt-1 text-center w-full px-1 pb-1">
-        <span className={`block text-[11.5px] font-black tracking-tight truncate leading-tight ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+      <div className="mt-2 text-center w-full px-1 pb-0.5">
+        <span className={`block text-[12px] font-black tracking-tight truncate leading-tight ${isSelected ? 'text-primary' : 'text-foreground'}`}>
           {option.label}
-        </span>
-        <span className="inline-block text-[9px] font-bold text-foreground/50 tracking-wider uppercase leading-tight mt-1 px-1.5 py-0.5 rounded-md bg-foreground/[0.04]">
-          {option.note}
         </span>
       </div>
 
@@ -734,31 +745,22 @@ export default function Edit() {
     return null;
   }
 
-  const gridClass = layout === 'vertical-4'
-    ? 'grid-cols-1 w-full max-w-[100px] sm:max-w-[130px] xl:max-w-[148px]'
-    : layout === 'quad-4'
-      ? 'grid-cols-2 w-full max-w-[148px] sm:max-w-[190px] xl:max-w-[218px]'
-      : 'grid-cols-3 w-full max-w-[180px] sm:max-w-[235px] xl:max-w-[272px]';
-
   let shellClass = layout === 'vertical-4'
-    ? 'max-w-[125px] sm:max-w-[158px] xl:max-w-[175px]'
+    ? 'max-w-[125px] sm:max-w-[158px] xl:max-w-[172px]'
     : layout === 'quad-4'
-      ? 'max-w-[170px] sm:max-w-[218px] xl:max-w-[248px]'
-      : 'max-w-[208px] sm:max-w-[265px] xl:max-w-[302px]';
+      ? 'max-w-[176px] sm:max-w-[224px] xl:max-w-[258px]'
+      : 'max-w-[216px] sm:max-w-[274px] xl:max-w-[316px]';
 
   if (isArtisan && activeArtisan) {
     const aspect = activeArtisan.nw / activeArtisan.nh;
     if (aspect < 0.6) {
-      shellClass = 'max-w-[124px] sm:max-w-[162px] xl:max-w-[180px]';
+      shellClass = 'max-w-[124px] sm:max-w-[162px] xl:max-w-[176px]';
     } else if (aspect < 1.0) {
-      shellClass = 'max-w-[170px] sm:max-w-[218px] xl:max-w-[248px]';
+      shellClass = 'max-w-[176px] sm:max-w-[224px] xl:max-w-[258px]';
     } else {
-      shellClass = 'max-w-[208px] sm:max-w-[265px] xl:max-w-[302px]';
+      shellClass = 'max-w-[216px] sm:max-w-[274px] xl:max-w-[316px]';
     }
   }
-
-  const matteClass = activeFrame.dark ? 'strip-matte-light' : 'strip-matte-dark';
-  const inkClass = activeFrame.dark ? 'strip-ink-light' : 'strip-ink-dark';
 
   return (
     <div className="relative flex flex-col h-dvh overflow-hidden bg-[#faf7f9] dark:bg-[#121013]">
@@ -767,7 +769,7 @@ export default function Edit() {
 
       <TopNav onBack={() => window.location.reload()} />
 
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto xl:overflow-hidden flex flex-col items-center px-4 pt-3 pb-24 sm:px-6 sm:pt-4 xl:pb-10 scrollbar-hide">
+      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto xl:overflow-hidden flex flex-col items-center px-4 pt-4 pb-24 sm:px-8 sm:pt-6 xl:px-10 xl:pb-10 scrollbar-hide">
        
         <div className="flex flex-col xl:flex-row gap-6 sm:gap-8 xl:gap-10 w-full max-w-[1540px] items-center xl:items-start justify-center">
 
@@ -776,10 +778,10 @@ export default function Edit() {
             className="w-full flex justify-center shrink-0 xl:w-auto xl:sticky xl:top-2"
             onContextMenu={(e) => e.preventDefault()}
           >
-            <div className="relative p-5 sm:p-6 rounded-[32px] bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl border border-black/10 dark:border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] flex flex-col items-center xl:max-h-[calc(100dvh-200px)]">
+            <div className="relative px-7 py-6 sm:px-10 sm:py-7 xl:min-w-[290px] rounded-[32px] bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl border border-black/10 dark:border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] flex flex-col items-center xl:max-h-[calc(100dvh-155px)]">
               
               {/* Studio Lightbox Hanging Clamp */}
-              <div className="w-full max-w-[190px] mb-4 flex items-center justify-between px-3 py-1.5 rounded-xl bg-gradient-to-r from-zinc-200 via-zinc-100 to-zinc-200 dark:from-zinc-800 dark:via-zinc-700 dark:to-zinc-800 border border-black/15 dark:border-white/10 shadow-sm">
+              <div className="w-full max-w-[190px] mb-5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-gradient-to-r from-zinc-200 via-zinc-100 to-zinc-200 dark:from-zinc-800 dark:via-zinc-700 dark:to-zinc-800 border border-black/15 dark:border-white/10 shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500 shadow-inner" />
                 <span className="text-[8.5px] font-mono font-black uppercase tracking-[0.2em] text-foreground/70">
                   PREVIEW
@@ -789,11 +791,11 @@ export default function Edit() {
 
               {/* Exact Strip Container — naturally sized without stretching */}
               {isArtisan ? (
-                <div className={`strip-shell relative overflow-hidden shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto ${shellClass}`}>
+                <div className={`strip-shell relative overflow-hidden shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto my-1 ${shellClass}`}>
                   <canvas ref={artisanCanvasRef} className="block pointer-events-none w-full h-auto" />
                 </div>
               ) : (
-                <div className={`strip-shell relative overflow-hidden shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto ${shellClass}`}>
+                <div className={`strip-shell relative overflow-hidden shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto my-1 ${shellClass}`}>
                   <canvas ref={classicCanvasRef} className="block pointer-events-none w-full h-auto" />
                 </div>
               )}
@@ -803,10 +805,10 @@ export default function Edit() {
           </div>
 
           {/* ── RIGHT: Physical Photobooth Console ── */}
-          <div className="flex-1 w-full bg-white/85 dark:bg-zinc-900/85 backdrop-blur-2xl rounded-[32px] border border-black/10 dark:border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.12)] p-5 sm:p-7 flex flex-col xl:overflow-y-auto xl:max-h-[calc(100dvh-155px)] custom-scrollbar">
+          <div className="flex-1 w-full bg-white/85 dark:bg-zinc-900/85 backdrop-blur-2xl rounded-[32px] border border-black/10 dark:border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.12)] p-6 sm:p-9 lg:p-10 flex flex-col xl:overflow-y-auto xl:max-h-[calc(100dvh-155px)] custom-scrollbar">
 
             {/* Collection Tabs: Classic vs Artisan — moved right to top */}
-            <div className="mb-6">
+            <div className="mb-8">
               <div className="flex items-center justify-between mb-2.5 px-1">
                 <span className="text-[10.5px] font-black uppercase tracking-[0.2em] text-foreground/60">
                   FRAME COLLECTION
@@ -842,10 +844,10 @@ export default function Edit() {
               </div>
             </div>
 
-            {/* Theme Swatch Deck — 5 per row */}
+            {/* Theme Swatch Deck — airy 4-column showcase */}
             {isArtisan ? (
-              <div className="mb-7">
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 mb-6" onContextMenu={(e) => e.preventDefault()}>
+              <div className="mb-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-5 mb-7" onContextMenu={(e) => e.preventDefault()}>
                   {ARTISAN_TEMPLATES.map((tpl) => (
                     <ArtisanThumbnailCard
                       key={tpl.id}
@@ -901,8 +903,8 @@ export default function Edit() {
                 </div>
               </div>
             ) : (
-              <div className="mb-7">
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 mb-6" onContextMenu={(e) => e.preventDefault()}>
+              <div className="mb-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6 mb-8" onContextMenu={(e) => e.preventDefault()}>
                   {visibleFrames.map((option) => (
                     <FrameThumbnailCard
                       key={option.id}
