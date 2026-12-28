@@ -171,14 +171,6 @@ export default function Studio() {
       ? 'w-[236px] sm:w-[272px] lg:w-[335px]'
       : 'w-[286px] sm:w-[340px] lg:w-[390px]';
 
-  // Per-layout desktop horizontal nudge so both sides feel equally balanced
-  const stripOffsetClass =
-    layout === 'vertical-4'
-      ? 'lg:translate-x-5'
-      : layout === 'quad-4'
-      ? 'lg:translate-x-2'
-      : 'lg:translate-x-1';
-
   return (
     <div
       ref={studioRef}
@@ -205,12 +197,12 @@ export default function Studio() {
       />
 
       <main className="relative z-10 flex-1 lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
-        <div className="w-full max-w-6xl lg:max-w-7xl">
-          {/* Main Workspace: Header + Canon Camera on Left, Real Live Strip on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8 items-center">
+        <div className="w-full max-w-6xl lg:max-w-7xl mx-auto">
+          {/* Main Workspace: Centered flex group on desktop so left & right margins are equal across all layouts */}
+          <div className="flex flex-col lg:flex-row items-center lg:justify-center gap-0 lg:gap-12 xl:gap-16">
             {/* Left Column: Studio Header tucked right above the larger Canon Camera */}
-            <div className="relative z-20 lg:z-auto lg:col-span-8 flex flex-col items-center lg:items-start w-full">
-              <header className="flex flex-col items-center lg:items-start text-center lg:text-left px-1 mb-2 sm:mb-4 w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto">
+            <div className="relative z-20 lg:z-auto w-full lg:w-[680px] xl:w-[780px] lg:shrink-0 lg:-translate-x-5 flex flex-col items-center lg:items-start">
+              <header className="flex flex-col items-center lg:items-start text-center lg:text-left px-1 mb-2 sm:mb-4 w-full max-w-[440px] sm:max-w-[640px] lg:max-w-none mx-auto">
                 <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-0.5">
                   02 · Studio
                 </p>
@@ -243,7 +235,7 @@ export default function Studio() {
             {/* Right Column: Real Photobooth Strip Preview (tucks under camera like a print on mobile) */}
             <aside
               aria-label="Live strip preview"
-              className={`relative z-10 lg:z-auto lg:col-span-4 w-full flex flex-col items-center gap-2.5 lg:gap-3 -mt-7 sm:-mt-9 lg:mt-0 ${stripOffsetClass}`}
+              className="relative z-10 lg:z-auto w-full lg:w-auto lg:shrink-0 flex flex-col items-center gap-2.5 lg:gap-3 -mt-7 sm:-mt-9 lg:mt-0"
             >
               <div className="order-2 lg:order-1 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
                 <span>{layoutMeta.label}</span>
