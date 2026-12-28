@@ -174,7 +174,7 @@ const ArtisanThumbnailCard = React.memo(function ArtisanThumbnailCard({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const dpr = 2;
-    const targetHeight = 150;
+    const targetHeight = 250;
     const renderScale = (targetHeight * dpr) / template.nh;
     const targetWidth = Math.round(template.nw * (targetHeight / template.nh));
     const renderW = Math.round(targetWidth * dpr);
@@ -221,27 +221,28 @@ const ArtisanThumbnailCard = React.memo(function ArtisanThumbnailCard({
       onClick={onClick}
       data-testid={`button-artisan-${template.id}`}
       aria-pressed={isSelected}
-      className={`group relative flex flex-col items-center justify-between p-3 sm:p-3.5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
+      className={`group relative flex flex-col items-center justify-between px-3 py-4 sm:px-4 sm:py-5 rounded-2xl transition-colors duration-150 focus:outline-none cursor-pointer ${
         isSelected
-          ? 'bg-primary/[0.08] border-2 border-primary ring-2 ring-primary/20 shadow-sm'
-          : 'bg-white dark:bg-zinc-800/90 hover:bg-foreground/[0.02] border-2 border-black/10 dark:border-white/10 hover:border-foreground/30 shadow-xs'
+          ? 'bg-primary/[0.08] border border-primary ring-2 ring-primary/25 shadow-sm'
+          : 'bg-foreground/[0.025] dark:bg-zinc-800/70 hover:bg-foreground/[0.05] border border-black/[0.07] dark:border-white/10 hover:border-foreground/20'
       }`}
     >
-      <div className="w-full flex items-center justify-center py-2.5 min-h-[156px]">
-        <div className="rounded-[4px] overflow-hidden shadow-sm bg-black/[0.04] p-1 border border-black/10 flex items-center justify-center">
-          {thumbSrc ? (
-            <img
-              src={thumbSrc}
-              alt={template.label}
-              className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]"
-            />
-          ) : (
-            <canvas ref={canvasRef} className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]" />
-          )}
-        </div>
+      <div className="w-full flex items-center justify-center px-2 py-2 min-h-[246px] sm:min-h-[268px]">
+        {thumbSrc ? (
+          <img
+            src={thumbSrc}
+            alt={template.label}
+            className="block pointer-events-none w-auto max-h-[228px] sm:max-h-[248px] object-contain rounded-[4px] shadow-[0_10px_24px_-8px_rgba(0,0,0,0.28)]"
+          />
+        ) : (
+          <canvas
+            ref={canvasRef}
+            className="block pointer-events-none w-auto max-h-[228px] sm:max-h-[248px] object-contain rounded-[4px] shadow-[0_10px_24px_-8px_rgba(0,0,0,0.28)]"
+          />
+        )}
       </div>
-      <div className="mt-1 text-center w-full px-1 pb-1">
-        <span className={`block text-[11.5px] font-black tracking-tight truncate leading-tight ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+      <div className="mt-2 text-center w-full px-1 pb-0.5">
+        <span className={`block text-[12px] font-black tracking-tight truncate leading-tight ${isSelected ? 'text-primary' : 'text-foreground'}`}>
           {template.label}
         </span>
         <span className="inline-block text-[9px] font-bold text-foreground/50 tracking-wider uppercase leading-tight mt-1 px-1.5 py-0.5 rounded-md bg-foreground/[0.04]">
@@ -844,10 +845,10 @@ export default function Edit() {
               </div>
             </div>
 
-            {/* Theme Swatch Deck — airy 4-column showcase */}
+            {/* Theme Swatch Deck — airy showcase */}
             {isArtisan ? (
               <div className="mb-8">
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-5 mb-7" onContextMenu={(e) => e.preventDefault()}>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6 mb-8" onContextMenu={(e) => e.preventDefault()}>
                   {ARTISAN_TEMPLATES.map((tpl) => (
                     <ArtisanThumbnailCard
                       key={tpl.id}
