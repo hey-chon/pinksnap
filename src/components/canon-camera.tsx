@@ -1,5 +1,5 @@
 import React from 'react';
-import { RefreshCw, Zap, ZapOff, AlertCircle, Camera, Check } from 'lucide-react';
+import { RefreshCw, Zap, ZapOff, AlertCircle, Camera, Check, Square } from 'lucide-react';
 
 interface CanonCameraProps {
   videoRef: React.RefObject<HTMLVideoElement | null>;
@@ -39,14 +39,18 @@ export function CanonCamera({
   const isComplete = shotsCount >= maxShots;
 
   const handleShutterPress = () => {
-    if (isCapturing || isComplete) return;
+    if (isComplete) return;
+    if (isCapturing) {
+      cancelSequence();
+      return;
+    }
     startSequence();
   };
 
   return (
     <div className="relative w-full max-w-[440px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[760px] mx-auto select-none flex items-center justify-center">
-      {/* ── Main Aspect Ratio Frame (Canon 704 x 504 = 1.3968:1) ── */}
-      <div className="relative w-full aspect-[704/504] max-h-none sm:max-h-[calc(100dvh-170px)] flex items-center justify-center">
+      {/* ── Main Aspect Ratio Frame (Canon 704 x 504 = 1.3968:1, strictly locked so overlays never drift) ── */}
+      <div className="relative w-full aspect-[704/504] sm:max-w-[calc((100dvh-170px)*704/504)] flex items-center justify-center">
         
         {/* ── Live Webcam Screen (positioned precisely behind the LCD cutout) ── */}
         <div
@@ -141,18 +145,6 @@ export function CanonCamera({
               </span>
             </div>
           )}
-
-          {/* Cancel Button during capture */}
-          {isCapturing && (
-            <button
-              type="button"
-              onClick={cancelSequence}
-              data-testid="button-cancel-capture"
-              className="absolute top-2 right-2 z-30 bg-black/75 hover:bg-black/95 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/20 cursor-pointer"
-            >
-              CANCEL
-            </button>
-          )}
         </div>
 
         {/* ── Authentic Canon Camera Frame (Overlay) ── */}
@@ -163,22 +155,22 @@ export function CanonCamera({
           draggable={false}
         />
 
-        {/* ── Elegant Shutter Button vibed with Canon metallic theme (Solid opaque, No animations) ── */}
+        {/* ── Elegant Shutter Button vibed with Canon metallic theme (toggles start / stop) ── */}
         <button
           type="button"
           onClick={handleShutterPress}
-          disabled={isCapturing || isComplete}
+          disabled={isComplete}
           data-testid="button-capture"
-          aria-label="Take Photo Shutter"
-          title={isComplete ? "Session Complete" : isCapturing ? "Capturing..." : "Press Shutter"}
+          aria-label={isCapturing ? "Stop Capture" : "Take Photo Shutter"}
+          title={isComplete ? "Session Complete" : isCapturing ? "Stop Capturing" : "Press Shutter"}
           style={{
-            left: '76.4%',
-            top: '57.5%',
-            width: '21.0%',
+            left: '76.7%',
+            top: '56.8%',
+            width: '20.2%',
             aspectRatio: '1 / 1',
           }}
           className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center pointer-events-auto focus:outline-none transition-all ${
-            isCapturing || isComplete
+            isComplete
               ? 'cursor-not-allowed'
               : 'cursor-pointer hover:brightness-105 active:brightness-95 active:scale-[0.97]'
           }`}
@@ -188,11 +180,15 @@ export function CanonCamera({
             className={`w-full h-full rounded-full flex items-center justify-center transition-all ${
               isComplete
                 ? 'bg-emerald-600 border-2 border-white text-white shadow-md'
+                : isCapturing
+                ? 'bg-[#1c1018] border-2 border-white text-white shadow-[0_3px_12px_rgba(0,0,0,0.45)]'
                 : 'bg-[radial-gradient(circle_at_36%_32%,#ffffff_0%,#f5f4f8_35%,#e4e2eb_70%,#c2becb_100%)] border-2 border-white/95 shadow-[0_3px_10px_rgba(0,0,0,0.36),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-2px_4px_rgba(0,0,0,0.2)]'
             }`}
           >
             {isComplete ? (
               <Check className="w-5 h-5 sm:w-6 sm:h-6 stroke-[3]" />
+            ) : isCapturing ? (
+              <Square className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
             ) : (
               <Camera className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-[#221f29] stroke-[2.2] drop-shadow-[0_1px_0_rgba(255,255,255,0.7)]" />
             )}

@@ -4,7 +4,7 @@ import { TopNav } from '@/components/layout';
 import { X } from 'lucide-react';
 import { useAppContext } from '@/lib/store';
 import { useCamera } from '@/hooks/use-camera';
-import { getFrameOption, getStripGeometry } from '@/lib/customization';
+import { getStripGeometry } from '@/lib/customization';
 import { CanonCamera } from '@/components/canon-camera';
 
 const LAYOUT_META = {
@@ -37,7 +37,7 @@ function createDemoShot(index: number) {
 
 export default function Studio() {
   const [, setLocation] = useLocation();
-  const { layout, frame, shots, addShot, removeShot } = useAppContext();
+  const { layout, shots, addShot, removeShot } = useAppContext();
   const { videoRef, startCamera, stopCamera, captureFrame, error } = useCamera();
 
   const [isCapturing, setIsCapturing] = useState(false);
@@ -156,7 +156,6 @@ export default function Studio() {
   };
 
   const showDemoPrompt = Boolean(error) && !demoMode;
-  const stripBgClass = getFrameOption(frame).className;
 
   const statusText =
     countdown === null
@@ -203,17 +202,14 @@ export default function Studio() {
       <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-5 lg:py-6">
         <div className="w-full max-w-6xl flex flex-col gap-4 sm:gap-5 lg:gap-6">
           {/* Clean Studio Header matching Layout page typography */}
-          <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 text-center sm:text-left px-1">
-            <div>
-              <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-1">
-                02 · Studio
-              </p>
-              <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
-                {isRetaking ? 'Retake your shot' : 'Capture your strip'}
-              </h1>
-            </div>
-
-            <div className="inline-flex items-center justify-center sm:justify-end gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c1018]/75">
+          <header className="flex flex-col items-center sm:items-start text-center sm:text-left px-1">
+            <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-1">
+              02 · Studio
+            </p>
+            <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
+              {isRetaking ? 'Retake your shot' : 'Capture your strip'}
+            </h1>
+            <div className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c1018]/70">
               <span
                 className={`w-2 h-2 rounded-full ${
                   countdown !== null ? 'bg-primary animate-pulse' : 'bg-[#1c1018]/30'
@@ -263,15 +259,12 @@ export default function Studio() {
               </div>
 
               <div
-                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-all duration-300 lg:rotate-1 ${
-                  stripBgClass || 'bg-white'
-                }`}
+                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 bg-white shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-all duration-300 lg:rotate-1`}
                 style={{ aspectRatio: `${geom.width} / ${geom.height}` }}
               >
                 <div className={`grid ${layoutMeta.cols} gap-1.5 sm:gap-2 w-full`}>
                   {Array.from({ length: maxShots }).map((_, i) => {
                     const shot = shots[i];
-                    const isNext = i === shots.length && !shot;
                     return (
                       <div
                         key={i}
@@ -279,9 +272,7 @@ export default function Studio() {
                         className={`relative aspect-[4/3] rounded-[4px] overflow-hidden border transition-colors ${
                           shot
                             ? 'border-black/15 bg-white shadow-inner'
-                            : isNext
-                            ? 'border-primary/50 bg-primary/[0.06]'
-                            : 'border-black/15 bg-black/[0.06]'
+                            : 'border-black/[0.08] bg-[#f5eff2]'
                         }`}
                       >
                         {shot && (
