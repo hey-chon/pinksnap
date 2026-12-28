@@ -81,7 +81,7 @@ export function CanonCamera({
             </div>
           )}
 
-          {/* Mirrored Live Video Stream */}
+          {/* Mirrored Live Video Stream (GPU-locked to prevent compositor black flicker on shot) */}
           <video
             ref={videoRef}
             data-testid="camera-preview"
@@ -89,7 +89,8 @@ export function CanonCamera({
             playsInline
             muted
             disablePictureInPicture
-            className="w-full h-full object-cover scale-x-[-1] pointer-events-none"
+            style={{ transform: 'translate3d(0, 0, 0) scaleX(-1)', backfaceVisibility: 'hidden' }}
+            className="w-full h-full object-cover pointer-events-none"
           />
 
           {/* Minimal Viewfinder Corner Brackets */}
@@ -110,10 +111,10 @@ export function CanonCamera({
                 data-testid="button-toggle-flash"
                 aria-label={flashEnabled ? "Disable Flash" : "Enable Flash"}
                 title={flashEnabled ? "Flash ON" : "Flash OFF"}
-                className={`p-1.5 rounded-full backdrop-blur-md cursor-pointer focus:outline-none ${
+                className={`p-1.5 rounded-full touch-manipulation cursor-pointer focus:outline-none ${
                   flashEnabled
-                    ? 'bg-primary/80 hover:bg-primary text-white shadow-md'
-                    : 'bg-black/50 hover:bg-black/70 text-white/70 hover:text-white'
+                    ? 'bg-primary/85 hover:bg-primary text-white shadow-md'
+                    : 'bg-black/60 hover:bg-black/75 text-white/75 hover:text-white'
                 }`}
               >
                 {flashEnabled ? <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" /> : <ZapOff className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
@@ -126,16 +127,16 @@ export function CanonCamera({
                 data-testid="button-restart-camera"
                 aria-label="Restart Camera"
                 title="Restart Camera"
-                className="p-1.5 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md text-white/70 hover:text-white cursor-pointer focus:outline-none"
+                className="p-1.5 rounded-full bg-black/60 hover:bg-black/75 text-white/75 hover:text-white touch-manipulation cursor-pointer focus:outline-none"
               >
                 <RefreshCw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </button>
             </div>
           )}
 
-          {/* Countdown Overlay */}
+          {/* Countdown Overlay (no backdrop-blur to avoid WebKit/Chromium video layer flicker) */}
           {countdown !== null && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-[2px] z-20 pointer-events-none">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 z-20 pointer-events-none">
               <span
                 ref={countdownRef}
                 className={`font-black text-white drop-shadow-[0_0_24px_rgba(245,61,137,0.95)] ${

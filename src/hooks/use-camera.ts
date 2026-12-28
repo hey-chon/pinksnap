@@ -4,6 +4,7 @@ export function useCamera() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const captureCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const startCamera = useCallback(async () => {
     if (!window.isSecureContext) {
@@ -90,12 +91,13 @@ export function useCamera() {
       cropY = (sourceHeight - cropHeight) / 2;
     }
 
-    const canvas = document.createElement('canvas');
-    canvas.width = outputWidth;
-    canvas.height = outputHeight;
+    const canvas = captureCanvasRef.current ?? (captureCanvasRef.current = document.createElement('canvas'));
+    if (canvas.width !== outputWidth) canvas.width = outputWidth;
+    if (canvas.height !== outputHeight) canvas.height = outputHeight;
     const ctx = canvas.getContext('2d');
     if (ctx) {
       // Match the mirrored preview.
+      ctx.save();
       ctx.translate(outputWidth, 0);
       ctx.scale(-1, 1);
       ctx.drawImage(
@@ -109,6 +111,7 @@ export function useCamera() {
         outputWidth,
         outputHeight
       );
+      ctx.restore();
       return canvas.toDataURL('image/jpeg', 0.9);
     }
     return null;
