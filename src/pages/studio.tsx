@@ -207,10 +207,10 @@ export default function Studio() {
       <main className="relative z-10 flex-1 lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
         <div className="w-full max-w-6xl lg:max-w-7xl">
           {/* Main Workspace: Header + Canon Camera on Left, Real Live Strip on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8 items-center">
             {/* Left Column: Studio Header tucked right above the larger Canon Camera */}
-            <div className="lg:col-span-8 flex flex-col items-center lg:items-start w-full">
-              <header className="flex flex-col items-center lg:items-start text-center lg:text-left px-1 mb-3 sm:mb-4 w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto">
+            <div className="relative z-20 lg:z-auto lg:col-span-8 flex flex-col items-center lg:items-start w-full">
+              <header className="flex flex-col items-center lg:items-start text-center lg:text-left px-1 mb-2 sm:mb-4 w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto">
                 <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-0.5">
                   02 · Studio
                 </p>
@@ -240,12 +240,12 @@ export default function Studio() {
               </div>
             </div>
 
-            {/* Right Column: Real Photobooth Strip Preview */}
+            {/* Right Column: Real Photobooth Strip Preview (tucks under camera like a print on mobile) */}
             <aside
               aria-label="Live strip preview"
-              className={`lg:col-span-4 w-full flex flex-col items-center gap-3 ${stripOffsetClass}`}
+              className={`relative z-10 lg:z-auto lg:col-span-4 w-full flex flex-col items-center gap-2.5 lg:gap-3 -mt-7 sm:-mt-9 lg:mt-0 ${stripOffsetClass}`}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
+              <div className="order-2 lg:order-1 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
                 <span>{layoutMeta.label}</span>
                 <span className="text-[#1c1018]/25">·</span>
                 <span className="tabular-nums text-[#1c1018]">
@@ -254,7 +254,7 @@ export default function Studio() {
               </div>
 
               <div
-                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 bg-white shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-transform duration-300 lg:rotate-1`}
+                className={`order-1 lg:order-2 ${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 bg-white shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-transform duration-300 lg:rotate-1`}
                 style={{ aspectRatio: `${geom.width} / ${geom.height}` }}
               >
                 <div className={`grid ${layoutMeta.cols} gap-1.5 sm:gap-2 w-full`}>
