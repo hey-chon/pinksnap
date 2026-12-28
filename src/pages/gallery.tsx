@@ -124,7 +124,7 @@ export default function Gallery() {
               onContextMenu={(e) => { e.preventDefault(); return false; }}
               draggable={false}
               decoding="async"
-              className="max-h-[55dvh] sm:max-h-[65dvh] w-auto object-contain drop-shadow-[0_25px_60px_rgba(245,61,137,0.35)] rounded-2xl select-none animate-in zoom-in-95 duration-200 pointer-events-none"
+              className="max-h-[55dvh] sm:max-h-[65dvh] w-auto object-contain drop-shadow-[0_25px_60px_rgba(245,61,137,0.35)] select-none animate-in zoom-in-95 duration-200 pointer-events-none"
             />
 
             {/* PINKSNAP branding */}
@@ -233,7 +233,7 @@ export default function Gallery() {
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="max-w-full max-h-full object-contain drop-shadow-md rounded-sm group-hover:scale-[1.02] transition-transform select-none pointer-events-none"
+                      className="max-w-full max-h-full object-contain drop-shadow-md group-hover:scale-[1.02] transition-transform select-none pointer-events-none"
                     />
                     <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-black text-xs tracking-wider rounded-2xl pointer-events-none">
                       <ZoomIn className="w-4 h-4" /> VIEW FULL STRIP
