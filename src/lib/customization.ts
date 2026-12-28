@@ -61,18 +61,6 @@ function verticalGradient(ctx: CanvasRenderingContext2D, w: number, h: number, s
   ctx.fillRect(0, 0, w, h);
 }
 
-function speckle(ctx: CanvasRenderingContext2D, w: number, h: number, color: string, step: number, radius: number) {
-  ctx.fillStyle = color;
-  for (let y = step / 2; y < h; y += step) {
-    for (let x = step / 2; x < w; x += step) {
-      const wobble = ((x * 7 + y * 13) % 17) - 8;
-      ctx.beginPath();
-      ctx.arc(x + wobble, y + wobble * 0.6, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-}
-
 function sprockets(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.fillStyle = '#f4f1ea';
   const holeW = 20;
@@ -168,11 +156,23 @@ export const FRAME_OPTIONS: FrameOption[] = [
     dark: true,
     matte: 'rgba(226,183,106,.55)',
     paint: (ctx, w, h) => {
-      fill(ctx, '#12100e', w, h);
-      speckle(ctx, w, h, 'rgba(226,183,106,.32)', 54, 2.6);
-      ctx.strokeStyle = 'rgba(226,183,106,.3)';
-      ctx.lineWidth = 1;
+      verticalGradient(ctx, w, h, [
+        [0, '#19140e'],
+        [0.5, '#100c08'],
+        [1, '#090705'],
+      ]);
+      const goldGlow = ctx.createRadialGradient(w / 2, h * 0.25, 10, w / 2, h * 0.25, w * 0.75);
+      goldGlow.addColorStop(0, 'rgba(226,183,106,.22)');
+      goldGlow.addColorStop(1, 'rgba(226,183,106,0)');
+      ctx.fillStyle = goldGlow;
+      ctx.fillRect(0, 0, w, h);
+      // Double Art-Deco gold frame border
+      ctx.strokeStyle = '#e2b76a';
+      ctx.lineWidth = 5;
       ctx.strokeRect(18, 18, w - 36, h - 36);
+      ctx.strokeStyle = 'rgba(226,183,106,.55)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(30, 30, w - 60, h - 60);
     },
   },
   {
@@ -185,13 +185,18 @@ export const FRAME_OPTIONS: FrameOption[] = [
     matte: 'rgba(220,225,235,.45)',
     paint: (ctx, w, h) => {
       verticalGradient(ctx, w, h, [
-        [0, '#0a0a0c'],
-        [0.5, '#141419'],
-        [1, '#050507'],
+        [0, '#1e2430'],
+        [0.5, '#2b3342'],
+        [1, '#141820'],
       ]);
-      speckle(ctx, w, h, 'rgba(220,225,235,.30)', 50, 2.2);
-      ctx.strokeStyle = 'rgba(220,225,235,.35)';
-      ctx.lineWidth = 1;
+      const silverSheen = ctx.createLinearGradient(0, 0, w, h * 0.75);
+      silverSheen.addColorStop(0, 'rgba(220,230,245,.14)');
+      silverSheen.addColorStop(0.5, 'rgba(255,255,255,.04)');
+      silverSheen.addColorStop(1, 'rgba(0,0,0,.18)');
+      ctx.fillStyle = silverSheen;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(210,222,240,.65)';
+      ctx.lineWidth = 3.5;
       ctx.strokeRect(16, 16, w - 32, h - 32);
     },
   },
@@ -227,7 +232,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
         [0.5, '#d4187a'],
         [1, '#a80f60'],
       ]);
-      speckle(ctx, w, h, 'rgba(255,255,255,.12)', 36, 1.6);
       ctx.strokeStyle = 'rgba(255,255,255,.35)';
       ctx.lineWidth = 1;
       ctx.strokeRect(14, 14, w - 28, h - 28);
@@ -249,7 +253,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
         [0.4, '#d94f57'],
         [1, '#c0333d'],
       ]);
-      speckle(ctx, w, h, 'rgba(255,200,200,.14)', 40, 1.6);
       ctx.strokeStyle = 'rgba(255,180,180,.35)';
       ctx.lineWidth = 1;
       ctx.strokeRect(18, 18, w - 36, h - 36);
@@ -276,7 +279,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
       vignette.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, w, h);
-      speckle(ctx, w, h, 'rgba(180,140,220,.15)', 48, 2);
       ctx.strokeStyle = 'rgba(180,140,220,.35)';
       ctx.lineWidth = 1;
       ctx.strokeRect(14, 14, w - 28, h - 28);
@@ -304,7 +306,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
       velvetSheen.addColorStop(1, 'rgba(0,0,0,.12)');
       ctx.fillStyle = velvetSheen;
       ctx.fillRect(0, 0, w, h);
-      speckle(ctx, w, h, 'rgba(255,140,180,.10)', 44, 1.8);
       ctx.strokeStyle = 'rgba(255,160,200,.25)';
       ctx.lineWidth = 1;
       ctx.strokeRect(18, 18, w - 36, h - 36);
@@ -324,7 +325,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
         [0.5, '#4a2835'],
         [1, '#29141d'],
       ]);
-      speckle(ctx, w, h, 'rgba(255,200,215,.25)', 52, 2.2);
       ctx.strokeStyle = 'rgba(240,175,190,.3)';
       ctx.lineWidth = 1;
       ctx.strokeRect(18, 18, w - 36, h - 36);
@@ -344,7 +344,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
         [0.45, '#11422d'],
         [1, '#071f14'],
       ]);
-      speckle(ctx, w, h, 'rgba(212,175,55,.28)', 48, 2.2);
       ctx.strokeStyle = 'rgba(212,175,55,.45)';
       ctx.lineWidth = 1;
       ctx.strokeRect(16, 16, w - 32, h - 32);
@@ -364,7 +363,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
         [0.5, '#20140e'],
         [1, '#150d09'],
       ]);
-      speckle(ctx, w, h, 'rgba(217,140,70,.18)', 40, 1.8);
       ctx.strokeStyle = 'rgba(217,140,70,.35)';
       ctx.lineWidth = 1;
       ctx.strokeRect(16, 16, w - 32, h - 32);
@@ -380,7 +378,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
     matte: 'rgba(94,68,45,.25)',
     paint: (ctx, w, h) => {
       fill(ctx, '#e5d1b4', w, h);
-      speckle(ctx, w, h, 'rgba(120,88,55,.16)', 18, 1.5);
       const shade = ctx.createLinearGradient(0, 0, w, h);
       shade.addColorStop(0, 'rgba(255,255,255,.25)');
       shade.addColorStop(1, 'rgba(120,88,55,.12)');
@@ -398,7 +395,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
     matte: 'rgba(110,85,60,.28)',
     paint: (ctx, w, h) => {
       fill(ctx, '#ded3c2', w, h);
-      speckle(ctx, w, h, 'rgba(110,85,60,.14)', 20, 1.3);
       ctx.strokeStyle = 'rgba(110,85,60,.28)';
       ctx.lineWidth = 1;
       ctx.strokeRect(14, 14, w - 28, h - 28);
@@ -423,7 +419,6 @@ export const FRAME_OPTIONS: FrameOption[] = [
       glow.addColorStop(1, 'rgba(96,214,255,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
-      speckle(ctx, w, h, 'rgba(255,255,255,.22)', 70, 1.8);
     },
   },
   {
@@ -455,15 +450,18 @@ export const FRAME_OPTIONS: FrameOption[] = [
     paint: (ctx, w, h) => {
       verticalGradient(ctx, w, h, [
         [0, '#d8f1ff'],
-        [0.4, '#ffd1e3'],
+        [0.42, '#ffd1e3'],
         [1, '#ff78ad'],
       ]);
-      ctx.fillStyle = 'rgba(255,255,255,.55)';
-      for (let y = 30; y < h; y += 96) {
-        for (let x = 26; x < w; x += 88) {
-          star(ctx, x, y, 9);
-        }
-      }
+      const chromeGloss = ctx.createLinearGradient(0, 0, w, h * 0.65);
+      chromeGloss.addColorStop(0, 'rgba(255,255,255,.45)');
+      chromeGloss.addColorStop(0.45, 'rgba(255,255,255,.08)');
+      chromeGloss.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = chromeGloss;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255,255,255,.75)';
+      ctx.lineWidth = 3.5;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
     },
   },
   {

@@ -840,7 +840,7 @@ export default function Edit() {
                       : 'text-foreground/60 hover:text-foreground hover:bg-foreground/[0.03]'
                   }`}
                 >
-                  ARTISAN ARCHIVE
+                  ARTISAN
                 </button>
               </div>
             </div>
