@@ -94,7 +94,12 @@ export function useCamera() {
     const canvas = captureCanvasRef.current ?? (captureCanvasRef.current = document.createElement('canvas'));
     if (canvas.width !== outputWidth) canvas.width = outputWidth;
     if (canvas.height !== outputHeight) canvas.height = outputHeight;
-    const ctx = canvas.getContext('2d');
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = canvas.getContext('2d', { colorSpace: 'srgb' }) ?? canvas.getContext('2d');
+    } catch {
+      ctx = canvas.getContext('2d');
+    }
     if (ctx) {
       // Match the mirrored preview.
       ctx.save();

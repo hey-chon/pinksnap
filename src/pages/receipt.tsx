@@ -334,6 +334,8 @@ export default function Receipt() {
             transform: translateX(-50%) !important;
             margin: 0 !important;
             box-shadow: none !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
           }
 
           /* Standard photobooth strip size for printing */

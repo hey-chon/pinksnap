@@ -21,6 +21,7 @@ import {
   ArtisanTemplateId,
   getArtisanTemplate,
   renderArtisanStrip,
+  getSrgb2dContext,
 } from '@/lib/customization';
 import { RefreshCw, Download, Share2, Check, X, Film, Loader2 } from 'lucide-react';
 import { preloadPhotoboothPackages, preloadAllArtisanTemplates, type PackageLoadProgress } from '@/lib/photoboothPreload';
@@ -94,7 +95,7 @@ function renderClassicStripCanvas(
   const frameOption = getFrameOption(frame);
   canvas.width = Math.round(geometry.width * scale);
   canvas.height = Math.round(geometry.height * scale);
-  const ctx = canvas.getContext('2d');
+  const ctx = getSrgb2dContext(canvas);
   if (!ctx) return;
 
   ctx.save();
@@ -182,7 +183,7 @@ const ArtisanThumbnailCard = React.memo(function ArtisanThumbnailCard({
 
     canvas.width = renderW;
     canvas.height = renderH;
-    const ctx = canvas.getContext('2d');
+    const ctx = getSrgb2dContext(canvas);
     if (!ctx) return;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'medium';
@@ -461,7 +462,7 @@ export default function Edit() {
 
     canvas.width = targetWidth;
     canvas.height = targetHeight;
-    const ctx = canvas.getContext('2d');
+    const ctx = getSrgb2dContext(canvas);
     if (!ctx) return;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
@@ -493,7 +494,7 @@ export default function Edit() {
 
       if (isCancelled || !artisanCanvasRef.current) return;
       const c = artisanCanvasRef.current;
-      const cctx = c.getContext('2d');
+      const cctx = getSrgb2dContext(c);
       if (!cctx) return;
       cctx.imageSmoothingEnabled = true;
       cctx.imageSmoothingQuality = 'high';

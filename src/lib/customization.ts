@@ -166,10 +166,13 @@ export const FRAME_OPTIONS: FrameOption[] = [
       goldGlow.addColorStop(1, 'rgba(226,183,106,0)');
       ctx.fillStyle = goldGlow;
       ctx.fillRect(0, 0, w, h);
-      // Sleek single gold border with clean breathing room around the photo boxes
+      // Double Art-Deco gold lining (consistent across desktop & iOS)
       ctx.strokeStyle = '#e2b76a';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 4;
       ctx.strokeRect(16, 16, w - 32, h - 32);
+      ctx.strokeStyle = 'rgba(226,183,106,.6)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(28, 28, w - 56, h - 56);
     },
   },
   {
@@ -625,6 +628,20 @@ export function getStripGeometry(layout: 'vertical-4' | 'quad-4' | 'horizontal-3
   return { width, height, shotWidth, shotHeight, padding, gap, footer, radius, positions };
 }
 
+export function getSrgb2dContext(
+  canvas: HTMLCanvasElement,
+  options?: CanvasRenderingContext2DSettings,
+): CanvasRenderingContext2D | null {
+  try {
+    return (
+      canvas.getContext('2d', { colorSpace: 'srgb', ...options }) ??
+      canvas.getContext('2d', options)
+    );
+  } catch {
+    return canvas.getContext('2d', options);
+  }
+}
+
 function clampChannel(value: number) {
   return Math.max(0, Math.min(255, Math.round(value)));
 }
@@ -678,7 +695,7 @@ export function filterImageForCanvas(img: HTMLImageElement, filter: FilterType):
   const h = Math.max(1, img.naturalHeight || img.height || 300);
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d');
+  const ctx = getSrgb2dContext(canvas, { willReadFrequently: true });
   if (!ctx) return canvas;
   try {
     ctx.drawImage(img, 0, 0, w, h);
@@ -1572,7 +1589,7 @@ export async function renderArtisanStrip(
 
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext('2d');
+  const ctx = getSrgb2dContext(canvas);
   if (!ctx) return '';
 
   // 1. Background (async if available)
