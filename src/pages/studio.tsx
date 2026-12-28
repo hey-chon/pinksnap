@@ -54,10 +54,15 @@ export default function Studio() {
   const maxShots = layoutMeta.count;
   const geom = getStripGeometry(layout);
 
-  // Detect if we're in retake mode (came from /edit retake flow)
-  const [isRetaking] = useState(() => sessionStorage.getItem('ps_retaking') === '1');
+  // Detect if we're in retake mode (only valid when returning from /edit with remaining shots)
+  const [isRetaking] = useState(
+    () => sessionStorage.getItem('ps_retaking') === '1' && shots.length > 0,
+  );
 
   useEffect(() => {
+    if (shots.length === 0) {
+      sessionStorage.removeItem('ps_retaking');
+    }
     if (shots.length >= maxShots) {
       sessionStorage.removeItem('ps_retaking');
       setLocation('/edit', { replace: true });
@@ -84,6 +89,7 @@ export default function Studio() {
 
   useEffect(() => {
     return () => {
+      sessionStorage.removeItem('ps_retaking');
       cancelSequence();
       stopCamera();
     };
@@ -191,7 +197,7 @@ export default function Studio() {
       />
 
       <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-5 lg:py-6">
-        <div className="w-full max-w-6xl flex flex-col gap-4 sm:gap-5 lg:gap-6">
+        <div className="w-full max-w-6xl lg:max-w-7xl flex flex-col gap-4 sm:gap-5 lg:gap-6">
           {/* Clean Studio Header matching Layout page typography */}
           <header className="flex flex-col items-center sm:items-start text-center sm:text-left px-1">
             <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-1">

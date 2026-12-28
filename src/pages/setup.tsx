@@ -292,7 +292,10 @@ export default function Setup() {
               />
               <Link
                 href="/studio"
-                onClick={() => clearShots()}
+                onClick={() => {
+                  sessionStorage.removeItem('ps_retaking');
+                  clearShots();
+                }}
                 data-testid="link-continue"
                 className="relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-[#1c1018] font-mono font-bold text-xs tracking-[0.2em] uppercase hover:bg-[#fffafd] active:scale-[0.98] transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
               >
