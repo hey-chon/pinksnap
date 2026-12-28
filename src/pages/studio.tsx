@@ -182,17 +182,17 @@ export default function Studio() {
   return (
     <div
       ref={studioRef}
-      className="relative flex flex-col min-h-[100dvh] lg:h-[100dvh] overflow-y-auto lg:overflow-hidden bg-[radial-gradient(circle_at_18%_12%,#fff8fb_0%,#ffeff6_46%,#ffe2ee_100%)]"
+      className="relative flex flex-col min-h-[100svh] lg:h-[100dvh] overflow-x-hidden overflow-y-auto lg:overflow-hidden overscroll-none touch-manipulation bg-[radial-gradient(circle_at_18%_12%,#fff8fb_0%,#ffeff6_46%,#ffe2ee_100%)]"
     >
-      {/* Subtle ambient light halos matching the Layout page (no RGB glow) */}
-      <div
-        className="pointer-events-none absolute -top-24 -left-24 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9)_0%,transparent_70%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-28 right-[-6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,61,137,0.12)_0%,transparent_68%)]"
-        aria-hidden="true"
-      />
+      {/* Subtle ambient light halos clipped to viewport so iOS never pans horizontally */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-24 -left-24 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9)_0%,transparent_70%)]"
+        />
+        <div
+          className="absolute -bottom-28 right-[-6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,61,137,0.12)_0%,transparent_68%)]"
+        />
+      </div>
 
       <div
         id="camera-flash"
@@ -204,7 +204,7 @@ export default function Studio() {
         onBack={isRetaking ? () => window.location.reload() : undefined}
       />
 
-      <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
+      <main className="relative z-10 flex-1 lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
         <div className="w-full max-w-6xl lg:max-w-7xl">
           {/* Main Workspace: Header + Canon Camera on Left, Real Live Strip on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
@@ -254,7 +254,7 @@ export default function Studio() {
               </div>
 
               <div
-                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 bg-white shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-all duration-300 lg:rotate-1`}
+                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 bg-white shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-transform duration-300 lg:rotate-1`}
                 style={{ aspectRatio: `${geom.width} / ${geom.height}` }}
               >
                 <div className={`grid ${layoutMeta.cols} gap-1.5 sm:gap-2 w-full`}>

@@ -48,7 +48,7 @@ export function CanonCamera({
   };
 
   return (
-    <div className="relative w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto select-none flex items-center justify-center">
+    <div className="relative w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto select-none touch-manipulation flex items-center justify-center">
       {/* ── Main Aspect Ratio Frame (Canon 704 x 504 = 1.3968:1, strictly locked so overlays never drift) ── */}
       <div className="relative w-full aspect-[704/504] sm:max-w-[calc((100dvh-160px)*704/504)] flex items-center justify-center">
         
@@ -88,7 +88,8 @@ export function CanonCamera({
             autoPlay
             playsInline
             muted
-            className="w-full h-full object-cover scale-x-[-1]"
+            disablePictureInPicture
+            className="w-full h-full object-cover scale-x-[-1] pointer-events-none"
           />
 
           {/* Minimal Viewfinder Corner Brackets */}
@@ -169,7 +170,7 @@ export function CanonCamera({
             width: '20.2%',
             aspectRatio: '1 / 1',
           }}
-          className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center pointer-events-auto focus:outline-none transition-all ${
+          className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center pointer-events-auto touch-manipulation focus:outline-none transition-transform duration-150 ${
             isComplete
               ? 'cursor-not-allowed'
               : 'cursor-pointer hover:brightness-105 active:brightness-95 active:scale-[0.97]'
@@ -181,27 +182,46 @@ export function CanonCamera({
               50% { background-position: 100% 50%; }
               100% { background-position: 0% 50%; }
             }
-            .ps-shutter-rgb-ring {
+            .ps-shutter-cotton-halo {
               background: linear-gradient(90deg, #ffffff, #ffd6e8, #ff9ecb, #f53d89, #ff6aa6, #ffe4f1, #ffffff);
               background-size: 260% 100%;
               animation: ps-shutter-rgb-wave 4s linear infinite;
+              -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.45) 46%, rgba(0, 0, 0, 0.12) 62%, transparent 72%);
+              mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.45) 46%, rgba(0, 0, 0, 0.12) 62%, transparent 72%);
+              transform: translateZ(0);
+              will-change: background-position;
+            }
+            .ps-shutter-cotton-core {
+              background: linear-gradient(90deg, #ffffff, #ffd6e8, #ff9ecb, #f53d89, #ff6aa6, #ffe4f1, #ffffff);
+              background-size: 260% 100%;
+              animation: ps-shutter-rgb-wave 4s linear infinite;
+              -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.2) 65%, transparent 74%);
+              mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.7) 52%, rgba(0, 0, 0, 0.2) 65%, transparent 74%);
+              transform: translateZ(0);
+              will-change: background-position;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .ps-shutter-cotton-halo,
+              .ps-shutter-cotton-core {
+                animation: none;
+              }
             }
           `}</style>
           {!isComplete && (
             <>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full ps-shutter-rgb-ring blur-2xl opacity-75 group-hover:opacity-95 transition-opacity duration-300"
+                className="pointer-events-none absolute -inset-8 sm:-inset-10 rounded-full ps-shutter-cotton-halo opacity-85 group-hover:opacity-100 transition-opacity duration-300"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-full ps-shutter-rgb-ring blur-lg opacity-95 group-hover:opacity-100 transition-opacity duration-300"
+                className="pointer-events-none absolute -inset-4 sm:-inset-5 rounded-full ps-shutter-cotton-core opacity-95 group-hover:opacity-100 transition-opacity duration-300"
               />
             </>
           )}
           {/* Elegant Champagne-Platinum Hardware Face (Solid, No opacity drop on click) */}
           <div
-            className={`relative z-10 w-full h-full rounded-full flex items-center justify-center transition-all ${
+            className={`relative z-10 w-full h-full rounded-full flex items-center justify-center transition-colors duration-150 ${
               isComplete
                 ? 'bg-emerald-600 border-2 border-white text-white shadow-md'
                 : isCapturing
