@@ -171,6 +171,14 @@ export default function Studio() {
       ? 'w-[236px] sm:w-[272px] lg:w-[335px]'
       : 'w-[286px] sm:w-[340px] lg:w-[390px]';
 
+  // Per-layout desktop horizontal nudge so both sides feel equally balanced
+  const stripOffsetClass =
+    layout === 'vertical-4'
+      ? 'lg:translate-x-5'
+      : layout === 'quad-4'
+      ? 'lg:translate-x-2'
+      : 'lg:translate-x-1';
+
   return (
     <div
       ref={studioRef}
@@ -235,7 +243,7 @@ export default function Studio() {
             {/* Right Column: Real Photobooth Strip Preview */}
             <aside
               aria-label="Live strip preview"
-              className="lg:col-span-4 w-full flex flex-col items-center gap-3"
+              className={`lg:col-span-4 w-full flex flex-col items-center gap-3 ${stripOffsetClass}`}
             >
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
                 <span>{layoutMeta.label}</span>
