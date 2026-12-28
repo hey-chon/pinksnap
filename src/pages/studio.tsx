@@ -249,97 +249,70 @@ export default function Studio() {
               </div>
             </div>
 
-            {/* Real Proportional Strip Preview Tray */}
+            {/* Real Photobooth Strip Preview (matches /edit look directly, no outer AI card) */}
             <aside
               aria-label="Live strip preview"
-              className="lg:col-span-4 w-full flex flex-col items-center"
+              className="lg:col-span-4 w-full flex flex-col items-center gap-3"
             >
-              <div className="w-full max-w-md lg:max-w-none rounded-3xl bg-white/80 backdrop-blur-md border border-black/[0.08] p-4 sm:p-5 lg:p-6 shadow-[0_18px_40px_-24px_rgba(28,16,24,0.22)] flex flex-col items-center">
-                {/* Tray Header */}
-                <div className="w-full flex items-center justify-between gap-2 pb-3 mb-4 border-b border-black/[0.06]">
-                  <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1c1018]/45">
-                      Live Strip
-                    </p>
-                    <p className="font-mono text-xs font-bold text-[#1c1018]">
-                      {layoutMeta.label}
-                    </p>
-                  </div>
-                  <span className="font-mono text-[11px] font-bold tabular-nums px-2.5 py-1 rounded-full bg-black/[0.04] text-[#1c1018]">
-                    {shots.length}/{maxShots}
+              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
+                <span>{layoutMeta.label}</span>
+                <span className="text-[#1c1018]/25">·</span>
+                <span className="tabular-nums text-[#1c1018]">
+                  {shots.length} / {maxShots}
+                </span>
+              </div>
+
+              <div
+                className={`${stripCardWidthClass} rounded-[6px] p-2.5 sm:p-3 border border-black/10 shadow-[0_18px_40px_-16px_rgba(28,16,24,0.32)] flex flex-col transition-all duration-300 lg:rotate-1 ${
+                  stripBgClass || 'bg-white'
+                }`}
+                style={{ aspectRatio: `${geom.width} / ${geom.height}` }}
+              >
+                <div className={`grid ${layoutMeta.cols} gap-1.5 sm:gap-2 w-full`}>
+                  {Array.from({ length: maxShots }).map((_, i) => {
+                    const shot = shots[i];
+                    const isNext = i === shots.length && !shot;
+                    return (
+                      <div
+                        key={i}
+                        data-testid={`studio-shot-${i + 1}`}
+                        className={`relative aspect-[4/3] rounded-[4px] overflow-hidden border transition-colors ${
+                          shot
+                            ? 'border-black/15 bg-white shadow-inner'
+                            : isNext
+                            ? 'border-primary/50 bg-primary/[0.06]'
+                            : 'border-black/15 bg-black/[0.06]'
+                        }`}
+                      >
+                        {shot && (
+                          <>
+                            <img
+                              src={shot}
+                              alt={`Shot ${i + 1}`}
+                              className="w-full h-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => removeShot(i)}
+                              className="absolute top-1 right-1 bg-black/65 hover:bg-red-500 text-white rounded-full p-0.5 transition-colors z-10 cursor-pointer"
+                              title="Retake this shot"
+                              aria-label={`Retake shot ${i + 1}`}
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Real bottom strip footer matching getStripGeometry */}
+                <div className="flex-1 flex items-center justify-center pt-2">
+                  <span className="font-mono text-[8px] sm:text-[9px] font-black tracking-[0.26em] text-[#1c1018]/75 uppercase">
+                    PINKSNAP
                   </span>
                 </div>
-
-                {/* Actual Photobooth Strip Geometry Preview */}
-                <div
-                  className={`${stripCardWidthClass} rounded-[10px] p-2 sm:p-2.5 border border-black/10 shadow-[0_14px_30px_-14px_rgba(28,16,24,0.25)] flex flex-col transition-all duration-300 ${
-                    stripBgClass || 'bg-white'
-                  }`}
-                  style={{ aspectRatio: `${geom.width} / ${geom.height}` }}
-                >
-                  <div className={`grid ${layoutMeta.cols} gap-1.5 w-full`}>
-                    {Array.from({ length: maxShots }).map((_, i) => {
-                      const shot = shots[i];
-                      const isNext = i === shots.length && !shot;
-                      return (
-                        <div
-                          key={i}
-                          data-testid={`studio-shot-${i + 1}`}
-                          className={`relative aspect-[4/3] rounded-[4px] overflow-hidden border transition-colors ${
-                            shot
-                              ? 'border-black/10 bg-white'
-                              : isNext
-                              ? 'border-primary/60 bg-primary/[0.06]'
-                              : 'border-black/[0.08] bg-black/[0.03]'
-                          }`}
-                        >
-                          {shot ? (
-                            <>
-                              <img
-                                src={shot}
-                                alt={`Shot ${i + 1}`}
-                                className="w-full h-full object-cover"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => removeShot(i)}
-                                className="absolute top-1 right-1 bg-black/65 hover:bg-red-500 text-white rounded-full p-0.5 transition-colors z-10 cursor-pointer"
-                                title="Retake this shot"
-                                aria-label={`Retake shot ${i + 1}`}
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </>
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center">
-                              <span
-                                className={`font-mono text-[10px] font-bold ${
-                                  isNext ? 'text-primary' : 'text-[#1c1018]/25'
-                                }`}
-                              >
-                                0{i + 1}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Real bottom strip footer matching getStripGeometry */}
-                  <div className="flex-1 flex items-center justify-center pt-1.5">
-                    <span className="font-mono text-[8px] sm:text-[9px] font-black tracking-[0.26em] text-[#1c1018]/75 uppercase">
-                      PINKSNAP
-                    </span>
-                  </div>
-                </div>
-
-                {/* Helpful caption for retaking */}
-                <p className="mt-4 font-mono text-[10px] text-[#1c1018]/45 text-center leading-relaxed">
-                  {shots.length > 0
-                    ? 'Tap × on any photo to retake it before editing.'
-                    : 'Press the shutter on the camera to start capturing.'}
-                </p>
               </div>
             </aside>
           </div>
