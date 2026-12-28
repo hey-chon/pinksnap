@@ -164,7 +164,7 @@ export function CanonCamera({
           aria-label={isCapturing ? "Stop Capture" : "Take Photo Shutter"}
           title={isComplete ? "Session Complete" : isCapturing ? "Stop Capturing" : "Press Shutter"}
           style={{
-            left: '76.7%',
+            left: '76.0%',
             top: '56.8%',
             width: '20.2%',
             aspectRatio: '1 / 1',

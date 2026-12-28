@@ -157,22 +157,13 @@ export default function Studio() {
 
   const showDemoPrompt = Boolean(error) && !demoMode;
 
-  const statusText =
-    countdown === null
-      ? shots.length === 0
-        ? 'Ready when you are'
-        : `${maxShots - shots.length} ${maxShots - shots.length === 1 ? 'shot' : 'shots'} left`
-      : countdown === 0
-      ? 'Smile!'
-      : 'Get ready...';
-
   // Proportional sizing so the live preview always matches the real chosen layout
   const stripCardWidthClass =
     layout === 'vertical-4'
-      ? 'w-[128px] sm:w-[144px] lg:w-[156px]'
+      ? 'w-[136px] sm:w-[156px] lg:w-[205px]'
       : layout === 'quad-4'
-      ? 'w-[228px] sm:w-[260px] lg:w-[272px]'
-      : 'w-[280px] sm:w-[340px] lg:w-[320px]';
+      ? 'w-[236px] sm:w-[272px] lg:w-[335px]'
+      : 'w-[286px] sm:w-[340px] lg:w-[390px]';
 
   return (
     <div
@@ -209,21 +200,12 @@ export default function Studio() {
             <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
               {isRetaking ? 'Retake your shot' : 'Capture your strip'}
             </h1>
-            <div className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c1018]/70">
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  countdown !== null ? 'bg-primary animate-pulse' : 'bg-[#1c1018]/30'
-                }`}
-                aria-hidden="true"
-              />
-              <span>{statusText}</span>
-            </div>
           </header>
 
           {/* Main Workspace: Canon Camera + Real Live Layout Preview */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
             {/* Authentic Y2K Canon Digital Camera (preserved asset) */}
-            <div className="lg:col-span-8 flex flex-col items-center justify-center w-full">
+            <div className="lg:col-span-7 flex flex-col items-center justify-center w-full">
               <div className="w-full max-w-full sm:max-w-xl lg:max-w-none">
                 <CanonCamera
                   videoRef={videoRef}
@@ -248,7 +230,7 @@ export default function Studio() {
             {/* Real Photobooth Strip Preview (matches /edit look directly, no outer AI card) */}
             <aside
               aria-label="Live strip preview"
-              className="lg:col-span-4 w-full flex flex-col items-center gap-3"
+              className="lg:col-span-5 w-full flex flex-col items-center gap-3"
             >
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
                 <span>{layoutMeta.label}</span>
