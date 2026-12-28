@@ -6,6 +6,7 @@ import { useAppContext } from '@/lib/store';
 import { useCamera } from '@/hooks/use-camera';
 import { getStripGeometry } from '@/lib/customization';
 import { CanonCamera } from '@/components/canon-camera';
+import { triggerTheaterCurtainReveal } from '@/components/theater-curtain';
 
 const LAYOUT_META = {
   'vertical-4': { label: 'Classic Strip', count: 4, cols: 'grid-cols-1' },
@@ -49,10 +50,17 @@ export default function Studio() {
   const sequenceRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
   const studioRef = useRef<HTMLDivElement>(null);
   const countdownRef = useRef<HTMLSpanElement>(null);
+  const curtainTriggeredRef = useRef(false);
 
   const layoutMeta = LAYOUT_META[layout] ?? LAYOUT_META['vertical-4'];
   const maxShots = layoutMeta.count;
   const geom = getStripGeometry(layout);
+
+  // Preload velvet curtain asset so the reveal has zero decode delay
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/theater-curtain.jpg';
+  }, []);
 
   // Detect if we're in retake mode (only valid when returning from /edit with remaining shots)
   const [isRetaking] = useState(
@@ -63,11 +71,11 @@ export default function Studio() {
     if (shots.length === 0) {
       sessionStorage.removeItem('ps_retaking');
     }
-    if (shots.length >= maxShots) {
+    if (shots.length >= maxShots && !isCapturing && !curtainTriggeredRef.current) {
       sessionStorage.removeItem('ps_retaking');
       setLocation('/edit', { replace: true });
     }
-  }, [shots.length, maxShots, setLocation]);
+  }, [shots.length, maxShots, isCapturing, setLocation]);
 
   // Start camera only once on mount — NOT on every shots.length change
   useEffect(() => {
@@ -103,8 +111,12 @@ export default function Studio() {
 
     const takeNextShot = () => {
       if (currentShot >= maxShots) {
+        curtainTriggeredRef.current = true;
         setIsCapturing(false);
-        sequenceRef.current = setTimeout(() => setLocation('/edit'), 1000);
+        sequenceRef.current = setTimeout(() => {
+          sessionStorage.removeItem('ps_retaking');
+          triggerTheaterCurtainReveal(() => setLocation('/edit'));
+        }, 450);
         return;
       }
 

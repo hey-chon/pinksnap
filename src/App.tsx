@@ -15,6 +15,7 @@ import Gallery from '@/pages/gallery';
 import HowItWorks from '@/pages/how-it-works';
 import Chat from '@/pages/chat';
 import StudioLoading from '@/components/studio-loading';
+import { TheaterCurtain } from '@/components/theater-curtain';
 import AuthPage from '@/pages/auth';
 import ProfilePage from '@/pages/profile';
 import AdminPage from '@/pages/admin';
@@ -238,6 +239,7 @@ function App() {
                 <Router />
               </WelcomeGate>
             </FlowGuard>
+            <TheaterCurtain />
             <CookieNotice />
           </WouterRouter>
         </ToastProvider>
