@@ -48,9 +48,9 @@ export function CanonCamera({
   };
 
   return (
-    <div className="relative w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto select-none flex items-center justify-center">
+    <div className="relative w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[760px] xl:max-w-[820px] mx-auto select-none flex items-center justify-center">
       {/* ── Main Aspect Ratio Frame (Canon 704 x 504 = 1.3968:1, strictly locked so overlays never drift) ── */}
-      <div className="relative w-full aspect-[704/504] sm:max-w-[calc((100dvh-140px)*704/504)] flex items-center justify-center">
+      <div className="relative w-full aspect-[704/504] sm:max-w-[calc((100dvh-175px)*704/504)] flex items-center justify-center">
         
         {/* ── Live Webcam Screen (positioned precisely behind the LCD cutout) ── */}
         <div

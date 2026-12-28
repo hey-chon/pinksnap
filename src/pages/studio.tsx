@@ -196,11 +196,11 @@ export default function Studio() {
         onBack={isRetaking ? () => window.location.reload() : undefined}
       />
 
-      <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-5 lg:py-6">
-        <div className="w-full max-w-6xl lg:max-w-7xl flex flex-col gap-4 sm:gap-5 lg:gap-6">
-          {/* Clean Studio Header matching Layout page typography */}
-          <header className="flex flex-col items-center sm:items-start text-center sm:text-left px-1">
-            <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-1">
+      <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
+        <div className="w-full max-w-5xl xl:max-w-6xl lg:pl-8 flex flex-col gap-1 sm:gap-2">
+          {/* Clean Studio Header tucked close to the Canon camera */}
+          <header className="flex flex-col items-center sm:items-start text-center sm:text-left px-1 mb-0.5 sm:mb-1">
+            <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-0.5">
               02 · Studio
             </p>
             <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
