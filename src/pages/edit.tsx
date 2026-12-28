@@ -59,6 +59,7 @@ const formatStripDate = (value: number) =>
 type TabMode = FrameCategory | 'artisan';
 
 const _artisanThumbCache = new Map<string, string>();
+const _classicThumbCache = new Map<string, string>();
 const _photoFilterCache = new Map<string, HTMLCanvasElement>();
 
 function getCachedFilteredPhoto(img: HTMLImageElement, filter: FilterType): HTMLCanvasElement {
@@ -69,6 +70,74 @@ function getCachedFilteredPhoto(img: HTMLImageElement, filter: FilterType): HTML
   const filtered = filterImageForCanvas(img, filter);
   _photoFilterCache.set(key, filtered);
   return filtered;
+}
+
+function renderClassicStripCanvas(
+  canvas: HTMLCanvasElement,
+  {
+    layout,
+    frame,
+    photos,
+    footerCaption,
+    scale = 1,
+  }: {
+    layout: 'vertical-4' | 'quad-4' | 'horizontal-3';
+    frame: FrameType;
+    photos: (HTMLCanvasElement | null)[];
+    footerCaption: string;
+    scale?: number;
+  },
+) {
+  const geometry = getStripGeometry(layout);
+  const frameOption = getFrameOption(frame);
+  canvas.width = Math.round(geometry.width * scale);
+  canvas.height = Math.round(geometry.height * scale);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  drawFrameBackground(ctx, frame, geometry.width, geometry.height, 100);
+
+  geometry.positions.forEach((position, index) => {
+    const image = photos[index];
+    ctx.save();
+    roundedRect(ctx, position.x, position.y, geometry.shotWidth, geometry.shotHeight, geometry.radius);
+    if (image) {
+      ctx.clip();
+      drawImageCover(ctx, image, position.x, position.y, geometry.shotWidth, geometry.shotHeight);
+    } else {
+      ctx.fillStyle = frameOption.dark ? 'rgba(255,255,255,0.14)' : 'rgba(31,29,43,0.08)';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = frameOption.dark ? 'rgba(255,255,255,.32)' : 'rgba(31,29,43,.20)';
+    ctx.lineWidth = 3.5;
+    roundedRect(ctx, position.x, position.y, geometry.shotWidth, geometry.shotHeight, geometry.radius);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  const baseline = geometry.height - geometry.padding;
+  ctx.textAlign = 'center';
+
+  ctx.font = '900 46px "Inter", ui-sans-serif, system-ui, sans-serif';
+  ctx.fillStyle = frameOption.dark ? '#fdf7fa' : '#1f1d2b';
+  ctx.fillText('PINK', geometry.width / 2, baseline - 52);
+
+  ctx.fillStyle = frameOption.dark ? '#ff5fa2' : '#f53d89';
+  ctx.fillText('SNAP', geometry.width / 2, baseline - 6);
+
+  ctx.font = '800 18px "Inter", ui-sans-serif, system-ui, sans-serif';
+  ctx.fillStyle = frameOption.dark ? 'rgba(253,247,250,.7)' : 'rgba(31,29,43,.5)';
+  ctx.fillText(footerCaption, geometry.width / 2, baseline + 34);
+
+  ctx.restore();
 }
 
 const ArtisanThumbnailCard = React.memo(function ArtisanThumbnailCard({
@@ -187,25 +256,33 @@ const FrameThumbnailCard = React.memo(function FrameThumbnailCard({
   isSelected: boolean;
   onClick: () => void;
 }) {
-  const matteBorder = option.dark
-    ? 'border border-white/35 bg-white/15 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]'
-    : 'border border-black/20 bg-black/10 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]';
+  const cacheKey = `${option.id}_${layout}`;
+  const [thumbSrc, setThumbSrc] = useState<string | null>(() => _classicThumbCache.get(cacheKey) || null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const inkClass = option.dark ? 'strip-ink-light' : 'strip-ink-dark';
+  useEffect(() => {
+    const cached = _classicThumbCache.get(cacheKey);
+    if (cached) {
+      setThumbSrc(cached);
+      return;
+    }
 
-  const slotCount = layout === 'horizontal-3' ? 3 : 4;
-
-  const miniGridClass = layout === 'vertical-4'
-    ? 'grid-cols-1 w-full max-w-[58px]'
-    : layout === 'quad-4'
-      ? 'grid-cols-2 w-full max-w-[80px]'
-      : 'grid-cols-3 w-full max-w-[98px]';
-
-  const miniShellClass = layout === 'vertical-4'
-    ? 'max-w-[76px]'
-    : layout === 'quad-4'
-      ? 'max-w-[98px]'
-      : 'max-w-[116px]';
+    const canvas = canvasRef.current || document.createElement('canvas');
+    renderClassicStripCanvas(canvas, {
+      layout,
+      frame: option.id,
+      photos: [],
+      footerCaption: option.label.toUpperCase(),
+      scale: 0.28,
+    });
+    try {
+      const url = canvas.toDataURL('image/jpeg', 0.88);
+      _classicThumbCache.set(cacheKey, url);
+      setThumbSrc(url);
+    } catch {
+      // ignore
+    }
+  }, [cacheKey, option.id, option.label, layout]);
 
   return (
     <button
@@ -219,25 +296,16 @@ const FrameThumbnailCard = React.memo(function FrameThumbnailCard({
       }`}
     >
       <div className="w-full flex items-center justify-center py-2 min-h-[148px]">
-        <div className={`relative overflow-hidden w-full p-2 rounded-[6px] ${miniShellClass} shadow-md border border-black/10`}>
-          {/* Theme Background */}
-          <div className={`absolute inset-0 z-0 ${option.className}`} />
-
-          {/* Empty Photo Slots */}
-          <div className={`relative z-10 grid gap-1.5 sm:gap-2 mx-auto ${miniGridClass}`}>
-            {Array.from({ length: slotCount }).map((_, i) => (
-              <div
-                key={i}
-                className={`w-full aspect-[4/3] rounded-[3px] ${matteBorder}`}
-              />
-            ))}
-          </div>
-
-          {/* Strip Footer */}
-          <div className={`relative z-10 pt-2 pb-0.5 text-center font-black ${inkClass}`}>
-            <span className="block text-[7px] leading-tight font-black tracking-tight">PINK</span>
-            <span className="block text-[7px] leading-tight strip-brand-accent font-black tracking-tight">SNAP</span>
-          </div>
+        <div className="rounded-[4px] overflow-hidden shadow-sm bg-black/[0.04] p-1 border border-black/10 flex items-center justify-center">
+          {thumbSrc ? (
+            <img
+              src={thumbSrc}
+              alt={option.label}
+              className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]"
+            />
+          ) : (
+            <canvas ref={canvasRef} className="block pointer-events-none w-auto max-h-[140px] object-contain rounded-[2px]" />
+          )}
         </div>
       </div>
 
@@ -316,7 +384,7 @@ export default function Edit() {
   }, []);
 
   const artisanCanvasRef = useRef<HTMLCanvasElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
+  const classicCanvasRef = useRef<HTMLCanvasElement>(null);
   const sessionDate = useMemo(() => Date.now(), []);
 
   const activeArtisan = getArtisanTemplate(artisanId);
@@ -330,8 +398,40 @@ export default function Edit() {
   }, [shots, isArtisan, activeArtisan, excludedShotIndex]);
 
   const activeFrame = getFrameOption(frame);
-  const stripFilterClass = getFilterOption(filter).className;
   const visibleFrames = isArtisan ? [] : FRAME_OPTIONS.filter((o) => o.category === (category as FrameCategory));
+
+  // Render Classic live preview using the exact same canvas geometry & artwork as the printed strip
+  useEffect(() => {
+    if (isArtisan || shots.length === 0) return;
+    let isCancelled = false;
+
+    const loadPhoto = (src: string): Promise<HTMLImageElement | null> =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const done = () => resolve(img);
+        img.onload = done;
+        img.onerror = () => resolve(null);
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) done();
+      });
+
+    Promise.all(shots.map(loadPhoto)).then((loaded) => {
+      if (isCancelled || !classicCanvasRef.current) return;
+      const filtered = loaded.map((img) => (img ? getCachedFilteredPhoto(img, filter) : null));
+      renderClassicStripCanvas(classicCanvasRef.current, {
+        layout,
+        frame,
+        photos: filtered,
+        footerCaption: `${activeFrame.label.toUpperCase()}  ·  ${formatStripDate(sessionDate)}`,
+        scale: 1,
+      });
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [isArtisan, layout, frame, activeFrame.label, shots, filter, sessionDate]);
 
   useEffect(() => {
     if (!isArtisan || activeShots.length === 0) return;
@@ -464,52 +564,21 @@ export default function Edit() {
   const generateStripImage = async (): Promise<string> => {
     if (shots.length === 0) return '';
 
-    const geometry = getStripGeometry(layout);
     const canvas = document.createElement('canvas');
-    canvas.width = geometry.width;
-    canvas.height = geometry.height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return '';
-
-    drawFrameBackground(ctx, frame, geometry.width, geometry.height, 100);
-
     const images = await Promise.all(shots.map((shot) => new Promise<HTMLCanvasElement | null>((resolve) => {
       const img = new Image();
-      img.onload = () => resolve(filterImageForCanvas(img, filter));
+      img.onload = () => resolve(getCachedFilteredPhoto(img, filter));
       img.onerror = () => resolve(null);
       img.src = shot;
     })));
 
-    images.forEach((image, index) => {
-      if (!image) return;
-      const position = geometry.positions[index];
-      if (!position) return;
-      ctx.save();
-      roundedRect(ctx, position.x, position.y, geometry.shotWidth, geometry.shotHeight, geometry.radius);
-      ctx.clip();
-      drawImageCover(ctx, image, position.x, position.y, geometry.shotWidth, geometry.shotHeight);
-      ctx.restore();
-      ctx.save();
-      ctx.strokeStyle = activeFrame.dark ? 'rgba(255,255,255,.32)' : 'rgba(31,29,43,.20)';
-      ctx.lineWidth = 3.5;
-      roundedRect(ctx, position.x, position.y, geometry.shotWidth, geometry.shotHeight, geometry.radius);
-      ctx.stroke();
-      ctx.restore();
+    renderClassicStripCanvas(canvas, {
+      layout,
+      frame,
+      photos: images,
+      footerCaption: `${activeFrame.label.toUpperCase()}  ·  ${formatStripDate(sessionDate)}`,
+      scale: 1,
     });
-
-    const baseline = geometry.height - geometry.padding;
-    ctx.textAlign = 'center';
-
-    ctx.font = '900 46px "Inter", ui-sans-serif, system-ui, sans-serif';
-    ctx.fillStyle = activeFrame.dark ? '#fdf7fa' : '#1f1d2b';
-    ctx.fillText('PINK', geometry.width / 2, baseline - 52);
-
-    ctx.fillStyle = activeFrame.dark ? '#ff5fa2' : '#f53d89';
-    ctx.fillText('SNAP', geometry.width / 2, baseline - 6);
-
-    ctx.font = '800 18px "Inter", ui-sans-serif, system-ui, sans-serif';
-    ctx.fillStyle = activeFrame.dark ? 'rgba(253,247,250,.7)' : 'rgba(31,29,43,.5)';
-    ctx.fillText(`${activeFrame.label.toUpperCase()}  ·  ${formatStripDate(sessionDate)}`, geometry.width / 2, baseline + 34);
 
     return canvas.toDataURL('image/jpeg', 0.94);
   };
@@ -724,24 +793,8 @@ export default function Edit() {
                   <canvas ref={artisanCanvasRef} className="block pointer-events-none w-full h-auto" />
                 </div>
               ) : (
-                <div ref={stripRef} className={`strip-shell relative overflow-hidden p-3 sm:p-4 shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] ${shellClass}`}>
-                  <div className={`absolute inset-0 z-0 ${activeFrame.className}`} />
-
-                  <div className={`relative z-10 grid gap-2.5 sm:gap-3 mx-auto ${gridClass}`}>
-                    {shots.map((shot, i) => (
-                      <div key={i} className={`strip-photo ${matteClass}`}>
-                        <img src={shot} alt={`Shot ${i + 1}`} className={stripFilterClass} />
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className={`strip-footer relative z-10 pt-4 pb-2 text-center font-black ${inkClass}`}>
-                    <span className="block text-[15px] sm:text-[17px] leading-[0.95]">PINK</span>
-                    <span className="block text-[15px] sm:text-[17px] leading-[0.95] strip-brand-accent">SNAP</span>
-                    <span className="strip-caption block pt-1.5 text-[7.5px] sm:text-[8.5px] font-extrabold tracking-[0.24em] uppercase opacity-75">
-                      {formatStripDate(sessionDate)}
-                    </span>
-                  </div>
+                <div className={`strip-shell relative overflow-hidden shadow-[0_18px_45px_-10px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto ${shellClass}`}>
+                  <canvas ref={classicCanvasRef} className="block pointer-events-none w-full h-auto" />
                 </div>
               )}
 
