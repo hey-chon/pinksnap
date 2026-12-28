@@ -197,21 +197,20 @@ export default function Studio() {
       />
 
       <main className="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden flex flex-col items-center lg:justify-center px-3 sm:px-6 lg:px-10 py-4 sm:py-6">
-        <div className="w-full max-w-5xl xl:max-w-6xl lg:pl-8 flex flex-col gap-1 sm:gap-2">
-          {/* Clean Studio Header tucked close to the Canon camera */}
-          <header className="flex flex-col items-center sm:items-start text-center sm:text-left px-1 mb-0.5 sm:mb-1">
-            <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-0.5">
-              02 · Studio
-            </p>
-            <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
-              {isRetaking ? 'Retake your shot' : 'Capture your strip'}
-            </h1>
-          </header>
+        <div className="w-full max-w-6xl lg:max-w-7xl">
+          {/* Main Workspace: Header + Canon Camera on Left, Real Live Strip on Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
+            {/* Left Column: Studio Header tucked right above the larger Canon Camera */}
+            <div className="lg:col-span-8 flex flex-col items-center lg:items-start w-full">
+              <header className="flex flex-col items-center lg:items-start text-center lg:text-left px-1 mb-3 sm:mb-4 w-full max-w-[440px] sm:max-w-[640px] lg:max-w-[780px] xl:max-w-[840px] mx-auto">
+                <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1c1018]/70 mb-0.5">
+                  02 · Studio
+                </p>
+                <h1 className="font-hero text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] text-[#1c1018] leading-tight">
+                  {isRetaking ? 'Retake your shot' : 'Capture your strip'}
+                </h1>
+              </header>
 
-          {/* Main Workspace: Canon Camera + Real Live Layout Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
-            {/* Authentic Y2K Canon Digital Camera (preserved asset) */}
-            <div className="lg:col-span-7 flex flex-col items-center justify-center w-full">
               <div className="w-full max-w-full sm:max-w-xl lg:max-w-none">
                 <CanonCamera
                   videoRef={videoRef}
@@ -233,10 +232,10 @@ export default function Studio() {
               </div>
             </div>
 
-            {/* Real Photobooth Strip Preview (matches /edit look directly, no outer AI card) */}
+            {/* Right Column: Real Photobooth Strip Preview */}
             <aside
               aria-label="Live strip preview"
-              className="lg:col-span-5 w-full flex flex-col items-center gap-3"
+              className="lg:col-span-4 w-full flex flex-col items-center gap-3"
             >
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c1018]/65">
                 <span>{layoutMeta.label}</span>
