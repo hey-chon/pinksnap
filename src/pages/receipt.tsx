@@ -423,9 +423,9 @@ export default function Receipt() {
             <div className="border-t border-dashed border-black/15 my-4" />
 
             {latestMemory ? (
-              <div className="flex flex-col items-center my-5">
+              <div className="flex flex-col items-center my-6">
                 <div
-                  className="bg-black/5 border border-black/10 rounded-sm p-2 shadow-inner"
+                  className="rounded-[4px] overflow-hidden shadow-[0_12px_28px_-10px_rgba(0,0,0,0.28)]"
                   onContextMenu={(e) => e.preventDefault()}
                 >
                   <img
@@ -433,11 +433,11 @@ export default function Receipt() {
                     alt="Your photo strip"
                     crossOrigin="anonymous"
                     draggable={false}
-                    className="max-h-[220px] w-auto max-w-full object-contain select-none"
+                    className="max-h-[250px] w-auto max-w-full object-contain select-none block"
                     onContextMenu={(e) => e.preventDefault()}
                   />
                 </div>
-                <p className="font-mono text-[8px] text-black/30 tracking-[0.2em] mt-2 uppercase">
+                <p className="font-mono text-[8px] text-black/30 tracking-[0.2em] mt-3 uppercase">
                   -- your photo strip --
                 </p>
               </div>

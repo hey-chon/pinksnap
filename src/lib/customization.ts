@@ -166,13 +166,10 @@ export const FRAME_OPTIONS: FrameOption[] = [
       goldGlow.addColorStop(1, 'rgba(226,183,106,0)');
       ctx.fillStyle = goldGlow;
       ctx.fillRect(0, 0, w, h);
-      // Double Art-Deco gold frame border
+      // Sleek single gold border with clean breathing room around the photo boxes
       ctx.strokeStyle = '#e2b76a';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
-      ctx.strokeStyle = 'rgba(226,183,106,.55)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(30, 30, w - 60, h - 60);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
     },
   },
   {
